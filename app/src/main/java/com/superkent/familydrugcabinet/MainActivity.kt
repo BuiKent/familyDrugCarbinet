@@ -81,8 +81,11 @@ fun MainApp() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     
-    // Hide bottom bar during onboarding and on Premium screen
-    val showBottomBar = currentRoute != Screen.Onboarding.route && currentRoute != Screen.Premium.route
+    // Show bottom bar ONLY on 3 main screens: Home, History, Settings
+    // Hide on Onboarding, Premium, and all detail screens (GroupCabinet, MedicineDetail, etc.)
+    val showBottomBar = currentRoute == Screen.Home.route || 
+                        currentRoute == Screen.History.route || 
+                        currentRoute == Screen.Settings.route
 
     // Use Box with overlay bottom bar for floating glass effect
     Box(modifier = Modifier.fillMaxSize()) {
@@ -124,25 +127,14 @@ fun MainApp() {
                         )
                 )
 
-                // Layout: Banner Ad -> Bottom Bar
+                // Layout: Bottom Nav -> Banner Ad (banner below bottom menu)
                 androidx.compose.foundation.layout.Column(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Banner Ad with "i" icon logic
-                    com.superkent.familydrugcabinet.ads.BannerAd(
-                        onNavigateToPremium = {
-                            navController.navigate(Screen.Premium.route)
-                        }
-                    )
-                    
-                    // Spacing between banner and bottom nav
-                    androidx.compose.foundation.layout.Spacer(
-                        modifier = Modifier.height(4.dp)
-                    )
-                    
+                    // Bottom Navigation Bar (above banner)
                     BottomNavigationBar(
                         currentRoute = currentRoute,
                         onNavigate = { screen ->
@@ -153,6 +145,18 @@ fun MainApp() {
                                 launchSingleTop = true
                                 restoreState = true
                             }
+                        }
+                    )
+                    
+                    // Spacing between bottom nav and banner
+                    androidx.compose.foundation.layout.Spacer(
+                        modifier = Modifier.height(4.dp)
+                    )
+                    
+                    // Banner Ad below bottom nav (only in non-premium mode)
+                    com.superkent.familydrugcabinet.ads.BannerAd(
+                        onNavigateToPremium = {
+                            navController.navigate(Screen.Premium.route)
                         }
                     )
                 }

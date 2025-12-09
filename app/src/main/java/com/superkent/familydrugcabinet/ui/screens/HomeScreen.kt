@@ -65,7 +65,7 @@ fun HomeScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = Color.White,
                 shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.padding(bottom = 80.dp) // Above bottom bar
+                modifier = Modifier.padding(bottom = 140.dp) // Above bottom bar + banner
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Add,

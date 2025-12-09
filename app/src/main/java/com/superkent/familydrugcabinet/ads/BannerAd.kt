@@ -34,10 +34,9 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.superkent.familydrugcabinet.data.PremiumManager
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 /**
  * Device info helper class
@@ -114,7 +113,8 @@ fun BannerAd(
     var adLoaded by remember { mutableStateOf(false) }
     var retryCount by remember { mutableIntStateOf(0) }
     val maxRetries = 3
-    val retryScope = remember { CoroutineScope(Dispatchers.Main) }
+    // Use rememberCoroutineScope for proper lifecycle management
+    val retryScope = rememberCoroutineScope()
     
     // Remember AdView
     val adView = remember(adUnitId, adSize) {
