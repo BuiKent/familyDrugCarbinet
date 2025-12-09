@@ -138,7 +138,8 @@ object AdManager : Application.ActivityLifecycleCallbacks {
     }
     
     /**
-     * Show interstitial ad
+     * Show interstitial ad with frequency cap and launch count checks
+     * Same conditions as App Open ads for consistency
      */
     fun showInterstitialAd(activity: Activity, onAdDismissed: () -> Unit = {}) {
         if (!adsEnabled) {
@@ -146,35 +147,62 @@ object AdManager : Application.ActivityLifecycleCallbacks {
             return
         }
         
-        val ad = interstitialAd
-        if (ad == null) {
-            Log.d(TAG, "Interstitial ad not ready, loading new one")
-            loadInterstitialAd()
-            onAdDismissed()
-            return
-        }
-        
-        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-            override fun onAdDismissedFullScreenContent() {
-                Log.d(TAG, "Interstitial ad dismissed")
-                interstitialAd = null
-                loadInterstitialAd()
+        // Check conditions using coroutine (same as App Open)
+        CoroutineScope(Dispatchers.Main).launch {
+            val tracker = appUsageTracker
+            
+            // Check app launch count (must be 2nd launch or more)
+            if (tracker != null && !tracker.canShowInterstitialByLaunchCount()) {
+                Log.d(TAG, "Interstitial: Launch count < 2, skipping")
                 onAdDismissed()
+                return@launch
             }
             
-            override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-                Log.e(TAG, "Interstitial ad failed to show: ${adError.message}")
-                interstitialAd = null
+            // Check frequency cap (15 minutes)
+            if (tracker != null && !tracker.canShowAdByFrequency()) {
+                val timeSince = tracker.getTimeSinceLastAd() / 1000
+                val remaining = (AppUsageTracker.FREQUENCY_CAP_MS / 1000) - timeSince
+                Log.d(TAG, "Interstitial: Frequency cap - ${remaining}s remaining, skipping")
+                onAdDismissed()
+                return@launch
+            }
+        
+            val ad = interstitialAd
+            if (ad == null) {
+                Log.d(TAG, "Interstitial ad not ready, loading new one")
                 loadInterstitialAd()
                 onAdDismissed()
+                return@launch
             }
             
-            override fun onAdShowedFullScreenContent() {
-                Log.d(TAG, "Interstitial ad showed")
+            Log.d(TAG, "✅ Interstitial: All conditions passed, showing ad")
+            
+            ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                override fun onAdDismissedFullScreenContent() {
+                    Log.d(TAG, "Interstitial ad dismissed")
+                    interstitialAd = null
+                    loadInterstitialAd()
+                    // Record ad shown for frequency cap
+                    CoroutineScope(Dispatchers.Main).launch {
+                        tracker?.recordAdShown()
+                    }
+                    onAdDismissed()
+                }
+                
+                override fun onAdFailedToShowFullScreenContent(adError: AdError) {
+                    Log.e(TAG, "Interstitial ad failed to show: ${adError.message}")
+                    interstitialAd = null
+                    loadInterstitialAd()
+                    onAdDismissed()
+                }
+                
+                override fun onAdShowedFullScreenContent() {
+                    Log.d(TAG, "Interstitial ad showed")
+                }
             }
+            
+            ad.show(activity)
         }
-        
-        ad.show(activity)
     }
     
     /**

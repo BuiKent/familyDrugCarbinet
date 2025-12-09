@@ -1,4 +1,4 @@
-# Release Checklist - TempleApp
+# Release Checklist - FamilyDrugCabinet
 
 ## Before Release
 
@@ -13,10 +13,6 @@ AD_UNIT_INTERSTITIAL=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 AD_UNIT_APP_OPEN=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 ```
 
-**Files to update:**
-- [local.properties](file:///d:/AndroidStudioProjects/TempleApp-Mau14112025/local.properties) - Add production Ad unit IDs
-- [AndroidManifest.xml](file:///d:/AndroidStudioProjects/TempleApp-Mau14112025/app/src/main/AndroidManifest.xml) - Replace test Application ID
-
 **Current test IDs (development only):**
 - Banner: `ca-app-pub-3940256099942544/6300978111`
 - Interstitial: `ca-app-pub-3940256099942544/1033173712`
@@ -25,7 +21,23 @@ AD_UNIT_APP_OPEN=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 
 ---
 
-### 2. BillingManager Integration
+### 2. Privacy Policy & Terms of Service URLs
+
+> [!CAUTION]
+> **Current placeholders point to Google.com - MUST replace before release!**
+> Both SettingsScreen.kt (lines 656, 701) and OnboardingScreen use placeholder URLs.
+
+**TODO:**
+1. Create Privacy Policy page and get URL
+2. Create Terms of Service page and get URL
+3. Replace in `SettingsScreen.kt`:
+   - Line ~656: Privacy Policy URL
+   - Line ~701: Terms of Service URL
+4. Replace in `OnboardingScreen.kt` if applicable
+
+---
+
+### 3. BillingManager Integration
 
 **Status:** Not implemented (placeholder UI only)
 
@@ -44,20 +56,19 @@ AD_UNIT_APP_OPEN=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
    implementation("com.android.billingclient:billing-ktx:7.0.0")
    ```
 
-3. Create `BillingManager.kt` based on SmartRecord implementation:
-   - File location: `app/src/main/java/com/superkent/templeapp/billing/BillingManager.kt`
-   - Reference: `SmartRecorderNotes/app/src/main/java/com/yourname/smartrecorder/core/billing/BillingManager.kt`
+3. Create `BillingManager.kt`:
+   - File location: `app/src/main/java/com/superkent/familydrugcabinet/billing/BillingManager.kt`
 
 4. Connect `PremiumManager.kt` to `BillingManager`:
-   - Update `PremiumManager.setPremiumStatus()` to be called after purchase verification
+   - Update `PremiumManager.setPremiumStatus()` after purchase verification
    - Add purchase flow to `PremiumScreen.kt`
-   - Query purchases on app start to restore premium status after reinstall
+   - Query purchases on app start to restore premium status
 
 ---
 
-### 3. App Store Listing
+### 4. App Store Listing
 
-**Package Name:** `com.superkent.templeapp`
+**Package Name:** `com.superkent.familydrugcabinet`
 
 **Required assets:**
 - [ ] App icon (512x512)
@@ -68,7 +79,7 @@ AD_UNIT_APP_OPEN=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 
 ---
 
-### 4. Version Update
+### 5. Version Update
 
 Update `app/build.gradle.kts`:
 ```kotlin
@@ -78,12 +89,28 @@ versionName = "1.0.0"  // Update for major.minor.patch
 
 ---
 
-### 5. ProGuard / R8 Rules
+### 6. Toolchain Version (Optional)
 
-Add any ProGuard rules for:
-- AdMob SDK
-- Billing SDK
-- DataStore
+Current versions are preview/canary:
+- AGP: 8.13.1 (preview)
+- Kotlin: 2.2.21 (preview)
+- Compose BOM: 2025.12.00 (preview)
+- compileSdk/targetSdk: 36 (preview)
+
+**For stable release, consider downgrading to:**
+- AGP: 8.7.x
+- Kotlin: 2.0.x
+- Compose BOM: 2024.xx.xx (stable)
+- compileSdk/targetSdk: 35
+
+---
+
+### 7. Accessibility (Optional)
+
+Add content descriptions to icons in:
+- Settings cards (arrow icons)
+- Navigation icons
+- Action buttons
 
 ---
 
@@ -91,7 +118,7 @@ Add any ProGuard rules for:
 
 | File | Purpose |
 |------|---------|
-| `ads/AdManager.kt` | Core ad manager, auto-disables for premium |
+| `ads/AdManager.kt` | Core ad manager with frequency cap & premium check |
 | `ads/BannerAd.kt` | Banner composables with premium auto-hide |
 | `ads/InterstitialAdManager.kt` | Smart interstitial with placements |
 | `data/PremiumManager.kt` | Premium status persistence |
@@ -120,6 +147,8 @@ Add any ProGuard rules for:
 
 - [ ] Replace AdMob test IDs with production IDs
 - [ ] Replace AdMob Application ID in AndroidManifest.xml
+- [ ] Replace Privacy Policy placeholder URL
+- [ ] Replace Terms of Service placeholder URL
 - [ ] Implement BillingManager for in-app purchases
 - [ ] Connect BillingManager to PremiumManager
 - [ ] Add purchase flow to PremiumScreen
@@ -127,3 +156,4 @@ Add any ProGuard rules for:
 - [ ] Create app store assets
 - [ ] Test on multiple devices
 - [ ] Sign APK/AAB for release
+

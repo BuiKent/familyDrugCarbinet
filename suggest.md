@@ -1,0 +1,14 @@
+Ads unbounded for interstitials: AdManager.showInterstitialAd never consults AppUsageTracker or frequency caps, so a user could see back-to-back interstitials (especially if BottomNavigationBar triggers) while app-open ads are gated. Add the same launch/usage/frequency checks used for app-open before showing interstitials. (app/src/main/java/com/superkent/templeapp/ads/AdManager.kt)
+Privacy/Terms placeholders still point to Google: both onboarding links and Settings cards use placeholder URLs. Shipping like this violates store policy. (app/src/main/java/com/superkent/templeapp/ui/screens/OnboardingScreen.kt, SettingsScreen.kt)
+Language dropdown text is corrupted/non-ASCII (“dYØ…”/“ƒo"”) and will look broken to users; likely an encoding artifact in SettingsScreen.kt. Replace with proper “VN/EN” labels and check font. (app/src/main/java/com/superkent/templeapp/ui/screens/SettingsScreen.kt)
+Premium/billing is stub-only: PremiumManager just toggles a boolean; Premium screen buttons are TODOs. If released, “Go Premium” and “Restore” won’t work. (app/src/main/java/com/superkent/templeapp/data/PremiumManager.kt, ui/screens/PremiumScreen.kt)
+Locale load blocks the UI thread: MainActivity uses runBlocking on the main thread to read DataStore before setContent. If DataStore stalls, cold start freezes; switch to async with a splash or a small composed loader. (app/src/main/java/com/superkent/templeapp/MainActivity.kt)
+Aggressive preview toolchain: AGP 8.13.1, Kotlin 2.2.21, Compose BOM 2025.12.00, target/compileSdk 36 are all preview/canary; these can regress builds or Play submission. If stability matters, pin to current stable (e.g., AGP 8.7.x, Kotlin 2.0.x, Compose stable BOM, target/compileSdk 35).
+Ads lifecycle: AdManager registers ActivityLifecycleCallbacks but never unregisters; if you add a custom Application, remember to unregister on terminate to avoid lingering references during tests.
+Missing content descriptions on several icons (e.g., Settings cards, navigation) reduces accessibility. Consider adding for a11y polish.
+Release readiness: no signing config in repo (expected), and URLs for privacy/terms not set; both are required before Play release.
+Optional improvements
+
+Add lightweight rate limiting for app-open and interstitials together, plus record AppUsageTracker.recordAdShown() for all fullscreen ads to keep the cap consistent.
+Add @HiltAndroidApp application class and a baseline module so the newly added Hilt deps are usable when you start wiring DI.
+Add a small local Room DB sample (entity/DAO/Database) or remove the dependency until needed to keep APK lean.
