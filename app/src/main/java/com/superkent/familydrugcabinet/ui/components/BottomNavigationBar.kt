@@ -124,7 +124,7 @@ fun BottomNavigationBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = navBarPadding + 12.dp),
+            .padding(bottom = 8.dp),  // Small margin only - nav insets handled by parent
         contentAlignment = Alignment.BottomCenter
     ) {
         // Floating glass container with enhanced glass effect (no content blur)

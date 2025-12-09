@@ -148,12 +148,18 @@ fun MainApp() {
                         BottomNavigationBar(
                             currentRoute = currentRoute,
                             onNavigate = { screen ->
-                                navController.navigate(screen.route) {
-                                    popUpTo(Screen.Home.route) {
-                                        saveState = true
+                                // Navigate with proper back stack handling
+                                if (screen.route != currentRoute) {
+                                    navController.navigate(screen.route) {
+                                        // Pop up to Home, keeping only Home in back stack
+                                        popUpTo(Screen.Home.route) {
+                                            saveState = true
+                                            // If navigating TO Home, make it inclusive to clear stack
+                                            inclusive = (screen == Screen.Home)
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
                                     }
-                                    launchSingleTop = true
-                                    restoreState = true
                                 }
                             }
                         )
