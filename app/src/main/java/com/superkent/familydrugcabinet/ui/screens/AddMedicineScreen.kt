@@ -97,7 +97,7 @@ fun AddMedicineScreen(
                     start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
                     top = paddingValues.calculateTopPadding(),
                     end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
-                    bottom = 16.dp
+                    bottom = 80.dp  // Space for banner ads + system nav
                 )
         ) {
             // Progress indicator
