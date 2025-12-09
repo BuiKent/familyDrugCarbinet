@@ -1,0 +1,174 @@
+package com.superkent.familydrugcabinet.ui.cabinet
+
+import android.content.Context
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
+import com.superkent.familydrugcabinet.data.local.AppDatabase
+import com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine
+import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
+import com.superkent.familydrugcabinet.data.local.entity.MedicineEntity
+import com.superkent.familydrugcabinet.data.local.entity.UsageActionType
+import com.superkent.familydrugcabinet.data.repository.MedicineRepository
+import com.superkent.familydrugcabinet.data.repository.MedicineRepositoryImpl
+import com.superkent.familydrugcabinet.ui.components.ExpiryStatus
+import com.superkent.familydrugcabinet.ui.components.calculateExpiryStatus
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+
+/**
+ * UI State for Medicine Detail Screen
+ */
+data class MedicineDetailUiState(
+    val isLoading: Boolean = true,
+    val medicineId: Long = 0,
+    val name: String = "",
+    val brandName: String? = null,
+    val form: String = "",
+    val strength: String? = null,
+    val groupLabel: String = "",
+    val groupColorKey: String = "teal",
+    val isPrescription: Boolean = false,
+    val isForChildren: Boolean = false,
+    val notes: String? = null,
+    
+    // Inventory info
+    val quantity: Float = 0f,
+    val unit: String = "",
+    val expiryDate: LocalDate? = null,
+    val expiryDisplay: String = "",
+    val expiryStatus: ExpiryStatus = ExpiryStatus.OK,
+    val locationNote: String? = null,
+    val cabinetName: String = "",
+    val ownerName: String? = null,
+    
+    // Drug monograph
+    val activeIngredient: String? = null,
+    val therapeuticClass: String? = null,
+    val indicationsSummary: String? = null,
+    val safetySummary: String? = null,
+    val commonSideEffects: String? = null,
+    val specialWarnings: String? = null,
+    
+    val notFound: Boolean = false
+)
+
+/**
+ * ViewModel for Medicine Detail Screen
+ */
+class MedicineDetailViewModel(
+    private val repository: MedicineRepository,
+    private val savedStateHandle: SavedStateHandle,
+    private val database: AppDatabase
+) : ViewModel() {
+
+    private val inventoryId: Long = savedStateHandle.get<Long>("inventoryId") ?: 0L
+    
+    private val _uiState = MutableStateFlow(MedicineDetailUiState(medicineId = inventoryId))
+    val uiState: StateFlow<MedicineDetailUiState> = _uiState.asStateFlow()
+
+    private val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+
+    init {
+        loadData()
+    }
+
+    private fun loadData() {
+        viewModelScope.launch {
+            // Get inventory with medicine details
+            database.inventoryDao().getInventoryForMedicine(inventoryId).collect { items ->
+                if (items.isEmpty()) {
+                    _uiState.update { it.copy(isLoading = false, notFound = true) }
+                    return@collect
+                }
+                
+                val item = items.first()
+                val medicine = database.medicineDao().getMedicine(item.inventory.medicineId).firstOrNull()
+                val monograph = medicine?.monographId?.let { 
+                    database.drugMonographDao().getMonograph(it).firstOrNull()
+                }
+                val group = medicine?.groupId?.let {
+                    database.medicineGroupDao().getGroup(it).firstOrNull()
+                }
+                
+                val expiryDate = item.inventory.expiryDate
+                val expiryStatus = calculateExpiryStatus(expiryDate)
+                
+                _uiState.update { state ->
+                    state.copy(
+                        isLoading = false,
+                        name = item.medicineName,
+                        brandName = medicine?.brandName,
+                        form = item.form,
+                        strength = item.strength,
+                        groupLabel = group?.label ?: item.groupLabel ?: "",
+                        groupColorKey = group?.colorKey ?: item.colorKey ?: "teal",
+                        isPrescription = medicine?.isPrescription ?: false,
+                        isForChildren = medicine?.isForChildren ?: false,
+                        notes = medicine?.notes,
+                        quantity = item.inventory.quantity,
+                        unit = item.inventory.unit,
+                        expiryDate = expiryDate,
+                        expiryDisplay = expiryDate?.format(dateFormatter) ?: "Không rõ",
+                        expiryStatus = expiryStatus,
+                        locationNote = item.inventory.locationNote,
+                        activeIngredient = monograph?.activeIngredient,
+                        therapeuticClass = monograph?.therapeuticClass,
+                        indicationsSummary = monograph?.indicationsSummary,
+                        safetySummary = monograph?.safetySummary,
+                        commonSideEffects = monograph?.commonSideEffects,
+                        specialWarnings = monograph?.specialWarnings
+                    )
+                }
+            }
+        }
+    }
+
+    fun logUsageDose(amount: Float) {
+        viewModelScope.launch {
+            repository.logUsage(
+                medicineId = inventoryId,
+                memberId = null,
+                action = UsageActionType.TOOK_DOSE,
+                amount = -amount,
+                unit = _uiState.value.unit,
+                note = null
+            )
+            // Update quantity
+            val newQuantity = (_uiState.value.quantity - amount).coerceAtLeast(0f)
+            repository.updateQuantity(inventoryId, newQuantity)
+            _uiState.update { it.copy(quantity = newQuantity) }
+        }
+    }
+
+    companion object {
+        fun provideFactory(context: Context): ViewModelProvider.Factory {
+            return object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(
+                    modelClass: Class<T>,
+                    extras: CreationExtras
+                ): T {
+                    val savedStateHandle = extras.createSavedStateHandle()
+                    val database = AppDatabase.getInstance(context)
+                    val repository = MedicineRepositoryImpl(
+                        cabinetDao = database.cabinetDao(),
+                        memberDao = database.memberDao(),
+                        medicineGroupDao = database.medicineGroupDao(),
+                        drugMonographDao = database.drugMonographDao(),
+                        medicineDao = database.medicineDao(),
+                        inventoryDao = database.inventoryDao(),
+                        usageLogDao = database.usageLogDao(),
+                        groupSummaryDao = database.groupSummaryDao()
+                    )
+                    return MedicineDetailViewModel(repository, savedStateHandle, database) as T
+                }
+            }
+        }
+    }
+}

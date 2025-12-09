@@ -1,0 +1,623 @@
+package com.superkent.familydrugcabinet.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.superkent.familydrugcabinet.ui.cabinet.MedicineDetailViewModel
+import com.superkent.familydrugcabinet.ui.components.*
+
+/**
+ * Medicine Detail Screen - Shows comprehensive medicine information
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MedicineDetailScreen(
+    inventoryId: Long,
+    onBackClick: () -> Unit,
+    onEditClick: () -> Unit,
+    onDrugReferenceClick: () -> Unit
+) {
+    val context = LocalContext.current
+    val viewModel: MedicineDetailViewModel = viewModel(
+        factory = MedicineDetailViewModel.provideFactory(context)
+    )
+    val uiState by viewModel.uiState.collectAsState()
+    val isDarkTheme = isSystemInDarkTheme()
+    val scrollState = rememberScrollState()
+    
+    var showTakeDoseDialog by remember { mutableStateOf(false) }
+    
+    val groupColor = getGroupColor(uiState.groupColorKey)
+    
+    GlassScaffold(
+        topBar = {
+            TopAppBar(
+                title = { },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Quay lại",
+                            tint = if (isDarkTheme) Color.White else Color.Black
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onEditClick) {
+                        Icon(
+                            imageVector = Icons.Rounded.Edit,
+                            contentDescription = "Chỉnh sửa",
+                            tint = if (isDarkTheme) Color.White else Color.Black
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent
+                ),
+                windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+            )
+        }
+    ) { paddingValues ->
+        when {
+            uiState.isLoading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+            
+            uiState.notFound -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Không tìm thấy thuốc",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                               else Color.Black.copy(alpha = 0.5f)
+                    )
+                }
+            }
+            
+            else -> {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(
+                            start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr),
+                            top = paddingValues.calculateTopPadding(),
+                            end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr),
+                            bottom = 80.dp
+                        )
+                        .verticalScroll(scrollState)
+                ) {
+                    // Header with medicine visual
+                    MedicineHeader(
+                        name = uiState.name,
+                        brandName = uiState.brandName,
+                        form = uiState.form,
+                        strength = uiState.strength,
+                        groupLabel = uiState.groupLabel,
+                        groupColor = groupColor,
+                        isPrescription = uiState.isPrescription,
+                        isForChildren = uiState.isForChildren,
+                        isDarkTheme = isDarkTheme
+                    )
+                    
+                    Spacer(modifier = Modifier.height(16.dp))
+                    
+                    // Inventory Section
+                    SectionCard(
+                        title = "Tồn kho",
+                        icon = Icons.Rounded.Inventory,
+                        isDarkTheme = isDarkTheme
+                    ) {
+                        InventoryInfo(
+                            quantity = uiState.quantity,
+                            unit = uiState.unit,
+                            expiryDisplay = uiState.expiryDisplay,
+                            expiryStatus = uiState.expiryStatus,
+                            locationNote = uiState.locationNote,
+                            isDarkTheme = isDarkTheme
+                        )
+                        
+                        Spacer(modifier = Modifier.height(12.dp))
+                        
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Button(
+                                onClick = { showTakeDoseDialog = true },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = groupColor
+                                ),
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    Icons.Rounded.Remove,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("Dùng thuốc")
+                            }
+                            
+                            OutlinedButton(
+                                onClick = { /* TODO: Add stock */ },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    Icons.Rounded.Add,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("Thêm")
+                            }
+                        }
+                    }
+                    
+                    // Drug Info Section (if monograph available)
+                    if (uiState.activeIngredient != null) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        
+                        SectionCard(
+                            title = "Thông tin thuốc",
+                            icon = Icons.Rounded.Info,
+                            isDarkTheme = isDarkTheme
+                        ) {
+                            DrugInfo(
+                                activeIngredient = uiState.activeIngredient,
+                                therapeuticClass = uiState.therapeuticClass,
+                                indicationsSummary = uiState.indicationsSummary,
+                                isDarkTheme = isDarkTheme
+                            )
+                            
+                            Spacer(modifier = Modifier.height(12.dp))
+                            
+                            TextButton(
+                                onClick = onDrugReferenceClick,
+                                modifier = Modifier.align(Alignment.End)
+                            ) {
+                                Text("Xem chi tiết dược thư")
+                                Icon(
+                                    Icons.Rounded.ChevronRight,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    }
+                    
+                    // Safety Section
+                    if (uiState.safetySummary != null || uiState.specialWarnings != null) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        
+                        SectionCard(
+                            title = "Lưu ý an toàn",
+                            icon = Icons.Rounded.Warning,
+                            iconColor = Color(0xFFF59E0B),
+                            isDarkTheme = isDarkTheme
+                        ) {
+                            SafetyInfo(
+                                safetySummary = uiState.safetySummary,
+                                commonSideEffects = uiState.commonSideEffects,
+                                specialWarnings = uiState.specialWarnings,
+                                isDarkTheme = isDarkTheme
+                            )
+                        }
+                    }
+                    
+                    // Notes Section
+                    if (!uiState.notes.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        
+                        SectionCard(
+                            title = "Ghi chú",
+                            icon = Icons.Rounded.Notes,
+                            isDarkTheme = isDarkTheme
+                        ) {
+                            Text(
+                                text = uiState.notes!!,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = if (isDarkTheme) Color.White.copy(alpha = 0.8f)
+                                       else Color.Black.copy(alpha = 0.7f)
+                            )
+                        }
+                    }
+                    
+                    Spacer(modifier = Modifier.height(24.dp))
+                }
+            }
+        }
+    }
+    
+    // Take Dose Dialog
+    if (showTakeDoseDialog) {
+        TakeDoseDialog(
+            medicineName = uiState.name,
+            currentQuantity = uiState.quantity,
+            unit = uiState.unit,
+            onConfirm = { amount ->
+                viewModel.logUsageDose(amount)
+                showTakeDoseDialog = false
+            },
+            onDismiss = { showTakeDoseDialog = false }
+        )
+    }
+}
+
+@Composable
+private fun MedicineHeader(
+    name: String,
+    brandName: String?,
+    form: String,
+    strength: String?,
+    groupLabel: String,
+    groupColor: Color,
+    isPrescription: Boolean,
+    isForChildren: Boolean,
+    isDarkTheme: Boolean
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Medicine visual box
+        Box(
+            modifier = Modifier
+                .size(120.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            groupColor.copy(alpha = 0.3f),
+                            groupColor.copy(alpha = 0.15f)
+                        )
+                    )
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Medication,
+                contentDescription = null,
+                tint = groupColor,
+                modifier = Modifier.size(56.dp)
+            )
+        }
+        
+        Spacer(modifier = Modifier.height(16.dp))
+        
+        // Name
+        Text(
+            text = name,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = if (isDarkTheme) Color.White else Color.Black,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+        
+        // Brand name
+        brandName?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                       else Color.Black.copy(alpha = 0.5f)
+            )
+        }
+        
+        Spacer(modifier = Modifier.height(8.dp))
+        
+        // Tags
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            TagChip(text = form, color = groupColor)
+            strength?.let { TagChip(text = it, color = groupColor) }
+            if (isPrescription) {
+                TagChip(text = "Kê đơn", color = Color(0xFFEF4444))
+            }
+            if (isForChildren) {
+                TagChip(text = "Trẻ em", color = Color(0xFF06B6D4))
+            }
+        }
+        
+        Spacer(modifier = Modifier.height(4.dp))
+        
+        Text(
+            text = groupLabel,
+            style = MaterialTheme.typography.bodySmall,
+            color = groupColor
+        )
+    }
+}
+
+@Composable
+private fun TagChip(text: String, color: Color) {
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = color.copy(alpha = 0.15f)
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            color = color,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+        )
+    }
+}
+
+@Composable
+private fun SectionCard(
+    title: String,
+    icon: ImageVector,
+    iconColor: Color = MaterialTheme.colorScheme.primary,
+    isDarkTheme: Boolean,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    BlurredGlassCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        shape = RoundedCornerShape(20.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = iconColor,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isDarkTheme) Color.White else Color.Black
+                )
+            }
+            
+            Spacer(modifier = Modifier.height(12.dp))
+            
+            content()
+        }
+    }
+}
+
+@Composable
+private fun InventoryInfo(
+    quantity: Float,
+    unit: String,
+    expiryDisplay: String,
+    expiryStatus: ExpiryStatus,
+    locationNote: String?,
+    isDarkTheme: Boolean
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column {
+            Text(
+                text = "Số lượng",
+                style = MaterialTheme.typography.bodySmall,
+                color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                       else Color.Black.copy(alpha = 0.5f)
+            )
+            Text(
+                text = "${quantity.toInt()} $unit",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = if (isDarkTheme) Color.White else Color.Black
+            )
+        }
+        
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                text = "Hạn sử dụng",
+                style = MaterialTheme.typography.bodySmall,
+                color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                       else Color.Black.copy(alpha = 0.5f)
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                StatusDot(expiryStatus, size = 8)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = expiryDisplay,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = getExpiryColor(expiryStatus)
+                )
+            }
+        }
+    }
+    
+    locationNote?.let {
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = Icons.Rounded.Place,
+                contentDescription = null,
+                tint = if (isDarkTheme) Color.White.copy(alpha = 0.4f)
+                      else Color.Black.copy(alpha = 0.4f),
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                       else Color.Black.copy(alpha = 0.5f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun DrugInfo(
+    activeIngredient: String?,
+    therapeuticClass: String?,
+    indicationsSummary: String?,
+    isDarkTheme: Boolean
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        activeIngredient?.let {
+            InfoRow(label = "Hoạt chất", value = it, isDarkTheme = isDarkTheme)
+        }
+        therapeuticClass?.let {
+            InfoRow(label = "Nhóm dược lý", value = it, isDarkTheme = isDarkTheme)
+        }
+        indicationsSummary?.let {
+            InfoRow(label = "Chỉ định", value = it, isDarkTheme = isDarkTheme)
+        }
+    }
+}
+
+@Composable
+private fun SafetyInfo(
+    safetySummary: String?,
+    commonSideEffects: String?,
+    specialWarnings: String?,
+    isDarkTheme: Boolean
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        safetySummary?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (isDarkTheme) Color.White.copy(alpha = 0.8f)
+                       else Color.Black.copy(alpha = 0.7f)
+            )
+        }
+        commonSideEffects?.let {
+            InfoRow(label = "Tác dụng phụ", value = it, isDarkTheme = isDarkTheme)
+        }
+        specialWarnings?.let {
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = Color(0xFFF59E0B).copy(alpha = 0.1f)
+            ) {
+                Row(
+                    modifier = Modifier.padding(8.dp),
+                    verticalAlignment = Alignment.Top
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Warning,
+                        contentDescription = null,
+                        tint = Color(0xFFF59E0B),
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (isDarkTheme) Color.White.copy(alpha = 0.9f)
+                               else Color.Black.copy(alpha = 0.8f)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun InfoRow(label: String, value: String, isDarkTheme: Boolean) {
+    Column {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (isDarkTheme) Color.White.copy(alpha = 0.5f)
+                   else Color.Black.copy(alpha = 0.4f)
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (isDarkTheme) Color.White.copy(alpha = 0.9f)
+                   else Color.Black.copy(alpha = 0.8f)
+        )
+    }
+}
+
+@Composable
+private fun TakeDoseDialog(
+    medicineName: String,
+    currentQuantity: Float,
+    unit: String,
+    onConfirm: (Float) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var amount by remember { mutableStateOf("1") }
+    
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Dùng $medicineName") },
+        text = {
+            Column {
+                Text("Số lượng hiện tại: ${currentQuantity.toInt()} $unit")
+                Spacer(modifier = Modifier.height(16.dp))
+                OutlinedTextField(
+                    value = amount,
+                    onValueChange = { amount = it.filter { c -> c.isDigit() || c == '.' } },
+                    label = { Text("Số lượng dùng ($unit)") },
+                    singleLine = true
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    val qty = amount.toFloatOrNull() ?: 0f
+                    if (qty > 0 && qty <= currentQuantity) {
+                        onConfirm(qty)
+                    }
+                }
+            ) {
+                Text("Xác nhận")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Hủy")
+            }
+        }
+    )
+}
