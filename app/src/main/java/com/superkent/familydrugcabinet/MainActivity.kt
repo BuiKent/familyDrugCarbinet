@@ -8,9 +8,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -81,13 +84,16 @@ fun MainApp() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     
-    // Show bottom bar ONLY on 3 main screens: Home, History, Settings
-    // Hide on Onboarding, Premium, and all detail screens (GroupCabinet, MedicineDetail, etc.)
-    val showBottomBar = currentRoute == Screen.Home.route || 
-                        currentRoute == Screen.History.route || 
-                        currentRoute == Screen.Settings.route
+    // Show bottom MENU only on 3 main screens
+    val showBottomMenu = currentRoute == Screen.Home.route || 
+                         currentRoute == Screen.History.route || 
+                         currentRoute == Screen.Settings.route
+    
+    // Show banner on all screens EXCEPT onboarding and premium
+    val showBanner = currentRoute != Screen.Onboarding.route && 
+                     currentRoute != Screen.Premium.route
 
-    // Use Box with overlay bottom bar for floating glass effect
+    // Use Box with overlay for floating effect
     Box(modifier = Modifier.fillMaxSize()) {
         // Main content
         NavGraph(
@@ -95,27 +101,25 @@ fun MainApp() {
             modifier = Modifier.fillMaxSize()
         )
         
-
-        // Floating bottom navigation bar (overlays content)
-        if (showBottomBar) {
+        // Bottom overlay (Banner + optionally BottomMenu)
+        if (showBanner) {
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
             ) {
-                // Scrim box remains behind everything
-                // Theme-aware: White scrim for light mode, Black scrim for dark mode
+                // Scrim gradient background
                 val isDarkTheme = androidx.compose.foundation.isSystemInDarkTheme()
                 val scrimColor = if (isDarkTheme) {
                     com.superkent.familydrugcabinet.ui.theme.VoidBlack.copy(alpha = 0.95f)
                 } else {
-                    com.superkent.familydrugcabinet.ui.theme.ClinicMilk.copy(alpha = 0.95f) // Light milky white
+                    com.superkent.familydrugcabinet.ui.theme.ClinicMilk.copy(alpha = 0.95f)
                 }
                 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(200.dp) // Increase height to cover ad area too
+                        .height(if (showBottomMenu) 200.dp else 120.dp)
                         .align(Alignment.BottomCenter)
                         .background(
                             brush = androidx.compose.ui.graphics.Brush.verticalGradient(
@@ -127,33 +131,40 @@ fun MainApp() {
                         )
                 )
 
-                // Layout: Bottom Nav -> Banner Ad (banner below bottom menu)
+                // Layout column with system navigation insets
                 androidx.compose.foundation.layout.Column(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .padding(
+                            bottom = WindowInsets.navigationBars
+                                .asPaddingValues()
+                                .calculateBottomPadding()
+                        ),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Bottom Navigation Bar (above banner)
-                    BottomNavigationBar(
-                        currentRoute = currentRoute,
-                        onNavigate = { screen ->
-                            navController.navigate(screen.route) {
-                                popUpTo(Screen.Home.route) {
-                                    saveState = true
+                    // Bottom Navigation Bar (only on main screens)
+                    if (showBottomMenu) {
+                        BottomNavigationBar(
+                            currentRoute = currentRoute,
+                            onNavigate = { screen ->
+                                navController.navigate(screen.route) {
+                                    popUpTo(Screen.Home.route) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
                                 }
-                                launchSingleTop = true
-                                restoreState = true
                             }
-                        }
-                    )
+                        )
+                        
+                        // Spacing between bottom nav and banner
+                        androidx.compose.foundation.layout.Spacer(
+                            modifier = Modifier.height(4.dp)
+                        )
+                    }
                     
-                    // Spacing between bottom nav and banner
-                    androidx.compose.foundation.layout.Spacer(
-                        modifier = Modifier.height(4.dp)
-                    )
-                    
-                    // Banner Ad below bottom nav (only in non-premium mode)
+                    // Banner Ad (on all screens except onboarding/premium)
                     com.superkent.familydrugcabinet.ads.BannerAd(
                         onNavigateToPremium = {
                             navController.navigate(Screen.Premium.route)
@@ -164,3 +175,4 @@ fun MainApp() {
         }
     }
 }
+
