@@ -1,40 +1,48 @@
 package com.superkent.familydrugcabinet.ui.screens
 
 import android.app.Activity
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.superkent.familydrugcabinet.R
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.superkent.familydrugcabinet.ads.AdManager
-import com.superkent.familydrugcabinet.ui.components.GlassScaffold
+import com.superkent.familydrugcabinet.ui.cabinet.CabinetViewModel
+import com.superkent.familydrugcabinet.ui.cabinet.GroupFilter
+import com.superkent.familydrugcabinet.ui.components.*
 
 /**
- * Home Screen - Main landing page with Glass UI
+ * Home Screen - Family Drug Cabinet with Glass UI
+ * Main landing page showing medicine groups in a glass cabinet layout
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    onGroupClick: (String) -> Unit = {},
+    onSearchClick: () -> Unit = {},
+    onAlertClick: () -> Unit = {},
+    onAddMedicineClick: () -> Unit = {}
+) {
     val context = LocalContext.current
+    val viewModel: CabinetViewModel = viewModel(
+        factory = CabinetViewModel.provideFactory(context)
+    )
+    val uiState by viewModel.uiState.collectAsState()
+    val isDarkTheme = isSystemInDarkTheme()
     
     // Trigger App Open Ad when HomeScreen is first displayed
-    // Conditions checked in AdManager: 2nd launch, 15-min frequency cap
     LaunchedEffect(Unit) {
         val activity = context as? Activity
         if (activity != null) {
@@ -44,31 +52,233 @@ fun HomeScreen() {
     
     GlassScaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.home_welcome)) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    scrolledContainerColor = Color.Transparent
-                ),
-                windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+            CabinetTopAppBar(
+                hasAlerts = uiState.hasExpiredMedicines || uiState.hasExpiringSoonMedicines,
+                onSearchClick = onSearchClick,
+                onAlertClick = onAlertClick,
+                isDarkTheme = isDarkTheme
             )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = onAddMedicineClick,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = Color.White,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.padding(bottom = 80.dp) // Above bottom bar
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = "Thêm thuốc"
+                )
+            }
         }
     ) { paddingValues ->
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr),
-                    top = paddingValues.calculateTopPadding(),
-                    end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr),
-                    bottom = 130.dp  // Extra padding for Banner Ad (~60dp) + Bottom Bar (~80dp)
-                ),
-            contentAlignment = Alignment.Center
+                    start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
+                    top = paddingValues.calculateTopPadding() + 8.dp,
+                    end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
+                    bottom = 130.dp  // Extra padding for Banner Ad + Bottom Bar
+                )
         ) {
+            // Loading state
+            if (uiState.isLoading) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+                return@GlassScaffold
+            }
+            
+            // Summary Card
+            SummaryCard(
+                summary = uiState.summary,
+                onDetailClick = onAlertClick
+            )
+            
+            Spacer(modifier = Modifier.height(12.dp))
+            
+            // Filter Chips
+            FilterChipsRow(
+                selectedFilter = uiState.selectedFilter,
+                onFilterChange = { viewModel.onFilterChange(it) },
+                isDarkTheme = isDarkTheme
+            )
+            
+            Spacer(modifier = Modifier.height(12.dp))
+            
+            // Glass Cabinet with Groups
+            if (uiState.filteredGroups.isEmpty()) {
+                // Empty state
+                EmptyStateCard(
+                    message = if (uiState.groups.isEmpty()) {
+                        "Tủ thuốc đang trống.\nBắt đầu bằng việc thêm thuốc đầu tiên!"
+                    } else {
+                        "Không tìm thấy nhóm thuốc phù hợp."
+                    },
+                    onAddClick = onAddMedicineClick
+                )
+            } else {
+                GlassCabinet(
+                    groups = uiState.filteredGroups,
+                    onGroupClick = onGroupClick,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Top App Bar for Cabinet Screen
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CabinetTopAppBar(
+    hasAlerts: Boolean,
+    onSearchClick: () -> Unit,
+    onAlertClick: () -> Unit,
+    isDarkTheme: Boolean
+) {
+    TopAppBar(
+        title = {
             Text(
-                text = stringResource(R.string.home_welcome),
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                text = "Tủ thuốc gia đình",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = if (isDarkTheme) Color.White else Color.Black
+            )
+        },
+        actions = {
+            // Search Button
+            IconButton(onClick = onSearchClick) {
+                Icon(
+                    imageVector = Icons.Rounded.Search,
+                    contentDescription = "Tìm thuốc",
+                    tint = if (isDarkTheme) Color.White else Color.Black
+                )
+            }
+            
+            // Alert Button with Badge
+            BadgedBox(
+                badge = {
+                    if (hasAlerts) {
+                        Badge(
+                            containerColor = Color(0xFFEF4444),
+                            contentColor = Color.White
+                        )
+                    }
+                }
+            ) {
+                IconButton(onClick = onAlertClick) {
+                    Icon(
+                        imageVector = Icons.Rounded.Notifications,
+                        contentDescription = "Cảnh báo",
+                        tint = if (isDarkTheme) Color.White else Color.Black
+                    )
+                }
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.Transparent,
+            scrolledContainerColor = Color.Transparent
+        ),
+        windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+    )
+}
+
+/**
+ * Filter Chips Row
+ */
+@Composable
+private fun FilterChipsRow(
+    selectedFilter: GroupFilter,
+    onFilterChange: (GroupFilter) -> Unit,
+    isDarkTheme: Boolean
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        FilterChip(
+            selected = selectedFilter == GroupFilter.ALL,
+            onClick = { onFilterChange(GroupFilter.ALL) },
+            label = { Text("Tất cả") },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                selectedLabelColor = MaterialTheme.colorScheme.primary
+            )
+        )
+        
+        FilterChip(
+            selected = selectedFilter == GroupFilter.ADULTS,
+            onClick = { onFilterChange(GroupFilter.ADULTS) },
+            label = { Text("Người lớn") },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                selectedLabelColor = MaterialTheme.colorScheme.primary
+            )
+        )
+        
+        FilterChip(
+            selected = selectedFilter == GroupFilter.CHILDREN,
+            onClick = { onFilterChange(GroupFilter.CHILDREN) },
+            label = { Text("Trẻ em") },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                selectedLabelColor = MaterialTheme.colorScheme.primary
+            )
+        )
+    }
+}
+
+/**
+ * Empty State Card
+ */
+@Composable
+private fun EmptyStateCard(
+    message: String,
+    onAddClick: () -> Unit
+) {
+    val isDarkTheme = isSystemInDarkTheme()
+    
+    BlurredGlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.MedicalServices,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                modifier = Modifier.size(64.dp)
+            )
+            
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (isDarkTheme) Color.White.copy(alpha = 0.7f) 
+                       else Color.Black.copy(alpha = 0.6f),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            )
+            
+            Spacer(modifier = Modifier.height(24.dp))
+            
+            GlassButton(
+                onClick = onAddClick,
+                text = "Thêm thuốc đầu tiên",
+                icon = Icons.Rounded.Add
             )
         }
     }

@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
 }
 
 android {
@@ -126,4 +127,14 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+// Room schema configuration (Room plugin 2.7.0+)
+room {
+    schemaDirectory("$projectDir/schemas")
+}
+
+// KSP configuration
+ksp {
+    arg("room.incremental", "true")
 }

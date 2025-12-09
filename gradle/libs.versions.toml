@@ -2,6 +2,7 @@
 # Build Tools
 agp = "8.13.1"
 kotlin = "2.2.21"
+ksp = "2.2.21-2.0.4"
 
 # AndroidX Core
 coreKtx = "1.16.0"
@@ -15,7 +16,7 @@ composeBom = "2025.12.00"
 navigationCompose = "2.9.4"
 
 # Room
-room = "2.6.1"
+room = "2.7.0"
 
 # Testing
 junit = "4.13.2"
@@ -56,4 +57,5 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-ksp = { id = "com.google.devtools.ksp", version = "2.2.21-2.0.0" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room = { id = "androidx.room", version.ref = "room" }
