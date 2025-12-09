@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="rate_app">Đánh giá ứng dụng</string>
+    <string name="back">Quay lại</string>
+    <string name="next">Tiếp theo</string>
+    
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_history">Lịch sử</string>
+    <string name="nav_settings">Cài đặt</string>
+    
+    <!-- Home Screen -->
+    <string name="home_welcome">Chào mừng bạn</string>
+    
+    <!-- History Screen -->
+    <string name="history_title">Danh sách lịch sử</string>
+    
+    <!-- Onboarding Screen -->
+    <string name="onboarding_welcome">Chào mừng đến với\nTủ thuốc tại gia</string>
+    <string name="onboarding_get_started">Bắt đầu</string>
+    <string name="onboarding_app_name">Tủ thuốc tại gia</string>
+    <string name="onboarding_description">Sắp xếp thuốc cho cả nhà, theo dõi tồn kho và lưu thông tin sức khỏe quan trọng ở một nơi.</string>
+    <string name="onboarding_features_title">Tính năng chính</string>
+    <string name="onboarding_feature1_title">Sắp xếp thuốc</string>
+    <string name="onboarding_feature1_desc">Phân loại viên, siro, vật tư theo từng thành viên</string>
+    <string name="onboarding_feature2_title">Nhắc hết thuốc</string>
+    <string name="onboarding_feature2_desc">Báo trước khi các loại thiết yếu sắp hết</string>
+    <string name="onboarding_feature3_title">Chia sẻ ghi chú</string>
+    <string name="onboarding_feature3_desc">Chia sẻ hướng dẫn dùng thuốc cho cả nhà</string>
+    <string name="onboarding_notifications_title">Thông báo</string>
+    <string name="onboarding_notifications_desc">Bật thông báo để nhận nhắc nhở bổ sung thuốc và mẹo sức khoẻ. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
+    <string name="onboarding_notifications_default">Thông báo được bật sẵn trên phiên bản Android này.</string>
+    <string name="onboarding_ready_title">Sẵn sàng bắt đầu?</string>
+    <string name="onboarding_ready_desc">Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!</string>
+    
+    <!-- Premium Screen -->
+    <string name="premium_coming_soon">Tính năng Premium sẽ sớm có.\nThanh toán cần cấu hình Google Play Console.</string>
+    <string name="premium_thank_you">Cảm ơn bạn!</string>
+    <string name="premium_unlocked">Bạn đã mở khóa Premium trọn đời</string>
+    <string name="premium_enjoy">Tận hưởng Tủ thuốc tại gia không quảng cáo với mọi tính năng cao cấp!</string>
+    <string name="premium_unlock">Mở khóa Premium</string>
+    <string name="premium_lifetime">Premium trọn đời</string>
+    <string name="premium_one_time">Thanh toán một lần, dùng mãi</string>
+    <string name="premium_buy_now">Mua ngay</string>
+    <string name="premium_restore">Khôi phục mua hàng</string>
+    
+    <!-- Premium Benefits -->
+    <string name="benefit_no_ads_title">Không quảng cáo</string>
+    <string name="benefit_no_ads_desc">Trải nghiệm mượt mà, không bị gián đoạn</string>
+    <string name="benefit_unlimited_title">Truy cập không giới hạn</string>
+    <string name="benefit_unlimited_desc">Dùng mọi tính năng mà không bị hạn chế</string>
+    <string name="benefit_priority_title">Tính năng ưu tiên</string>
+    <string name="benefit_priority_desc">Nhận các tính năng mới sớm nhất</string>
+    <string name="benefit_support_title">Hỗ trợ nhà phát triển</string>
+    <string name="benefit_support_desc">Giúp chúng tôi cải thiện ứng dụng</string>
+    
+    <!-- Premium Feature Chips -->
+    <string name="chip_no_ads">Không QC</string>
+    <string name="chip_unlimited">Không giới hạn</string>
+    <string name="chip_fast">Nhanh</string>
+    
+    <!-- Settings Screen -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_notifications">Thông báo</string>
+    <string name="settings_notifications_desc">Bật thông báo của ứng dụng</string>
+    <string name="settings_notifications_disabled_title">Thông báo đã tắt</string>
+    <string name="settings_notifications_disabled_desc">Bạn sẽ bỏ lỡ các cập nhật và nhắc nhở quan trọng.</string>
+    
+    <!-- Language -->
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_language_desc">Chọn ngôn ngữ ứng dụng</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="language_english">English</string>
+    
+    <!-- Premium -->
+    <string name="settings_go_premium">Nâng cấp Premium</string>
+    <string name="settings_go_premium_desc">Gỡ quảng cáo và mở khóa mọi tính năng</string>
+    
+    <!-- General -->
+    <string name="settings_rate_app">Đánh giá ứng dụng</string>
+    <string name="settings_rate_app_desc">Để lại đánh giá trên Google Play</string>
+    <string name="settings_share_app">Chia sẻ ứng dụng</string>
+    <string name="settings_share_app_desc">Giới thiệu Tủ thuốc tại gia tới bạn bè</string>
+    <string name="settings_about">Giới thiệu</string>
+    <string name="settings_about_desc">Thông tin ứng dụng và phiên bản</string>
+    <string name="settings_privacy_policy">Chính sách bảo mật</string>
+    <string name="settings_privacy_policy_desc">Cách chúng tôi xử lý dữ liệu của bạn</string>
+    <string name="settings_terms_of_service">Điều khoản dịch vụ</string>
+    <string name="settings_terms_of_service_desc">Điều khoản và điều kiện</string>
+    
+    <!-- Footer -->
+    <string name="footer_copyright">© 2025 Tủ thuốc tại gia</string>
+    <string name="footer_rights">Bản quyền đã được bảo lưu.</string>
+    <string name="footer_version">Phiên bản %1$s (%2$d)</string>
+    
+    <!-- Share Dialog -->
+    <string name="share_subject">Tủ thuốc tại gia – Sức khoẻ cả nhà</string>
+    <string name="share_text">Xem thử Tủ thuốc tại gia – Sức khoẻ cả nhà!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_via">Chia sẻ qua</string>
+</resources>

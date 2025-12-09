@@ -1,0 +1,179 @@
+package com.superkent.familydrugcabinet.data.local.entity
+
+import androidx.room.*
+import java.time.LocalDate
+import java.time.LocalDateTime
+
+// ============ ENUMS ============
+
+/**
+ * Types of usage actions logged for medicines
+ */
+enum class UsageActionType {
+    TOOK_DOSE,      // User took a dose of medicine
+    ADDED_STOCK,    // Added new stock to inventory
+    REMOVED_EXPIRED,// Removed expired medicine
+    EDITED_INFO     // Edited medicine information
+}
+
+// ============ TYPE CONVERTERS ============
+
+/**
+ * Room Type Converters for complex types
+ */
+class Converters {
+    @TypeConverter
+    fun fromLocalDate(value: LocalDate?): String? = value?.toString()
+
+    @TypeConverter
+    fun toLocalDate(value: String?): LocalDate? = value?.let(LocalDate::parse)
+
+    @TypeConverter
+    fun fromLocalDateTime(value: LocalDateTime?): String? = value?.toString()
+
+    @TypeConverter
+    fun toLocalDateTime(value: String?): LocalDateTime? = value?.let(LocalDateTime::parse)
+
+    @TypeConverter
+    fun fromUsageActionType(value: UsageActionType?): String? = value?.name
+
+    @TypeConverter
+    fun toUsageActionType(value: String?): UsageActionType? =
+        value?.let { UsageActionType.valueOf(it) }
+}
+
+// ============ CABINET & MEMBER ============
+
+/**
+ * Storage location for medicines (Home cabinet, Travel bag, Car kit...)
+ */
+@Entity(tableName = "cabinets")
+data class CabinetEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,                // "Nhà chính", "Túi du lịch"
+    val description: String? = null,
+    val isDefault: Boolean = false,
+    val sortOrder: Int = 0
+)
+
+/**
+ * Family member with health information
+ */
+@Entity(tableName = "members")
+data class MemberEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,                // "Bố", "Mẹ", "Bé Na"
+    val yearOfBirth: Int? = null,
+    val weightKg: Float? = null,
+    val notes: String? = null,       // Bệnh nền, dị ứng...
+    val hasLiverIssue: Boolean = false,
+    val hasKidneyIssue: Boolean = false
+)
+
+// ============ GROUP & DRUG REFERENCE ============
+
+/**
+ * Medicine category/group (Pain relief, Blood pressure, Digestive...)
+ */
+@Entity(tableName = "medicine_groups")
+data class MedicineGroupEntity(
+    @PrimaryKey val id: String,      // "pain_fever"
+    val label: String,               // "Hạ sốt – Giảm đau"
+    val iconKey: String,             // "pill", "heart", "stomach"...
+    val colorKey: String             // Map to extra colors
+)
+
+/**
+ * Drug reference/monograph information for active ingredients
+ */
+@Entity(tableName = "drug_monographs")
+data class DrugMonographEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val activeIngredient: String,        // "Paracetamol"
+    val therapeuticClass: String,        // "Giảm đau – hạ sốt"
+    val indicationsSummary: String,      // Mô tả rất ngắn
+    val safetySummary: String,           // Lưu ý chung
+    val commonSideEffects: String?,      // Tác dụng phụ
+    val specialWarnings: String?,        // Thai kỳ, gan, thận...
+    val tags: String? = null             // "Sốt;Đau đầu;Đau cơ"
+)
+
+// ============ MEDICINE & INVENTORY ============
+
+/**
+ * Individual medicine item (Paracetamol 500mg, Oresol...)
+ */
+@Entity(
+    tableName = "medicines",
+    indices = [Index("groupId"), Index("monographId")]
+)
+data class MedicineEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,                    // "Paracetamol 500mg"
+    val brandName: String? = null,       // Tên thương mại
+    val form: String,                    // "Viên nén", "Siro"
+    val strength: String? = null,        // "500mg"
+    val groupId: String,                 // FK -> MedicineGroupEntity.id
+    val monographId: Long? = null,       // FK -> DrugMonographEntity.id
+    val isPrescription: Boolean = false,
+    val isForChildren: Boolean = false,
+    val notes: String? = null
+)
+
+/**
+ * Inventory item - specific stock of a medicine in a cabinet
+ */
+@Entity(
+    tableName = "inventory_items",
+    foreignKeys = [
+        ForeignKey(
+            entity = MedicineEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["medicineId"],
+            onDelete = ForeignKey.CASCADE
+        ),
+        ForeignKey(
+            entity = CabinetEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["cabinetId"],
+            onDelete = ForeignKey.CASCADE
+        ),
+        ForeignKey(
+            entity = MemberEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["ownerMemberId"],
+            onDelete = ForeignKey.SET_NULL
+        )
+    ],
+    indices = [Index("medicineId"), Index("cabinetId"), Index("ownerMemberId")]
+)
+data class InventoryItemEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val medicineId: Long,
+    val cabinetId: Long,
+    val ownerMemberId: Long? = null, // Thuốc riêng của 1 người
+    val quantity: Float,             // 16
+    val unit: String,                // "viên", "gói", "ml"
+    val expiryDate: LocalDate?,
+    val locationNote: String? = null // "Ngăn trên", "Hộc trái"...
+)
+
+// ============ USAGE LOG ============
+
+/**
+ * Log of medicine usage and inventory changes
+ */
+@Entity(
+    tableName = "usage_logs",
+    indices = [Index("medicineId"), Index("memberId")]
+)
+data class UsageLogEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val medicineId: Long,
+    val memberId: Long?,
+    val actionType: UsageActionType,
+    val amount: Float?,               // +10, -2...
+    val unit: String?,                // "viên"
+    val at: LocalDateTime,
+    val notes: String? = null
+)

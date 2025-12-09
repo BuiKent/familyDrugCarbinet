@@ -1,0 +1,261 @@
+package com.superkent.familydrugcabinet.data.local.dao
+
+import androidx.room.*
+import com.superkent.familydrugcabinet.data.local.entity.*
+import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
+
+// ============ CABINET DAO ============
+
+@Dao
+interface CabinetDao {
+    @Query("SELECT * FROM cabinets ORDER BY sortOrder, name")
+    fun getAllCabinets(): Flow<List<CabinetEntity>>
+
+    @Query("SELECT * FROM cabinets WHERE isDefault = 1 LIMIT 1")
+    fun getDefaultCabinet(): Flow<CabinetEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(cabinet: CabinetEntity): Long
+
+    @Delete
+    suspend fun delete(cabinet: CabinetEntity)
+}
+
+// ============ MEMBER DAO ============
+
+@Dao
+interface MemberDao {
+    @Query("SELECT * FROM members ORDER BY name")
+    fun getAllMembers(): Flow<List<MemberEntity>>
+
+    @Query("SELECT * FROM members WHERE id = :id")
+    fun getMember(id: Long): Flow<MemberEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(member: MemberEntity): Long
+
+    @Delete
+    suspend fun delete(member: MemberEntity)
+}
+
+// ============ MEDICINE GROUP DAO ============
+
+@Dao
+interface MedicineGroupDao {
+    @Query("SELECT * FROM medicine_groups ORDER BY label")
+    fun getAllGroups(): Flow<List<MedicineGroupEntity>>
+
+    @Query("SELECT * FROM medicine_groups WHERE id = :id")
+    fun getGroup(id: String): Flow<MedicineGroupEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(groups: List<MedicineGroupEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(group: MedicineGroupEntity)
+}
+
+// ============ DRUG MONOGRAPH DAO ============
+
+@Dao
+interface DrugMonographDao {
+    @Query("""
+        SELECT * FROM drug_monographs
+        WHERE activeIngredient LIKE '%' || :query || '%'
+           OR indicationsSummary LIKE '%' || :query || '%'
+        ORDER BY activeIngredient
+        LIMIT 100
+    """)
+    fun searchMonographs(query: String): Flow<List<DrugMonographEntity>>
+
+    @Query("""
+        SELECT * FROM drug_monographs
+        WHERE therapeuticClass = :therapeuticClass
+        ORDER BY activeIngredient
+    """)
+    fun getMonographsByClass(therapeuticClass: String): Flow<List<DrugMonographEntity>>
+
+    @Query("SELECT * FROM drug_monographs WHERE id = :id")
+    fun getMonograph(id: Long): Flow<DrugMonographEntity?>
+
+    @Query("SELECT DISTINCT therapeuticClass FROM drug_monographs ORDER BY therapeuticClass")
+    fun getAllTherapeuticClasses(): Flow<List<String>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(monographs: List<DrugMonographEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(monograph: DrugMonographEntity): Long
+}
+
+// ============ MEDICINE DAO ============
+
+@Dao
+interface MedicineDao {
+    @Query("SELECT * FROM medicines ORDER BY name")
+    fun getAllMedicines(): Flow<List<MedicineEntity>>
+
+    @Query("SELECT * FROM medicines WHERE groupId = :groupId ORDER BY name")
+    fun getMedicinesByGroup(groupId: String): Flow<List<MedicineEntity>>
+
+    @Query("SELECT * FROM medicines WHERE id = :id")
+    fun getMedicine(id: Long): Flow<MedicineEntity?>
+
+    @Query("""
+        SELECT * FROM medicines 
+        WHERE name LIKE '%' || :query || '%' 
+           OR brandName LIKE '%' || :query || '%'
+        ORDER BY name
+        LIMIT 100
+    """)
+    fun searchMedicines(query: String): Flow<List<MedicineEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(medicine: MedicineEntity): Long
+
+    @Delete
+    suspend fun delete(medicine: MedicineEntity)
+}
+
+// ============ INVENTORY DAO ============
+
+@Dao
+interface InventoryDao {
+    @Query("""
+        SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
+               mg.label as groupLabel, mg.colorKey
+        FROM inventory_items i
+        JOIN medicines m ON m.id = i.medicineId
+        LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        ORDER BY i.expiryDate IS NULL, i.expiryDate
+    """)
+    fun getAllInventoryWithMedicine(): Flow<List<InventoryWithMedicine>>
+
+    @Query("""
+        SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
+               mg.label as groupLabel, mg.colorKey
+        FROM inventory_items i
+        JOIN medicines m ON m.id = i.medicineId
+        LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        WHERE m.groupId = :groupId
+        ORDER BY i.expiryDate IS NULL, i.expiryDate
+    """)
+    fun getInventoryForGroup(groupId: String): Flow<List<InventoryWithMedicine>>
+
+    @Query("""
+        SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
+               mg.label as groupLabel, mg.colorKey
+        FROM inventory_items i
+        JOIN medicines m ON m.id = i.medicineId
+        LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        WHERE i.medicineId = :medicineId
+    """)
+    fun getInventoryForMedicine(medicineId: Long): Flow<List<InventoryWithMedicine>>
+
+    @Query("SELECT COUNT(*) FROM inventory_items")
+    fun getTotalCount(): Flow<Int>
+
+    @Query("""
+        SELECT COUNT(*) FROM inventory_items 
+        WHERE expiryDate IS NOT NULL 
+        AND expiryDate < :date
+    """)
+    fun getExpiredCount(date: LocalDate): Flow<Int>
+
+    @Query("""
+        SELECT COUNT(*) FROM inventory_items 
+        WHERE expiryDate IS NOT NULL 
+        AND expiryDate >= :startDate 
+        AND expiryDate < :endDate
+    """)
+    fun getExpiringSoonCount(startDate: LocalDate, endDate: LocalDate): Flow<Int>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(item: InventoryItemEntity): Long
+
+    @Query("UPDATE inventory_items SET quantity = :quantity WHERE id = :id")
+    suspend fun updateQuantity(id: Long, quantity: Float)
+
+    @Delete
+    suspend fun delete(item: InventoryItemEntity)
+}
+
+/**
+ * Projection model for inventory with medicine details
+ */
+data class InventoryWithMedicine(
+    @Embedded val inventory: InventoryItemEntity,
+    val medicineName: String,
+    val groupId: String,
+    val form: String,
+    val strength: String?,
+    val groupLabel: String?,
+    val colorKey: String?
+)
+
+// ============ USAGE LOG DAO ============
+
+@Dao
+interface UsageLogDao {
+    @Insert
+    suspend fun insert(log: UsageLogEntity)
+
+    @Query("""
+        SELECT m.name, COUNT(*) as timesUsed
+        FROM usage_logs u
+        JOIN medicines m ON m.id = u.medicineId
+        WHERE u.actionType = 'TOOK_DOSE'
+          AND u.at >= :from
+        GROUP BY u.medicineId
+        ORDER BY timesUsed DESC
+        LIMIT 10
+    """)
+    fun getTopUsedMedicines(from: String): Flow<List<TopUsedRow>>
+
+    @Query("""
+        SELECT * FROM usage_logs 
+        ORDER BY at DESC 
+        LIMIT :limit
+    """)
+    fun getRecentLogs(limit: Int): Flow<List<UsageLogEntity>>
+}
+
+/**
+ * Projection for top used medicines
+ */
+data class TopUsedRow(
+    val name: String,
+    val timesUsed: Int
+)
+
+// ============ GROUP SUMMARY DAO ============
+
+@Dao
+interface GroupSummaryDao {
+    @Query("""
+        SELECT mg.id, mg.label, mg.iconKey, mg.colorKey,
+               COUNT(DISTINCT i.id) as totalCount,
+               SUM(CASE WHEN i.expiryDate IS NOT NULL AND i.expiryDate < :today THEN 1 ELSE 0 END) as expiredCount,
+               SUM(CASE WHEN i.expiryDate IS NOT NULL AND i.expiryDate >= :today AND i.expiryDate < :soonDate THEN 1 ELSE 0 END) as expiringSoonCount
+        FROM medicine_groups mg
+        LEFT JOIN medicines m ON m.groupId = mg.id
+        LEFT JOIN inventory_items i ON i.medicineId = m.id
+        GROUP BY mg.id
+        ORDER BY mg.label
+    """)
+    fun getGroupSummaries(today: LocalDate, soonDate: LocalDate): Flow<List<GroupSummary>>
+}
+
+/**
+ * Summary data for a medicine group
+ */
+data class GroupSummary(
+    val id: String,
+    val label: String,
+    val iconKey: String,
+    val colorKey: String,
+    val totalCount: Int,
+    val expiredCount: Int,
+    val expiringSoonCount: Int
+)

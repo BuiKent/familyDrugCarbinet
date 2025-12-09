@@ -1,0 +1,113 @@
+package com.superkent.familydrugcabinet.data.local
+
+import android.content.Context
+import android.util.Log
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity
+import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
+import com.superkent.familydrugcabinet.data.local.entity.MedicineGroupEntity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.withContext
+
+/**
+ * Utility to seed initial data into the database from JSON assets
+ */
+class DatabaseSeeder(
+    private val context: Context,
+    private val database: AppDatabase
+) {
+    private val gson = Gson()
+    private val tag = "DatabaseSeeder"
+
+    /**
+     * Seed all initial data (call on first app launch)
+     */
+    suspend fun seedIfEmpty() = withContext(Dispatchers.IO) {
+        try {
+            // Check if already seeded
+            val existingGroups = database.medicineGroupDao().getAllGroups().firstOrNull()
+            if (!existingGroups.isNullOrEmpty()) {
+                Log.d(tag, "Database already seeded, skipping")
+                return@withContext
+            }
+
+            Log.d(tag, "Seeding database...")
+            
+            // Seed medicine groups
+            seedMedicineGroups()
+            
+            // Seed drug monographs
+            seedDrugMonographs()
+            
+            // Seed default cabinet
+            seedDefaultCabinet()
+            
+            Log.d(tag, "Database seeding complete")
+        } catch (e: Exception) {
+            Log.e(tag, "Error seeding database", e)
+        }
+    }
+
+    private suspend fun seedMedicineGroups() {
+        try {
+            val json = context.assets.open("seed/medicine_groups.json")
+                .bufferedReader()
+                .use { it.readText() }
+
+            val type = object : TypeToken<List<MedicineGroupEntity>>() {}.type
+            val groups: List<MedicineGroupEntity> = gson.fromJson(json, type)
+            
+            database.medicineGroupDao().upsertAll(groups)
+            Log.d(tag, "Seeded ${groups.size} medicine groups")
+        } catch (e: Exception) {
+            Log.e(tag, "Error seeding medicine groups", e)
+        }
+    }
+
+    private suspend fun seedDrugMonographs() {
+        try {
+            val json = context.assets.open("seed/drug_monographs.json")
+                .bufferedReader()
+                .use { it.readText() }
+
+            val type = object : TypeToken<List<DrugMonographEntity>>() {}.type
+            val monographs: List<DrugMonographEntity> = gson.fromJson(json, type)
+            
+            database.drugMonographDao().upsertAll(monographs)
+            Log.d(tag, "Seeded ${monographs.size} drug monographs")
+        } catch (e: Exception) {
+            Log.e(tag, "Error seeding drug monographs", e)
+        }
+    }
+
+    private suspend fun seedDefaultCabinet() {
+        try {
+            val defaultCabinet = CabinetEntity(
+                name = "Nhà chính",
+                description = "Tủ thuốc gia đình",
+                isDefault = true,
+                sortOrder = 0
+            )
+            database.cabinetDao().upsert(defaultCabinet)
+            Log.d(tag, "Seeded default cabinet")
+        } catch (e: Exception) {
+            Log.e(tag, "Error seeding default cabinet", e)
+        }
+    }
+
+    companion object {
+        @Volatile
+        private var INSTANCE: DatabaseSeeder? = null
+
+        fun getInstance(context: Context): DatabaseSeeder {
+            return INSTANCE ?: synchronized(this) {
+                val database = AppDatabase.getInstance(context)
+                val instance = DatabaseSeeder(context.applicationContext, database)
+                INSTANCE = instance
+                instance
+            }
+        }
+    }
+}

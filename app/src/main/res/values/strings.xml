@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="rate_app">Rate App</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    
+    <!-- Home Screen -->
+    <string name="home_welcome">Welcome to Home</string>
+    
+    <!-- History Screen -->
+    <string name="history_title">History List</string>
+    
+    <!-- Onboarding Screen -->
+    <string name="onboarding_welcome">Welcome to\nTủ thuốc tại gia</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_app_name">Tủ thuốc tại gia</string>
+    <string name="onboarding_description">Organize your family\'s medicines, track stock, and keep important health info together in one place.</string>
+    <string name="onboarding_features_title">Key Features</string>
+    <string name="onboarding_feature1_title">Organize Medicines</string>
+    <string name="onboarding_feature1_desc">Sort pills, syrups, and supplies by family member</string>
+    <string name="onboarding_feature2_title">Stock Reminders</string>
+    <string name="onboarding_feature2_desc">Get alerts before essentials run out</string>
+    <string name="onboarding_feature3_title">Share Notes</string>
+    <string name="onboarding_feature3_desc">Share treatment notes with your family</string>
+    <string name="onboarding_notifications_title">Notifications</string>
+    <string name="onboarding_notifications_desc">Allow notifications to get refill reminders and health tips. You can change this anytime in Settings.</string>
+    <string name="onboarding_notifications_default">Notifications are enabled by default on this Android version.</string>
+    <string name="onboarding_ready_title">Ready to Start?</string>
+    <string name="onboarding_ready_desc">Rate the app to support development, or start organizing your cabinet right away!</string>
+    
+    <!-- Premium Screen -->
+    <string name="premium_coming_soon">Premium features will be available soon.\nBilling integration requires Google Play Console setup.</string>
+    <string name="premium_thank_you">Thank You!</string>
+    <string name="premium_unlocked">You\'ve unlocked Lifetime Premium</string>
+    <string name="premium_enjoy">Enjoy Tủ thuốc tại gia ad-free with all premium features!</string>
+    <string name="premium_unlock">Unlock Premium</string>
+    <string name="premium_lifetime">Lifetime Premium</string>
+    <string name="premium_one_time">One-time payment, use forever</string>
+    <string name="premium_buy_now">Buy Now</string>
+    <string name="premium_restore">Restore Purchases</string>
+    
+    <!-- Premium Benefits -->
+    <string name="benefit_no_ads_title">No Ads</string>
+    <string name="benefit_no_ads_desc">Smooth experience without interruptions</string>
+    <string name="benefit_unlimited_title">Unlimited Access</string>
+    <string name="benefit_unlimited_desc">Access all features without limits</string>
+    <string name="benefit_priority_title">Priority Features</string>
+    <string name="benefit_priority_desc">Get new features first</string>
+    <string name="benefit_support_title">Support Developer</string>
+    <string name="benefit_support_desc">Help us improve the app</string>
+    
+    <!-- Premium Feature Chips -->
+    <string name="chip_no_ads">No Ads</string>
+    <string name="chip_unlimited">Unlimited</string>
+    <string name="chip_fast">Fast</string>
+    
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_desc">Enable app notifications</string>
+    <string name="settings_notifications_disabled_title">Notifications Disabled</string>
+    <string name="settings_notifications_disabled_desc">You won\'t receive important updates and reminders.</string>
+    
+    <!-- Language -->
+    <string name="settings_language">Language</string>
+    <string name="settings_language_desc">Select app language</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="language_english">English</string>
+    
+    <!-- Premium -->
+    <string name="settings_go_premium">Go Premium</string>
+    <string name="settings_go_premium_desc">Remove ads and unlock all features</string>
+    
+    <!-- General -->
+    <string name="settings_rate_app">Rate App</string>
+    <string name="settings_rate_app_desc">Leave a review on Google Play</string>
+    <string name="settings_share_app">Share App</string>
+    <string name="settings_share_app_desc">Tell your friends about Tủ thuốc tại gia</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_desc">App information and version</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_privacy_policy_desc">How we handle your data</string>
+    <string name="settings_terms_of_service">Terms of Service</string>
+    <string name="settings_terms_of_service_desc">Terms and conditions</string>
+    
+    <!-- Footer -->
+    <string name="footer_copyright">© 2025 Tủ thuốc tại gia</string>
+    <string name="footer_rights">All rights reserved.</string>
+    <string name="footer_version">Version %1$s (%2$d)</string>
+    
+    <!-- Share Dialog -->
+    <string name="share_subject">Tủ thuốc tại gia – Sức khoẻ cả nhà</string>
+    <string name="share_text">Check out Tủ thuốc tại gia – Sức khoẻ cả nhà!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_via">Share via</string>
+</resources>

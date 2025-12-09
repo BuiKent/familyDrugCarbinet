@@ -1,0 +1,137 @@
+[
+    {
+        "activeIngredient": "Paracetamol",
+        "therapeuticClass": "Hạ sốt – Giảm đau",
+        "indicationsSummary": "Giảm đau nhẹ đến vừa và hạ sốt trong các trường hợp cảm, nhiễm virus, sau tiêm, đau đầu, đau cơ.",
+        "safetySummary": "Không dùng quá liều khuyến cáo ghi trên nhãn. Thận trọng nếu có bệnh gan, uống nhiều rượu hoặc đang dùng thuốc khác cũng chứa paracetamol.",
+        "commonSideEffects": "Buồn nôn, khó chịu nhẹ vùng thượng vị; hiếm gặp phát ban dị ứng.",
+        "specialWarnings": "Quá liều có thể gây tổn thương gan nặng. Không tự dùng kéo dài trên 3–5 ngày liên tục nếu không có chỉ định bác sĩ.",
+        "tags": "Sốt;Đau đầu;Đau cơ"
+    },
+    {
+        "activeIngredient": "Ibuprofen",
+        "therapeuticClass": "Giảm đau – Kháng viêm",
+        "indicationsSummary": "Giảm đau nhẹ đến vừa, chống viêm trong đau cơ xương, đau răng, đau đầu, đau bụng kinh, sốt khi các thuốc khác không phù hợp.",
+        "safetySummary": "Nên uống sau ăn. Thận trọng ở người có tiền sử loét dạ dày – tá tràng, bệnh tim mạch, suy thận.",
+        "commonSideEffects": "Đầy bụng, ợ nóng, đau thượng vị; nhức đầu, chóng mặt nhẹ.",
+        "specialWarnings": "Không lạm dụng ở người cao tuổi hoặc có bệnh lý tim mạch, thận. Tránh dùng đồng thời với nhiều NSAID khác.",
+        "tags": "Đau khớp;Đau cơ;Đau răng"
+    },
+    {
+        "activeIngredient": "Loperamide",
+        "therapeuticClass": "Tiêu hoá – Chống tiêu chảy",
+        "indicationsSummary": "Giảm triệu chứng tiêu chảy cấp không biến chứng ở người lớn khi không có dấu hiệu mất nước nặng, sốt cao hoặc máu trong phân.",
+        "safetySummary": "Không dùng kéo dài. Nếu sau 2 ngày không cải thiện, cần đi khám. Bù nước và điện giải vẫn là quan trọng nhất.",
+        "commonSideEffects": "Táo bón nhẹ, chướng bụng, buồn nôn.",
+        "specialWarnings": "Không dùng cho trẻ nhỏ trừ khi có chỉ định bác sĩ. Không dùng khi nghi ngờ nhiễm trùng ruột nặng.",
+        "tags": "Tiêu chảy;Rối loạn tiêu hoá"
+    },
+    {
+        "activeIngredient": "Dung dịch bù nước điện giải (ORS)",
+        "therapeuticClass": "Tiêu hoá – Bù nước",
+        "indicationsSummary": "Bù nước và điện giải trong tiêu chảy, nôn, mất nước nhẹ đến vừa.",
+        "safetySummary": "Hoà tan đúng tỉ lệ hướng dẫn. Uống từng ngụm nhỏ, chia nhiều lần.",
+        "commonSideEffects": "Thường dung nạp tốt; đôi khi đầy bụng nhẹ.",
+        "specialWarnings": "Mất nước nặng (mệt nhiều, khát nhiều, tiểu ít, lơ mơ) cần đi cấp cứu thay vì tự điều trị tại nhà.",
+        "tags": "Tiêu chảy;Mất nước;Sốt cao"
+    },
+    {
+        "activeIngredient": "Omeprazole",
+        "therapeuticClass": "Tiêu hoá – Giảm tiết acid dạ dày",
+        "indicationsSummary": "Giảm triệu chứng ợ nóng, trào ngược, đau vùng thượng vị do tăng tiết acid hoặc loét dạ dày – tá tràng theo chỉ định bác sĩ.",
+        "safetySummary": "Thường dùng buổi sáng trước ăn. Không tự dùng kéo dài nếu chưa có chẩn đoán rõ ràng.",
+        "commonSideEffects": "Đau đầu, buồn nôn, đầy bụng.",
+        "specialWarnings": "Dùng dài ngày cần được bác sĩ theo dõi; có thể làm thay đổi hấp thu một số thuốc khác.",
+        "tags": "Trào ngược;Viêm loét dạ dày"
+    },
+    {
+        "activeIngredient": "Cetirizine",
+        "therapeuticClass": "Kháng histamin thế hệ 2",
+        "indicationsSummary": "Giảm triệu chứng dị ứng như hắt hơi, chảy mũi, ngứa mũi, mề đay, ngứa da.",
+        "safetySummary": "Có thể gây buồn ngủ nhẹ ở một số người; nên dùng buổi tối khi mới bắt đầu.",
+        "commonSideEffects": "Khô miệng, buồn ngủ nhẹ, mệt mỏi.",
+        "specialWarnings": "Thận trọng khi lái xe, vận hành máy móc nếu cảm thấy buồn ngủ. Điều chỉnh liều ở người suy thận.",
+        "tags": "Viêm mũi dị ứng;Mề đay;Ngứa da"
+    },
+    {
+        "activeIngredient": "Loratadine",
+        "therapeuticClass": "Kháng histamin thế hệ 2",
+        "indicationsSummary": "Điều trị triệu chứng viêm mũi dị ứng, mề đay mạn tính.",
+        "safetySummary": "Ít gây buồn ngủ hơn kháng histamin thế hệ 1 nhưng vẫn nên chú ý trong những ngày đầu dùng.",
+        "commonSideEffects": "Đau đầu, khô miệng, mệt nhẹ.",
+        "specialWarnings": "Điều chỉnh liều ở người suy gan nặng.",
+        "tags": "Viêm mũi dị ứng;Mề đay"
+    },
+    {
+        "activeIngredient": "Amlodipine",
+        "therapeuticClass": "Thuốc hạ huyết áp – Chẹn kênh canxi",
+        "indicationsSummary": "Điều trị tăng huyết áp và đau thắt ngực mạn tính theo chỉ định bác sĩ.",
+        "safetySummary": "Dùng mỗi ngày một lần, thường không được tự ý ngưng đột ngột.",
+        "commonSideEffects": "Phù mắt cá chân nhẹ, đỏ bừng mặt, nhức đầu.",
+        "specialWarnings": "Mọi điều chỉnh liều cần theo dõi huyết áp và do bác sĩ chỉ định.",
+        "tags": "Tăng huyết áp;Đau thắt ngực"
+    },
+    {
+        "activeIngredient": "Losartan",
+        "therapeuticClass": "Thuốc hạ huyết áp – Ức chế thụ thể angiotensin",
+        "indicationsSummary": "Điều trị tăng huyết áp, có thể dùng ở bệnh nhân đái tháo đường có tổn thương thận theo chỉ định bác sĩ.",
+        "safetySummary": "Không tự ý phối hợp với các thuốc lợi tiểu, bổ sung kali hoặc thuốc ức chế men chuyển nếu không có hướng dẫn.",
+        "commonSideEffects": "Chóng mặt, mệt nhẹ, đôi khi tăng kali máu.",
+        "specialWarnings": "Không dùng cho phụ nữ có thai. Cần xét nghiệm chức năng thận định kỳ ở bệnh nhân nguy cơ.",
+        "tags": "Tăng huyết áp;Bệnh thận"
+    },
+    {
+        "activeIngredient": "Vitamin C",
+        "therapeuticClass": "Vitamin – Khoáng chất",
+        "indicationsSummary": "Bổ sung vitamin C khi khẩu phần ăn không đủ hoặc trong một số giai đoạn cơ thể cần nhiều hơn.",
+        "safetySummary": "Không nên dùng liều rất cao kéo dài nếu không có chỉ định.",
+        "commonSideEffects": "Rối loạn tiêu hoá nhẹ, tăng nguy cơ sỏi thận oxalat nếu dùng liều cao lâu ngày.",
+        "specialWarnings": "Người có tiền sử sỏi thận cần hỏi ý kiến bác sĩ trước khi dùng liều cao.",
+        "tags": "Bổ sung;Mệt mỏi;Đề kháng"
+    },
+    {
+        "activeIngredient": "Multivitamin tổng hợp",
+        "therapeuticClass": "Vitamin – Khoáng chất",
+        "indicationsSummary": "Bổ sung nhiều vitamin và khoáng chất khi chế độ ăn không cân đối hoặc trong thời kỳ hồi phục.",
+        "safetySummary": "Không uống quá liều khuyến cáo. Không nên dùng song song nhiều chế phẩm multivitamin khác nhau.",
+        "commonSideEffects": "Rối loạn tiêu hoá nhẹ, nước tiểu vàng sẫm do một số vitamin tan trong nước.",
+        "specialWarnings": "Người có bệnh gan, thận hoặc rối loạn chuyển hoá sắt nên hỏi ý kiến bác sĩ.",
+        "tags": "Bổ sung;Mệt mỏi;Suy nhược"
+    },
+    {
+        "activeIngredient": "Dung dịch sát khuẩn Povidone-iod",
+        "therapeuticClass": "Sát khuẩn ngoài da",
+        "indicationsSummary": "Sát khuẩn vết thương nhỏ, vết trầy xước, vùng da cần làm sạch trước khi băng.",
+        "safetySummary": "Chỉ dùng ngoài da, không bôi trên diện rộng lâu dài, tránh dùng cho người dị ứng với iod.",
+        "commonSideEffects": "Kích ứng da nhẹ, khô da.",
+        "specialWarnings": "Người có bệnh tuyến giáp cần thận trọng khi dùng trên diện rộng hoặc kéo dài.",
+        "tags": "Vết thương nhỏ;Sát khuẩn"
+    },
+    {
+        "activeIngredient": "Dextromethorphan",
+        "therapeuticClass": "Ho – Hô hấp",
+        "indicationsSummary": "Giảm ho khan do kích thích họng, không có đờm.",
+        "safetySummary": "Không dùng cho trẻ dưới 6 tuổi. Không dùng khi ho có đờm cần được tống ra.",
+        "commonSideEffects": "Buồn ngủ nhẹ, chóng mặt, buồn nôn.",
+        "specialWarnings": "Không phối hợp với thuốc ức chế MAO. Thận trọng khi lái xe.",
+        "tags": "Ho khan;Cảm cúm"
+    },
+    {
+        "activeIngredient": "Ambroxol",
+        "therapeuticClass": "Ho – Hô hấp",
+        "indicationsSummary": "Làm loãng đờm, hỗ trợ tống đờm trong các bệnh hô hấp có đờm đặc.",
+        "safetySummary": "Uống nhiều nước để hỗ trợ tác dụng long đờm.",
+        "commonSideEffects": "Rối loạn tiêu hoá nhẹ, phát ban hiếm gặp.",
+        "specialWarnings": "Thận trọng ở bệnh nhân loét dạ dày. Không dùng cho phụ nữ có thai 3 tháng đầu.",
+        "tags": "Ho đờm;Viêm phế quản"
+    },
+    {
+        "activeIngredient": "Hydrocortisone cream 1%",
+        "therapeuticClass": "Da liễu – Corticoid bôi",
+        "indicationsSummary": "Giảm ngứa, viêm da do dị ứng, côn trùng cắn, chàm nhẹ.",
+        "safetySummary": "Chỉ bôi mỏng, diện tích nhỏ, thời gian ngắn (dưới 7 ngày). Không bôi lên mặt, vùng sinh dục trẻ em.",
+        "commonSideEffects": "Mỏng da, teo da nếu dùng lâu.",
+        "specialWarnings": "Không dùng trên vết thương hở, nhiễm trùng da chưa được điều trị.",
+        "tags": "Ngứa;Viêm da;Dị ứng da"
+    }
+]
