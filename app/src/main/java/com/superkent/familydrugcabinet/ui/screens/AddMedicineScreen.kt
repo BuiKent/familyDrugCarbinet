@@ -1,0 +1,659 @@
+package com.superkent.familydrugcabinet.ui.screens
+
+import androidx.compose.animation.*
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.superkent.familydrugcabinet.data.local.entity.*
+import com.superkent.familydrugcabinet.ui.cabinet.AddMedicineStep
+import com.superkent.familydrugcabinet.ui.cabinet.AddMedicineViewModel
+import com.superkent.familydrugcabinet.ui.components.*
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+
+/**
+ * Add Medicine Screen - 4-step wizard to add new medicine
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddMedicineScreen(
+    onBackClick: () -> Unit,
+    onSuccess: () -> Unit
+) {
+    val context = LocalContext.current
+    val viewModel: AddMedicineViewModel = viewModel(
+        factory = AddMedicineViewModel.provideFactory(context)
+    )
+    val uiState by viewModel.uiState.collectAsState()
+    val isDarkTheme = isSystemInDarkTheme()
+    
+    // Handle success
+    LaunchedEffect(uiState.saveSuccess) {
+        if (uiState.saveSuccess) {
+            onSuccess()
+        }
+    }
+    
+    GlassScaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = getStepTitle(uiState.currentStep),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isDarkTheme) Color.White else Color.Black
+                    )
+                },
+                navigationIcon = {
+                    IconButton(
+                        onClick = {
+                            if (uiState.currentStep == AddMedicineStep.SELECT_GROUP) {
+                                onBackClick()
+                            } else {
+                                viewModel.goToPreviousStep()
+                            }
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Quay lại",
+                            tint = if (isDarkTheme) Color.White else Color.Black
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent
+                ),
+                windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+            )
+        }
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
+                    top = paddingValues.calculateTopPadding(),
+                    end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
+                    bottom = 16.dp
+                )
+        ) {
+            // Progress indicator
+            LinearProgressIndicator(
+                progress = { uiState.stepProgress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(4.dp),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = if (isDarkTheme) Color.White.copy(alpha = 0.1f)
+                            else Color.Black.copy(alpha = 0.05f)
+            )
+            
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            // Step indicator text
+            Text(
+                text = "Bước ${uiState.currentStep.ordinal + 1}/4",
+                style = MaterialTheme.typography.bodySmall,
+                color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                       else Color.Black.copy(alpha = 0.5f)
+            )
+            
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            // Step content
+            Box(modifier = Modifier.weight(1f)) {
+                when (uiState.currentStep) {
+                    AddMedicineStep.SELECT_GROUP -> Step1SelectGroup(
+                        groups = uiState.groups,
+                        selectedGroup = uiState.selectedGroup,
+                        onGroupSelect = { viewModel.selectGroup(it) },
+                        isDarkTheme = isDarkTheme
+                    )
+                    AddMedicineStep.SELECT_MONOGRAPH -> Step2SelectMonograph(
+                        monographs = uiState.monographs,
+                        selectedMonograph = uiState.selectedMonograph,
+                        isManualEntry = uiState.isManualEntry,
+                        searchQuery = uiState.monographSearchQuery,
+                        onSearchChange = { viewModel.updateMonographSearch(it) },
+                        onMonographSelect = { viewModel.selectMonograph(it) },
+                        onManualEntry = { viewModel.setManualEntry() },
+                        isDarkTheme = isDarkTheme
+                    )
+                    AddMedicineStep.MEDICINE_INFO -> Step3MedicineInfo(
+                        viewModel = viewModel,
+                        uiState = uiState,
+                        isDarkTheme = isDarkTheme
+                    )
+                    AddMedicineStep.INVENTORY_INFO -> Step4InventoryInfo(
+                        viewModel = viewModel,
+                        uiState = uiState,
+                        isDarkTheme = isDarkTheme
+                    )
+                }
+            }
+            
+            // Error message
+            uiState.errorMessage?.let { error ->
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = error,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFEF4444)
+                )
+            }
+            
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            // Next/Save button
+            Button(
+                onClick = {
+                    if (uiState.currentStep == AddMedicineStep.INVENTORY_INFO) {
+                        viewModel.saveMedicine()
+                    } else {
+                        viewModel.goToNextStep()
+                    }
+                },
+                enabled = uiState.canGoNext && !uiState.isSaving,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
+            ) {
+                if (uiState.isSaving) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        color = Color.White,
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    Text(
+                        text = if (uiState.currentStep == AddMedicineStep.INVENTORY_INFO) 
+                            "Lưu thuốc" else "Tiếp tục",
+                        modifier = Modifier.padding(vertical = 4.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Icon(
+                        imageVector = if (uiState.currentStep == AddMedicineStep.INVENTORY_INFO)
+                            Icons.Rounded.Check else Icons.Rounded.ChevronRight,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun getStepTitle(step: AddMedicineStep): String {
+    return when (step) {
+        AddMedicineStep.SELECT_GROUP -> "Chọn nhóm thuốc"
+        AddMedicineStep.SELECT_MONOGRAPH -> "Chọn hoạt chất"
+        AddMedicineStep.MEDICINE_INFO -> "Thông tin thuốc"
+        AddMedicineStep.INVENTORY_INFO -> "Thông tin tồn kho"
+    }
+}
+
+@Composable
+private fun Step1SelectGroup(
+    groups: List<MedicineGroupEntity>,
+    selectedGroup: MedicineGroupEntity?,
+    onGroupSelect: (MedicineGroupEntity) -> Unit,
+    isDarkTheme: Boolean
+) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        items(groups) { group ->
+            val isSelected = selectedGroup?.id == group.id
+            val groupColor = getGroupColor(group.colorKey)
+            
+            BlurredGlassCard(
+                modifier = Modifier.height(100.dp),
+                shape = RoundedCornerShape(16.dp),
+                borderColor = if (isSelected) groupColor else Color.Transparent,
+                onClick = { onGroupSelect(group) }
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = getGroupIcon(group.iconKey),
+                        contentDescription = null,
+                        tint = groupColor,
+                        modifier = Modifier.size(32.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = group.label,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (isDarkTheme) Color.White else Color.Black
+                    )
+                }
+                
+                if (isSelected) {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.TopEnd
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.CheckCircle,
+                            contentDescription = null,
+                            tint = groupColor,
+                            modifier = Modifier
+                                .padding(8.dp)
+                                .size(20.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Step2SelectMonograph(
+    monographs: List<DrugMonographEntity>,
+    selectedMonograph: DrugMonographEntity?,
+    isManualEntry: Boolean,
+    searchQuery: String,
+    onSearchChange: (String) -> Unit,
+    onMonographSelect: (DrugMonographEntity) -> Unit,
+    onManualEntry: () -> Unit,
+    isDarkTheme: Boolean
+) {
+    Column {
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = onSearchChange,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Tìm hoạt chất...") },
+            leadingIcon = { Icon(Icons.Rounded.Search, null) },
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp)
+        )
+        
+        Spacer(modifier = Modifier.height(12.dp))
+        
+        // Manual entry option
+        BlurredGlassCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
+            borderColor = if (isManualEntry) MaterialTheme.colorScheme.primary else Color.Transparent,
+            onClick = onManualEntry
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Edit,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text(
+                        text = "Nhập thủ công",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Medium,
+                        color = if (isDarkTheme) Color.White else Color.Black
+                    )
+                    Text(
+                        text = "Không chọn từ dược thư",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                               else Color.Black.copy(alpha = 0.5f)
+                    )
+                }
+                if (isManualEntry) {
+                    Spacer(modifier = Modifier.weight(1f))
+                    Icon(Icons.Rounded.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
+                }
+            }
+        }
+        
+        Spacer(modifier = Modifier.height(12.dp))
+        
+        // Monograph list
+        val filtered = monographs.filter {
+            searchQuery.isBlank() || 
+            it.activeIngredient.contains(searchQuery, ignoreCase = true)
+        }
+        
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(filtered) { monograph ->
+                val isSelected = selectedMonograph?.id == monograph.id
+                
+                BlurredGlassCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    borderColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                    onClick = { onMonographSelect(monograph) }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = monograph.activeIngredient,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = if (isDarkTheme) Color.White else Color.Black
+                            )
+                            Text(
+                                text = monograph.therapeuticClass,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                        if (isSelected) {
+                            Icon(Icons.Rounded.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Step3MedicineInfo(
+    viewModel: AddMedicineViewModel,
+    uiState: com.superkent.familydrugcabinet.ui.cabinet.AddMedicineUiState,
+    isDarkTheme: Boolean
+) {
+    Column(
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        OutlinedTextField(
+            value = uiState.medicineName,
+            onValueChange = { viewModel.updateMedicineName(it) },
+            label = { Text("Tên thuốc *") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp)
+        )
+        
+        OutlinedTextField(
+            value = uiState.brandName,
+            onValueChange = { viewModel.updateBrandName(it) },
+            label = { Text("Tên thương mại") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp)
+        )
+        
+        // Form dropdown
+        var formExpanded by remember { mutableStateOf(false) }
+        ExposedDropdownMenuBox(
+            expanded = formExpanded,
+            onExpandedChange = { formExpanded = it }
+        ) {
+            OutlinedTextField(
+                value = uiState.form,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text("Dạng bào chế *") },
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = formExpanded) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .menuAnchor(),
+                shape = RoundedCornerShape(12.dp)
+            )
+            ExposedDropdownMenu(
+                expanded = formExpanded,
+                onDismissRequest = { formExpanded = false }
+            ) {
+                viewModel.formOptions.forEach { form ->
+                    DropdownMenuItem(
+                        text = { Text(form) },
+                        onClick = {
+                            viewModel.updateForm(form)
+                            formExpanded = false
+                        }
+                    )
+                }
+            }
+        }
+        
+        OutlinedTextField(
+            value = uiState.strength,
+            onValueChange = { viewModel.updateStrength(it) },
+            label = { Text("Hàm lượng (vd: 500mg)") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp)
+        )
+        
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable { viewModel.updateIsPrescription(!uiState.isPrescription) }
+            ) {
+                Checkbox(
+                    checked = uiState.isPrescription,
+                    onCheckedChange = { viewModel.updateIsPrescription(it) }
+                )
+                Text("Thuốc kê đơn", color = if (isDarkTheme) Color.White else Color.Black)
+            }
+            
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable { viewModel.updateIsForChildren(!uiState.isForChildren) }
+            ) {
+                Checkbox(
+                    checked = uiState.isForChildren,
+                    onCheckedChange = { viewModel.updateIsForChildren(it) }
+                )
+                Text("Cho trẻ em", color = if (isDarkTheme) Color.White else Color.Black)
+            }
+        }
+        
+        OutlinedTextField(
+            value = uiState.notes,
+            onValueChange = { viewModel.updateNotes(it) },
+            label = { Text("Ghi chú") },
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 2,
+            shape = RoundedCornerShape(12.dp)
+        )
+    }
+}
+
+@Composable
+private fun Step4InventoryInfo(
+    viewModel: AddMedicineViewModel,
+    uiState: com.superkent.familydrugcabinet.ui.cabinet.AddMedicineUiState,
+    isDarkTheme: Boolean
+) {
+    val dateFormatter = remember { DateTimeFormatter.ofPattern("dd/MM/yyyy") }
+    var showDatePicker by remember { mutableStateOf(false) }
+    
+    Column(
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        // Cabinet selection
+        Text(
+            text = "Tủ thuốc *",
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isDarkTheme) Color.White else Color.Black
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            uiState.cabinets.forEach { cabinet ->
+                FilterChip(
+                    selected = uiState.selectedCabinet?.id == cabinet.id,
+                    onClick = { viewModel.selectCabinet(cabinet) },
+                    label = { Text(cabinet.name) }
+                )
+            }
+        }
+        
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            OutlinedTextField(
+                value = uiState.quantity,
+                onValueChange = { viewModel.updateQuantity(it) },
+                label = { Text("Số lượng *") },
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp)
+            )
+            
+            // Unit dropdown
+            var unitExpanded by remember { mutableStateOf(false) }
+            ExposedDropdownMenuBox(
+                expanded = unitExpanded,
+                onExpandedChange = { unitExpanded = it },
+                modifier = Modifier.weight(1f)
+            ) {
+                OutlinedTextField(
+                    value = uiState.unit,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Đơn vị") },
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitExpanded) },
+                    modifier = Modifier.menuAnchor(),
+                    shape = RoundedCornerShape(12.dp)
+                )
+                ExposedDropdownMenu(
+                    expanded = unitExpanded,
+                    onDismissRequest = { unitExpanded = false }
+                ) {
+                    viewModel.unitOptions.forEach { unit ->
+                        DropdownMenuItem(
+                            text = { Text(unit) },
+                            onClick = {
+                                viewModel.updateUnit(unit)
+                                unitExpanded = false
+                            }
+                        )
+                    }
+                }
+            }
+        }
+        
+        // Expiry date
+        OutlinedTextField(
+            value = uiState.expiryDate?.format(dateFormatter) ?: "",
+            onValueChange = {},
+            readOnly = true,
+            label = { Text("Hạn sử dụng") },
+            placeholder = { Text("Chọn ngày") },
+            trailingIcon = {
+                IconButton(onClick = { showDatePicker = true }) {
+                    Icon(Icons.Rounded.CalendarToday, contentDescription = "Chọn ngày")
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp)
+        )
+        
+        OutlinedTextField(
+            value = uiState.locationNote,
+            onValueChange = { viewModel.updateLocationNote(it) },
+            label = { Text("Vị trí (vd: Ngăn trên, Hộc trái)") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp)
+        )
+        
+        // Owner selection
+        if (uiState.members.isNotEmpty()) {
+            Text(
+                text = "Thuốc của ai? (không bắt buộc)",
+                style = MaterialTheme.typography.labelLarge,
+                color = if (isDarkTheme) Color.White else Color.Black
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = uiState.selectedMember == null,
+                    onClick = { viewModel.selectMember(null) },
+                    label = { Text("Cả nhà") }
+                )
+                uiState.members.forEach { member ->
+                    FilterChip(
+                        selected = uiState.selectedMember?.id == member.id,
+                        onClick = { viewModel.selectMember(member) },
+                        label = { Text(member.name) }
+                    )
+                }
+            }
+        }
+    }
+    
+    // Date picker dialog
+    if (showDatePicker) {
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = uiState.expiryDate?.let { 
+                it.toEpochDay() * 24 * 60 * 60 * 1000 
+            }
+        )
+        
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let { millis ->
+                            val date = LocalDate.ofEpochDay(millis / (24 * 60 * 60 * 1000))
+                            viewModel.updateExpiryDate(date)
+                        }
+                        showDatePicker = false
+                    }
+                ) {
+                    Text("OK")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text("Hủy")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+}

@@ -179,6 +179,19 @@ interface InventoryDao {
 
     @Delete
     suspend fun delete(item: InventoryItemEntity)
+
+    @Query("""
+        SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
+               mg.label as groupLabel, mg.colorKey
+        FROM inventory_items i
+        JOIN medicines m ON m.id = i.medicineId
+        LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        WHERE i.expiryDate IS NOT NULL 
+        AND date(i.expiryDate) >= date(:startDate)
+        AND date(i.expiryDate) <= date(:endDate)
+        ORDER BY i.expiryDate
+    """)
+    fun getExpiringBetween(startDate: String, endDate: String): Flow<List<InventoryWithMedicine>>
 }
 
 /**
@@ -202,16 +215,16 @@ interface UsageLogDao {
     suspend fun insert(log: UsageLogEntity)
 
     @Query("""
-        SELECT m.name, COUNT(*) as timesUsed
+        SELECT u.medicineId, m.name as medicineName, COUNT(*) as usageCount
         FROM usage_logs u
         JOIN medicines m ON m.id = u.medicineId
         WHERE u.actionType = 'TOOK_DOSE'
           AND u.at >= :from
         GROUP BY u.medicineId
-        ORDER BY timesUsed DESC
-        LIMIT 10
+        ORDER BY usageCount DESC
+        LIMIT :limit
     """)
-    fun getTopUsedMedicines(from: String): Flow<List<TopUsedRow>>
+    fun getTopUsedMedicines(from: String, limit: Int): Flow<List<TopUsedRow>>
 
     @Query("""
         SELECT * FROM usage_logs 
@@ -225,8 +238,9 @@ interface UsageLogDao {
  * Projection for top used medicines
  */
 data class TopUsedRow(
-    val name: String,
-    val timesUsed: Int
+    val medicineId: Long,
+    val medicineName: String,
+    val usageCount: Int
 )
 
 // ============ GROUP SUMMARY DAO ============

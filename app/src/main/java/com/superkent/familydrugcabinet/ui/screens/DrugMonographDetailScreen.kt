@@ -263,7 +263,7 @@ fun DrugMonographDetailScreen(
                             verticalAlignment = Alignment.Top
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.InfoOutline,
+                                imageVector = Icons.Rounded.Info,
                                 contentDescription = null,
                                 tint = if (isDarkTheme) Color.White.copy(alpha = 0.4f)
                                       else Color.Black.copy(alpha = 0.3f),

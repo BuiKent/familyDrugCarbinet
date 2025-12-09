@@ -47,7 +47,7 @@ interface MedicineRepository {
     fun getAllTherapeuticClasses(): Flow<List<String>>
     
     // Usage Logs
-    fun getTopUsedMedicines(days: Int): Flow<List<TopUsedRow>>
+    fun getTopUsedMedicines(days: Int, limit: Int = 5): Flow<List<TopUsedRow>>
     fun getRecentLogs(limit: Int): Flow<List<UsageLogEntity>>
     suspend fun logUsage(
         medicineId: Long,
@@ -164,9 +164,9 @@ class MedicineRepositoryImpl(
 
     // ============ USAGE LOGS ============
     
-    override fun getTopUsedMedicines(days: Int): Flow<List<TopUsedRow>> {
+    override fun getTopUsedMedicines(days: Int, limit: Int): Flow<List<TopUsedRow>> {
         val from = LocalDateTime.now().minusDays(days.toLong()).toString()
-        return usageLogDao.getTopUsedMedicines(from)
+        return usageLogDao.getTopUsedMedicines(from, limit)
     }
 
     override fun getRecentLogs(limit: Int): Flow<List<UsageLogEntity>> =
