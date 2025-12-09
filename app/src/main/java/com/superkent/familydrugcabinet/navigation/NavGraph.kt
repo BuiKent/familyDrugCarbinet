@@ -9,14 +9,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.superkent.familydrugcabinet.data.SettingsStore
-import com.superkent.familydrugcabinet.ui.screens.HistoryScreen
-import com.superkent.familydrugcabinet.ui.screens.HomeScreen
-import com.superkent.familydrugcabinet.ui.screens.OnboardingScreen
-import com.superkent.familydrugcabinet.ui.screens.PremiumScreen
-import com.superkent.familydrugcabinet.ui.screens.SettingsScreen
+import com.superkent.familydrugcabinet.ui.screens.*
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -73,14 +71,101 @@ fun NavGraph(
             )
         }
         
+        // Home Screen with navigation callbacks
         composable(Screen.Home.route) {
-            HomeScreen()
+            HomeScreen(
+                onGroupClick = { groupId ->
+                    navController.navigate("group_cabinet/$groupId")
+                },
+                onSearchClick = {
+                    navController.navigate("drug_reference")
+                },
+                onAlertClick = {
+                    // Navigate to history to see expiring medicines
+                    navController.navigate(Screen.History.route)
+                },
+                onAddMedicineClick = {
+                    navController.navigate("add_medicine")
+                }
+            )
         }
         
+        // Group Cabinet Screen
+        composable(
+            route = "group_cabinet/{groupId}",
+            arguments = listOf(navArgument("groupId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val groupId = backStackEntry.arguments?.getString("groupId") ?: ""
+            GroupCabinetScreen(
+                groupId = groupId,
+                onBackClick = { navController.popBackStack() },
+                onMedicineClick = { inventoryId ->
+                    navController.navigate("medicine_detail/$inventoryId")
+                },
+                onAddMedicineClick = {
+                    navController.navigate("add_medicine")
+                }
+            )
+        }
+        
+        // Medicine Detail Screen
+        composable(
+            route = "medicine_detail/{inventoryId}",
+            arguments = listOf(navArgument("inventoryId") { type = NavType.LongType })
+        ) { backStackEntry ->
+            val inventoryId = backStackEntry.arguments?.getLong("inventoryId") ?: 0L
+            MedicineDetailScreen(
+                inventoryId = inventoryId,
+                onBackClick = { navController.popBackStack() },
+                onEditClick = { /* TODO: Edit medicine screen */ },
+                onDrugReferenceClick = {
+                    navController.navigate("drug_reference")
+                }
+            )
+        }
+        
+        // Drug Reference Screen
+        composable("drug_reference") {
+            DrugReferenceScreen(
+                onBackClick = { navController.popBackStack() },
+                onMonographClick = { monographId ->
+                    navController.navigate("drug_monograph/$monographId")
+                }
+            )
+        }
+        
+        // Drug Monograph Detail Screen
+        composable(
+            route = "drug_monograph/{monographId}",
+            arguments = listOf(navArgument("monographId") { type = NavType.LongType })
+        ) { backStackEntry ->
+            val monographId = backStackEntry.arguments?.getLong("monographId") ?: 0L
+            DrugMonographDetailScreen(
+                monographId = monographId,
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+        
+        // Add Medicine Screen
+        composable("add_medicine") {
+            AddMedicineScreen(
+                onBackClick = { navController.popBackStack() },
+                onSuccess = {
+                    navController.popBackStack()
+                }
+            )
+        }
+        
+        // History Screen
         composable(Screen.History.route) {
-            HistoryScreen()
+            HistoryScreen(
+                onMedicineClick = { inventoryId ->
+                    navController.navigate("medicine_detail/$inventoryId")
+                }
+            )
         }
         
+        // Settings Screen
         composable(Screen.Settings.route) {
             SettingsScreen(
                 onNavigateToPremium = {
@@ -89,6 +174,7 @@ fun NavGraph(
             )
         }
         
+        // Premium Screen
         composable(Screen.Premium.route) {
             PremiumScreen(
                 onBackClick = {
