@@ -285,7 +285,26 @@
     <string name="health_twin_status_partial">◐ Một phần</string>
     <string name="health_twin_status_missing">✗ Cần mua</string>
     <string name="health_twin_need_buy">Cần mua:</string>
+    
+    <!-- GroupCabinetScreen -->
+    <string name="group_title_default">Nhóm thuốc</string>
+    <string name="group_back">Quay lại</string>
+    <string name="group_sort">Sắp xếp</string>
+    <string name="group_add">Thêm thuốc</string>
+    <string name="group_sort_expiry_asc">Sắp hết hạn trước</string>
+    <string name="group_sort_expiry_desc">Còn hạn lâu trước</string>
+    <string name="group_sort_name_asc">Tên A-Z</string>
+    <string name="group_sort_name_desc">Tên Z-A</string>
+    <string name="group_sort_qty_asc">Số lượng ít nhất</string>
+    <string name="group_sort_qty_desc">Số lượng nhiều nhất</string>
+    <string name="group_empty_title">Chưa có thuốc trong nhóm</string>
+    <string name="group_empty_desc">Thêm thuốc vào \"%1$s\" để bắt đầu quản lý</string>
+    <string name="group_add_first">Thêm thuốc đầu tiên</string>
+    <string name="group_stats_total">Tổng số</string>
+    <string name="group_stats_expiring">Sắp hết hạn</string>
+    <string name="group_stats_expired">Đã hết hạn</string>
 </resources>
+
 
 
 

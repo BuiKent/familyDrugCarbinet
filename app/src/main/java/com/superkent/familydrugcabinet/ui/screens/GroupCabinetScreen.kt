@@ -19,6 +19,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.superkent.familydrugcabinet.ui.cabinet.GroupCabinetViewModel
 import com.superkent.familydrugcabinet.ui.cabinet.MedicineSortOption
 import com.superkent.familydrugcabinet.ui.components.*
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 
 /**
  * Group Cabinet Screen - Shows medicines in a specific group
@@ -47,7 +49,7 @@ fun GroupCabinetScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = uiState.groupLabel.ifEmpty { "Nhóm thuốc" },
+                        text = uiState.groupLabel.ifEmpty { stringResource(R.string.group_title_default) },
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -57,7 +59,7 @@ fun GroupCabinetScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.group_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -68,7 +70,7 @@ fun GroupCabinetScreen(
                         IconButton(onClick = { showSortMenu = true }) {
                             Icon(
                                 imageVector = Icons.Rounded.Sort,
-                                contentDescription = "Sắp xếp",
+                                contentDescription = stringResource(R.string.group_sort),
                                 tint = if (isDarkTheme) Color.White else Color.Black
                             )
                         }
@@ -78,7 +80,7 @@ fun GroupCabinetScreen(
                             onDismissRequest = { showSortMenu = false }
                         ) {
                             SortMenuItem(
-                                label = "Sắp hết hạn trước",
+                                label = stringResource(R.string.group_sort_expiry_asc),
                                 isSelected = uiState.sortOption == MedicineSortOption.EXPIRY_ASC,
                                 onClick = {
                                     viewModel.onSortOptionChange(MedicineSortOption.EXPIRY_ASC)
@@ -86,7 +88,7 @@ fun GroupCabinetScreen(
                                 }
                             )
                             SortMenuItem(
-                                label = "Còn hạn lâu trước",
+                                label = stringResource(R.string.group_sort_expiry_desc),
                                 isSelected = uiState.sortOption == MedicineSortOption.EXPIRY_DESC,
                                 onClick = {
                                     viewModel.onSortOptionChange(MedicineSortOption.EXPIRY_DESC)
@@ -95,7 +97,7 @@ fun GroupCabinetScreen(
                             )
                             HorizontalDivider()
                             SortMenuItem(
-                                label = "Tên A-Z",
+                                label = stringResource(R.string.group_sort_name_asc),
                                 isSelected = uiState.sortOption == MedicineSortOption.NAME_ASC,
                                 onClick = {
                                     viewModel.onSortOptionChange(MedicineSortOption.NAME_ASC)
@@ -103,7 +105,7 @@ fun GroupCabinetScreen(
                                 }
                             )
                             SortMenuItem(
-                                label = "Tên Z-A",
+                                label = stringResource(R.string.group_sort_name_desc),
                                 isSelected = uiState.sortOption == MedicineSortOption.NAME_DESC,
                                 onClick = {
                                     viewModel.onSortOptionChange(MedicineSortOption.NAME_DESC)
@@ -112,7 +114,7 @@ fun GroupCabinetScreen(
                             )
                             HorizontalDivider()
                             SortMenuItem(
-                                label = "Số lượng ít nhất",
+                                label = stringResource(R.string.group_sort_qty_asc),
                                 isSelected = uiState.sortOption == MedicineSortOption.QUANTITY_ASC,
                                 onClick = {
                                     viewModel.onSortOptionChange(MedicineSortOption.QUANTITY_ASC)
@@ -120,7 +122,7 @@ fun GroupCabinetScreen(
                                 }
                             )
                             SortMenuItem(
-                                label = "Số lượng nhiều nhất",
+                                label = stringResource(R.string.group_sort_qty_desc),
                                 isSelected = uiState.sortOption == MedicineSortOption.QUANTITY_DESC,
                                 onClick = {
                                     viewModel.onSortOptionChange(MedicineSortOption.QUANTITY_DESC)
@@ -147,7 +149,7 @@ fun GroupCabinetScreen(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Add,
-                    contentDescription = "Thêm thuốc"
+                    contentDescription = stringResource(R.string.group_add)
                 )
             }
         }
@@ -275,7 +277,7 @@ private fun EmptyGroupState(
             Spacer(modifier = Modifier.height(20.dp))
             
             Text(
-                text = "Chưa có thuốc trong nhóm",
+                text = stringResource(R.string.group_empty_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Medium,
                 color = if (isDarkTheme) Color.White else Color.Black
@@ -284,7 +286,7 @@ private fun EmptyGroupState(
             Spacer(modifier = Modifier.height(8.dp))
             
             Text(
-                text = "Thêm thuốc vào \"$groupLabel\" để bắt đầu quản lý",
+                text = stringResource(R.string.group_empty_desc, groupLabel),
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f) 
                        else Color.Black.copy(alpha = 0.5f),
@@ -306,7 +308,7 @@ private fun EmptyGroupState(
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Thêm thuốc đầu tiên")
+                Text(stringResource(R.string.group_add_first))
             }
         }
     }
@@ -337,19 +339,19 @@ private fun GroupStatsCard(
         ) {
             StatItem(
                 value = total.toString(),
-                label = "Tổng số",
+                label = stringResource(R.string.group_stats_total),
                 color = groupColor
             )
             
             StatItem(
                 value = expiringSoonCount.toString(),
-                label = "Sắp hết hạn",
+                label = stringResource(R.string.group_stats_expiring),
                 color = Color(0xFFF59E0B)
             )
             
             StatItem(
                 value = expiredCount.toString(),
-                label = "Đã hết hạn",
+                label = stringResource(R.string.group_stats_expired),
                 color = Color(0xFFEF4444)
             )
         }

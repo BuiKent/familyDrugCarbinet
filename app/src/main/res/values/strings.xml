@@ -294,7 +294,26 @@
     <string name="health_twin_status_partial">◐ Partial</string>
     <string name="health_twin_status_missing">✗ Need to buy</string>
     <string name="health_twin_need_buy">Need to buy:</string>
+    
+    <!-- GroupCabinetScreen -->
+    <string name="group_title_default">Medicine group</string>
+    <string name="group_back">Back</string>
+    <string name="group_sort">Sort</string>
+    <string name="group_add">Add medicine</string>
+    <string name="group_sort_expiry_asc">Expiring soon first</string>
+    <string name="group_sort_expiry_desc">Valid long first</string>
+    <string name="group_sort_name_asc">Name A-Z</string>
+    <string name="group_sort_name_desc">Name Z-A</string>
+    <string name="group_sort_qty_asc">Least quantity</string>
+    <string name="group_sort_qty_desc">Most quantity</string>
+    <string name="group_empty_title">No medicines in group</string>
+    <string name="group_empty_desc">Add medicine to \"%1$s\" to start managing</string>
+    <string name="group_add_first">Add first medicine</string>
+    <string name="group_stats_total">Total</string>
+    <string name="group_stats_expiring">Expiring soon</string>
+    <string name="group_stats_expired">Expired</string>
 </resources>
+
 
 
 
