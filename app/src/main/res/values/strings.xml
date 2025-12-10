@@ -402,7 +402,40 @@
     <string name="scanner_form">Form: %1$s</string>
     <string name="scanner_rescan">Rescan</string>
     <string name="scanner_use">Use</string>
+    
+    <!-- DrugMonographDetailScreen -->
+    <string name="monograph_default_title">Drug details</string>
+    <string name="monograph_back">Back</string>
+    <string name="monograph_not_found">Information not found</string>
+    <string name="monograph_indications">Indications</string>
+    <string name="monograph_safety">General notes</string>
+    <string name="monograph_side_effects">Common side effects</string>
+    <string name="monograph_warnings">Special warnings</string>
+    <string name="monograph_disclaimer">This information is for reference only. Always consult a doctor or pharmacist before using medication.</string>
+    
+    <!-- AboutScreen -->
+    <string name="about_title">About</string>
+    <string name="about_back">Back</string>
+    <string name="about_app_name">Family Drug Cabinet</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description_title">Description</string>
+    <string name="about_description">App to manage family medicine cabinet helps you:\n• Manage medicines and track expiry dates\n• Remind to take medicine on time\n• Look up safe drug information\n• Create emergency travel kits</string>
+    <string name="about_disclaimer_title">Disclaimer</string>
+    <string name="about_disclaimer">Information in this app is for reference only. Does not replace diagnosis or treatment by a doctor or pharmacist. Always consult a healthcare professional before using medication.</string>
+    <string name="about_data_source">Reference data sources: DrugBank, FDA, MIMS Vietnam.</string>
+    <string name="about_features_title">Key features</string>
+    <string name="about_feature_cabinet">Cabinet management</string>
+    <string name="about_feature_cabinet_desc">Track quantity, expiry dates</string>
+    <string name="about_feature_reminder">Smart reminders</string>
+    <string name="about_feature_reminder_desc">Set medication schedules</string>
+    <string name="about_feature_reference">Drug reference</string>
+    <string name="about_feature_reference_desc">Look up drug information</string>
+    <string name="about_feature_kit">Emergency kit</string>
+    <string name="about_feature_kit_desc">Prepare travel medicines</string>
+    <string name="about_developer">Developed by</string>
+    <string name="about_copyright">© 2024 SuperKent. All rights reserved.</string>
 </resources>
+
 
 
 

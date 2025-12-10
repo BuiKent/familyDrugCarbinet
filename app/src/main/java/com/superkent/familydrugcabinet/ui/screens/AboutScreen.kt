@@ -24,6 +24,8 @@ import com.superkent.familydrugcabinet.ui.theme.ElectricCyan
 import com.superkent.familydrugcabinet.ui.theme.TextDark
 import com.superkent.familydrugcabinet.ui.theme.LightTextPrimary
 import com.superkent.familydrugcabinet.ui.theme.LightTextSecondary
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 
 /**
  * About Screen - Displays app information, version, and credits
@@ -40,12 +42,12 @@ fun AboutScreen(
     GlassScaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Về ứng dụng") },
+                title = { Text(stringResource(R.string.about_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.about_back),
                             tint = textColor
                         )
                     }
@@ -86,14 +88,14 @@ fun AboutScreen(
                     )
                     
                     Text(
-                        text = "Tủ Thuốc Gia Đình",
+                        text = stringResource(R.string.about_app_name),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         color = cardTextColor
                     )
                     
                     Text(
-                        text = "Phiên bản ${BuildConfig.VERSION_NAME}",
+                        text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
                         style = MaterialTheme.typography.bodyMedium,
                         color = cardSubTextColor
                     )
@@ -109,17 +111,13 @@ fun AboutScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Mô tả",
+                        text = stringResource(R.string.about_description_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = cardTextColor
                     )
                     Text(
-                        text = "Ứng dụng quản lý tủ thuốc gia đình giúp bạn:\n" +
-                                "• Quản lý thuốc và theo dõi hạn sử dụng\n" +
-                                "• Nhắc nhở uống thuốc đúng giờ\n" +
-                                "• Tra cứu thông tin thuốc an toàn\n" +
-                                "• Tạo bộ kit cấp cứu du lịch",
+                        text = stringResource(R.string.about_description),
                         style = MaterialTheme.typography.bodyMedium,
                         color = cardSubTextColor
                     )
@@ -144,19 +142,19 @@ fun AboutScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Tuyên bố miễn trừ trách nhiệm",
+                            text = stringResource(R.string.about_disclaimer_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.error
                         )
                     }
                     Text(
-                        text = "Thông tin trong ứng dụng chỉ mang tính chất tham khảo. Không thay thế chẩn đoán, điều trị của bác sĩ hoặc dược sĩ. Luôn tham vấn chuyên gia y tế trước khi sử dụng thuốc.",
+                        text = stringResource(R.string.about_disclaimer),
                         style = MaterialTheme.typography.bodyMedium,
                         color = cardTextColor
                     )
                     Text(
-                        text = "Nguồn dữ liệu tham khảo: DrugBank, FDA, MIMS Vietnam.",
+                        text = stringResource(R.string.about_data_source),
                         style = MaterialTheme.typography.bodySmall,
                         fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
                         color = cardSubTextColor
@@ -173,7 +171,7 @@ fun AboutScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "Tính năng chính",
+                        text = stringResource(R.string.about_features_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = cardTextColor
@@ -181,23 +179,23 @@ fun AboutScreen(
                     
                     FeatureRow(
                         icon = Icons.Default.Inventory2,
-                        title = "Quản lý tủ thuốc",
-                        description = "Theo dõi số lượng, hạn dùng"
+                        title = stringResource(R.string.about_feature_cabinet),
+                        description = stringResource(R.string.about_feature_cabinet_desc)
                     )
                     FeatureRow(
                         icon = Icons.Default.Notifications,
-                        title = "Nhắc nhở thông minh",
-                        description = "Đặt lịch uống thuốc"
+                        title = stringResource(R.string.about_feature_reminder),
+                        description = stringResource(R.string.about_feature_reminder_desc)
                     )
                     FeatureRow(
                         icon = Icons.Default.Book,
-                        title = "Dược thư",
-                        description = "Tra cứu thông tin thuốc"
+                        title = stringResource(R.string.about_feature_reference),
+                        description = stringResource(R.string.about_feature_reference_desc)
                     )
                     FeatureRow(
                         icon = Icons.Default.LocalHospital,
-                        title = "Kit cấp cứu",
-                        description = "Chuẩn bị thuốc du lịch"
+                        title = stringResource(R.string.about_feature_kit),
+                        description = stringResource(R.string.about_feature_kit_desc)
                     )
                 }
             }
@@ -211,7 +209,7 @@ fun AboutScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Phát triển bởi",
+                        text = stringResource(R.string.about_developer),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = cardTextColor
@@ -231,7 +229,7 @@ fun AboutScreen(
             
             // Copyright
             Text(
-                text = "© 2024 SuperKent. All rights reserved.",
+                text = stringResource(R.string.about_copyright),
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.5f) else TextDark.copy(alpha = 0.5f),

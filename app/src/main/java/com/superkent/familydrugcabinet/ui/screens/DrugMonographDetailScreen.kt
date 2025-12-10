@@ -20,6 +20,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.superkent.familydrugcabinet.ui.cabinet.DrugMonographDetailViewModel
 import com.superkent.familydrugcabinet.ui.components.*
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 
 /**
  * Drug Monograph Detail Screen - Shows comprehensive drug information
@@ -43,7 +45,7 @@ fun DrugMonographDetailScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = uiState.monograph?.activeIngredient ?: "Chi tiết thuốc",
+                        text = uiState.monograph?.activeIngredient ?: stringResource(R.string.monograph_default_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -53,7 +55,7 @@ fun DrugMonographDetailScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.monograph_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -86,7 +88,7 @@ fun DrugMonographDetailScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Không tìm thấy thông tin",
+                        text = stringResource(R.string.monograph_not_found),
                         style = MaterialTheme.typography.bodyLarge,
                         color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                                else Color.Black.copy(alpha = 0.5f)
@@ -180,7 +182,7 @@ fun DrugMonographDetailScreen(
                     
                     // Indications Section
                     MonographSection(
-                        title = "Chỉ định",
+                        title = stringResource(R.string.monograph_indications),
                         icon = Icons.Rounded.CheckCircle,
                         iconColor = Color(0xFF22C55E),
                         content = monograph.indicationsSummary,
@@ -189,7 +191,7 @@ fun DrugMonographDetailScreen(
                     
                     // Safety Summary Section
                     MonographSection(
-                        title = "Lưu ý chung",
+                        title = stringResource(R.string.monograph_safety),
                         icon = Icons.Rounded.Info,
                         iconColor = Color(0xFF3B82F6),
                         content = monograph.safetySummary,
@@ -199,7 +201,7 @@ fun DrugMonographDetailScreen(
                     // Side Effects Section
                     monograph.commonSideEffects?.let { sideEffects ->
                         MonographSection(
-                            title = "Tác dụng phụ thường gặp",
+                            title = stringResource(R.string.monograph_side_effects),
                             icon = Icons.Rounded.ReportProblem,
                             iconColor = Color(0xFFF59E0B),
                             content = sideEffects,
@@ -230,7 +232,7 @@ fun DrugMonographDetailScreen(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "Cảnh báo đặc biệt",
+                                        text = stringResource(R.string.monograph_warnings),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = Color(0xFFEF4444)
@@ -271,7 +273,7 @@ fun DrugMonographDetailScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Thông tin này chỉ mang tính chất tham khảo. Luôn tham khảo ý kiến bác sĩ hoặc dược sĩ trước khi sử dụng thuốc.",
+                                text = stringResource(R.string.monograph_disclaimer),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (isDarkTheme) Color.White.copy(alpha = 0.5f)
                                        else Color.Black.copy(alpha = 0.4f)

@@ -393,7 +393,40 @@
     <string name="scanner_form">Dạng: %1$s</string>
     <string name="scanner_rescan">Quét lại</string>
     <string name="scanner_use">Sử dụng</string>
+    
+    <!-- DrugMonographDetailScreen -->
+    <string name="monograph_default_title">Chi tiết thuốc</string>
+    <string name="monograph_back">Quay lại</string>
+    <string name="monograph_not_found">Không tìm thấy thông tin</string>
+    <string name="monograph_indications">Chỉ định</string>
+    <string name="monograph_safety">Lưu ý chung</string>
+    <string name="monograph_side_effects">Tác dụng phụ thường gặp</string>
+    <string name="monograph_warnings">Cảnh báo đặc biệt</string>
+    <string name="monograph_disclaimer">Thông tin này chỉ mang tính chất tham khảo. Luôn tham khảo ý kiến bác sĩ hoặc dược sĩ trước khi sử dụng thuốc.</string>
+    
+    <!-- AboutScreen -->
+    <string name="about_title">Về ứng dụng</string>
+    <string name="about_back">Quay lại</string>
+    <string name="about_app_name">Tủ Thuốc Gia Đình</string>
+    <string name="about_version">Phiên bản %1$s</string>
+    <string name="about_description_title">Mô tả</string>
+    <string name="about_description">Ứng dụng quản lý tủ thuốc gia đình giúp bạn:\n• Quản lý thuốc và theo dõi hạn sử dụng\n• Nhắc nhở uống thuốc đúng giờ\n• Tra cứu thông tin thuốc an toàn\n• Tạo bộ kit cấp cứu du lịch</string>
+    <string name="about_disclaimer_title">Tuyên bố miễn trừ trách nhiệm</string>
+    <string name="about_disclaimer">Thông tin trong ứng dụng chỉ mang tính chất tham khảo. Không thay thế chẩn đoán, điều trị của bác sĩ hoặc dược sĩ. Luôn tham vấn chuyên gia y tế trước khi sử dụng thuốc.</string>
+    <string name="about_data_source">Nguồn dữ liệu tham khảo: DrugBank, FDA, MIMS Vietnam.</string>
+    <string name="about_features_title">Tính năng chính</string>
+    <string name="about_feature_cabinet">Quản lý tủ thuốc</string>
+    <string name="about_feature_cabinet_desc">Theo dõi số lượng, hạn dùng</string>
+    <string name="about_feature_reminder">Nhắc nhở thông minh</string>
+    <string name="about_feature_reminder_desc">Đặt lịch uống thuốc</string>
+    <string name="about_feature_reference">Dược thư</string>
+    <string name="about_feature_reference_desc">Tra cứu thông tin thuốc</string>
+    <string name="about_feature_kit">Kit cấp cứu</string>
+    <string name="about_feature_kit_desc">Chuẩn bị thuốc du lịch</string>
+    <string name="about_developer">Phát triển bởi</string>
+    <string name="about_copyright">© 2024 SuperKent. All rights reserved.</string>
 </resources>
+
 
 
 
