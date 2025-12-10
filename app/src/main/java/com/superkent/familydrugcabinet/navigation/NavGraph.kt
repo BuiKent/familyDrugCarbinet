@@ -234,7 +234,33 @@ fun NavGraph(
                 },
                 onNavigateToEmergencyKits = {
                     navController.navigate(Screen.EmergencyKits.route)
+                },
+                onNavigateToManageMembers = {
+                    navController.navigate(Screen.ManageMembers.route)
+                },
+                onNavigateToAbout = {
+                    navController.navigate("about")
                 }
+            )
+        }
+        
+        // About Screen
+        composable("about") {
+            com.superkent.familydrugcabinet.ui.screens.AboutScreen(
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+        
+        // Manage Members Screen
+        composable(Screen.ManageMembers.route) {
+            val viewModel: com.superkent.familydrugcabinet.ui.cabinet.MemberManagementViewModel = 
+                androidx.lifecycle.viewmodel.compose.viewModel(
+                    factory = com.superkent.familydrugcabinet.ui.cabinet.MemberManagementViewModel.provideFactory(LocalContext.current)
+                )
+            
+            MemberManagementScreen(
+                viewModel = viewModel,
+                onBackClick = { navController.popBackStack() }
             )
         }
         

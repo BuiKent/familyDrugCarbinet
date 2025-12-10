@@ -9,7 +9,9 @@
     
     <!-- Notification permission for Android 13+ -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
     <!-- Camera permission for barcode/OCR scanning -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
@@ -51,6 +53,12 @@
                 <action android:name="com.superkent.familydrugcabinet.SKIP_DOSE" />
             </intent-filter>
         </receiver>
+
+        <!-- Alarm Receiver for Exact Reminders -->
+        <receiver
+            android:name=".notification.AlarmReceiver"
+            android:exported="false" />
+            
     </application>
 
 </manifest>

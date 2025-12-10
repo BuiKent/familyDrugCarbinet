@@ -63,7 +63,8 @@ data class AddScheduleUiState(
 }
 
 class AddScheduleViewModel(
-    private val database: AppDatabase
+    private val database: AppDatabase,
+    private val context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AddScheduleUiState())
@@ -213,7 +214,19 @@ class AddScheduleViewModel(
                     subtractFromInventory = state.subtractFromInventory
                 )
 
-                database.medicationScheduleDao().upsert(schedule)
+                val scheduleId = database.medicationScheduleDao().upsert(schedule)
+                val savedSchedule = schedule.copy(id = scheduleId)
+
+                // Schedule Exact Alarms
+                val medicineName = state.medicines.find { it.inventory.medicineId == state.selectedMedicineId }?.medicineName ?: "Thuốc"
+                val memberName = state.members.find { it.id == state.selectedMemberId }?.name
+
+                com.superkent.familydrugcabinet.notification.AlarmScheduler.scheduleAlarmsForSchedule(
+                    context,
+                    savedSchedule,
+                    medicineName,
+                    memberName
+                )
 
                 _uiState.update { it.copy(isSaving = false, saveSuccess = true) }
             } catch (e: Exception) {
@@ -233,7 +246,7 @@ class AddScheduleViewModel(
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     val database = AppDatabase.getInstance(context)
-                    return AddScheduleViewModel(database) as T
+                    return AddScheduleViewModel(database, context.applicationContext) as T
                 }
             }
         }

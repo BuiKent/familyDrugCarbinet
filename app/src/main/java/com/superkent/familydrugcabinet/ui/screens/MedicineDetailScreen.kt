@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -215,6 +216,58 @@ fun MedicineDetailScreen(
                                     contentDescription = null,
                                     modifier = Modifier.size(18.dp)
                                 )
+                            }
+                        }
+                    }
+                    
+                    // Family Member Safety Warnings (Allergy, Pregnancy, etc.)
+                    if (uiState.safetyWarnings.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        
+                        SectionCard(
+                            title = "Cảnh báo cho gia đình",
+                            icon = Icons.Filled.Warning,
+                            iconColor = if (uiState.hasHighSeverityWarning) Color(0xFFEF4444) else Color(0xFFF59E0B),
+                            isDarkTheme = isDarkTheme
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                uiState.safetyWarnings.forEach { warning ->
+                                    val warningColor = when (warning.severity) {
+                                        com.superkent.familydrugcabinet.util.WarningSeverity.HIGH -> Color(0xFFEF4444)
+                                        com.superkent.familydrugcabinet.util.WarningSeverity.MEDIUM -> Color(0xFFF59E0B)
+                                        else -> Color(0xFF3B82F6)
+                                    }
+                                    
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = warningColor.copy(alpha = 0.15f)
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(12.dp),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Icon(
+                                                imageVector = when (warning.type) {
+                                                    com.superkent.familydrugcabinet.util.WarningType.ALLERGY -> Icons.Rounded.Warning
+                                                    com.superkent.familydrugcabinet.util.WarningType.PREGNANCY -> Icons.Default.ChildCare
+                                                    com.superkent.familydrugcabinet.util.WarningType.BREASTFEEDING -> Icons.Default.ChildCare
+                                                    else -> Icons.Rounded.Info
+                                                },
+                                                contentDescription = null,
+                                                tint = warningColor,
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(12.dp))
+                                            Text(
+                                                text = warning.message,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = if (isDarkTheme) Color.White else Color.Black
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

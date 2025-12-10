@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +23,8 @@ class SettingsStore(private val context: Context) {
         private val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         private val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
         private val LANGUAGE = stringPreferencesKey("language")
+        private val SELECTED_CABINET_ID = longPreferencesKey("selected_cabinet_id")
+        private val SELECTED_FILTER = stringPreferencesKey("selected_filter")
         
         @Volatile
         private var INSTANCE: SettingsStore? = null
@@ -63,6 +66,32 @@ class SettingsStore(private val context: Context) {
     suspend fun setLanguage(lang: String) {
         context.dataStore.edit { preferences ->
             preferences[LANGUAGE] = lang
+        }
+    }
+    
+    // Selected Cabinet ID (null = all cabinets)
+    val selectedCabinetId: Flow<Long?> = context.dataStore.data.map { preferences ->
+        preferences[SELECTED_CABINET_ID]?.takeIf { it > 0 }
+    }
+    
+    suspend fun setSelectedCabinetId(cabinetId: Long?) {
+        context.dataStore.edit { preferences ->
+            if (cabinetId != null && cabinetId > 0) {
+                preferences[SELECTED_CABINET_ID] = cabinetId
+            } else {
+                preferences.remove(SELECTED_CABINET_ID)
+            }
+        }
+    }
+    
+    // Selected Filter (default: ALL)
+    val selectedFilter: Flow<String> = context.dataStore.data.map { preferences ->
+        preferences[SELECTED_FILTER] ?: "ALL"
+    }
+    
+    suspend fun setSelectedFilter(filter: String) {
+        context.dataStore.edit { preferences ->
+            preferences[SELECTED_FILTER] = filter
         }
     }
 }

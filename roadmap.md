@@ -51,12 +51,12 @@
 
 ---
 
-## ⚠️ Core Features - CHƯA HOÀN THIỆN
+## ✅ Core Features - ĐÃ HOÀN THIỆN
 
 | Feature | Trạng thái | Gợi ý |
 |---------|-----------|-------|
-| Member profile đầy đủ | Có entity, UI chưa có | Thêm EditMemberScreen |
-| Notification lịch uống | UI có, chưa có alarm thực | Cần AlarmManager |
+| Member profile đầy đủ | ✅ Hoàn thành | MemberManagementScreen |
+| Notification lịch uống | ✅ Hoàn thành | AlarmManager integration |
 
 ---
 
@@ -90,10 +90,11 @@
 - [x] Duplicate active ingredient warning
 - [x] Filter chips
 
-### Phase 2 - Post Release
-- [ ] Member profile editing
-- [ ] Schedule notifications with AlarmManager
-- [ ] Allergy/condition warnings
+### Phase 2 - Post Release ✅
+- [x] Member profile editing
+- [x] Schedule notifications with AlarmManager
+- [x] Allergy/condition warnings
+- [x] Persist cabinet/filter selection
 
 ### Phase 3 - Advanced
 - [ ] Drug interaction database

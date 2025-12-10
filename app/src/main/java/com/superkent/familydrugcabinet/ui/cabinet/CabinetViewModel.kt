@@ -49,7 +49,8 @@ data class CabinetUiState(
  * ViewModel for Cabinet Home Screen
  */
 class CabinetViewModel(
-    private val repository: MedicineRepository
+    private val repository: MedicineRepository,
+    private val settingsStore: com.superkent.familydrugcabinet.data.SettingsStore
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CabinetUiState())
@@ -61,6 +62,33 @@ class CabinetViewModel(
 
     init {
         loadData()
+        loadSavedPreferences()
+    }
+    
+    private fun loadSavedPreferences() {
+        // Load saved cabinet selection
+        viewModelScope.launch {
+            settingsStore.selectedCabinetId.collect { cabinetId ->
+                _uiState.update { it.copy(selectedCabinetId = cabinetId) }
+            }
+        }
+        
+        // Load saved filter
+        viewModelScope.launch {
+            settingsStore.selectedFilter.collect { filterName ->
+                val filter = try { 
+                    GroupFilter.valueOf(filterName) 
+                } catch (e: Exception) { 
+                    GroupFilter.ALL 
+                }
+                _uiState.update { state ->
+                    state.copy(
+                        selectedFilter = filter,
+                        filteredGroups = applyFilter(state.groups, filter, state.searchQuery)
+                    )
+                }
+            }
+        }
     }
 
     private fun loadData() {
@@ -104,7 +132,10 @@ class CabinetViewModel(
         _uiState.update { state ->
             state.copy(selectedCabinetId = cabinetId)
         }
-        // TODO: Reload inventory filtered by cabinet when we have cabinet-specific queries
+        // Persist selection
+        viewModelScope.launch {
+            settingsStore.setSelectedCabinetId(cabinetId)
+        }
     }
 
     fun onFilterChange(filter: GroupFilter) {
@@ -113,6 +144,10 @@ class CabinetViewModel(
                 selectedFilter = filter,
                 filteredGroups = applyFilter(state.groups, filter, state.searchQuery)
             )
+        }
+        // Persist selection
+        viewModelScope.launch {
+            settingsStore.setSelectedFilter(filter.name)
         }
     }
 
@@ -206,13 +241,15 @@ class CabinetViewModel(
                         groupSummaryDao = database.groupSummaryDao()
                     )
                     
+                    val settingsStore = com.superkent.familydrugcabinet.data.SettingsStore.getInstance(context)
+                    
                     // Seed database on first run
                     val seeder = DatabaseSeeder.getInstance(context)
                     kotlinx.coroutines.GlobalScope.launch {
                         seeder.seedIfEmpty()
                     }
                     
-                    return CabinetViewModel(repository) as T
+                    return CabinetViewModel(repository, settingsStore) as T
                 }
             }
         }

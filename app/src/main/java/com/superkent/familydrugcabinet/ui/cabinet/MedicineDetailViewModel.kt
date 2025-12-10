@@ -55,6 +55,10 @@ data class MedicineDetailUiState(
     val commonSideEffects: String? = null,
     val specialWarnings: String? = null,
     
+    // Safety warnings for family members
+    val safetyWarnings: List<com.superkent.familydrugcabinet.util.SafetyWarning> = emptyList(),
+    val hasHighSeverityWarning: Boolean = false,
+    
     val notFound: Boolean = false
 )
 
@@ -99,6 +103,32 @@ class MedicineDetailViewModel(
                 val expiryDate = item.inventory.expiryDate
                 val expiryStatus = calculateExpiryStatus(expiryDate)
                 
+                // Check safety warnings for owner member or all members
+                val allWarnings = mutableListOf<com.superkent.familydrugcabinet.util.SafetyWarning>()
+                var ownerName: String? = null
+                
+                if (item.inventory.ownerMemberId != null) {
+                    // Check warnings for specific owner
+                    val owner = database.memberDao().getMember(item.inventory.ownerMemberId).firstOrNull()
+                    ownerName = owner?.name
+                    if (owner != null) {
+                        allWarnings.addAll(
+                            com.superkent.familydrugcabinet.util.AllergyWarningHelper.checkSafetyWarnings(
+                                owner, monograph, monograph?.activeIngredient
+                            )
+                        )
+                    }
+                } else {
+                    // Check warnings for all family members
+                    val members = database.memberDao().getAllMembers().firstOrNull() ?: emptyList()
+                    for (member in members) {
+                        val memberWarnings = com.superkent.familydrugcabinet.util.AllergyWarningHelper.checkSafetyWarnings(
+                            member, monograph, monograph?.activeIngredient
+                        )
+                        allWarnings.addAll(memberWarnings)
+                    }
+                }
+                
                 _uiState.update { state ->
                     state.copy(
                         isLoading = false,
@@ -117,12 +147,15 @@ class MedicineDetailViewModel(
                         expiryDisplay = expiryDate?.format(dateFormatter) ?: "Không rõ",
                         expiryStatus = expiryStatus,
                         locationNote = item.inventory.locationNote,
+                        ownerName = ownerName,
                         activeIngredient = monograph?.activeIngredient,
                         therapeuticClass = monograph?.therapeuticClass,
                         indicationsSummary = monograph?.indicationsSummary,
                         safetySummary = monograph?.safetySummary,
                         commonSideEffects = monograph?.commonSideEffects,
-                        specialWarnings = monograph?.specialWarnings
+                        specialWarnings = monograph?.specialWarnings,
+                        safetyWarnings = allWarnings.distinctBy { it.message },
+                        hasHighSeverityWarning = com.superkent.familydrugcabinet.util.AllergyWarningHelper.hasHighSeverityWarning(allWarnings)
                     )
                 }
             }
