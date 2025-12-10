@@ -44,7 +44,7 @@ fun MemberManagementScreen(
     GlassScaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Thành viên gia đình") },
+                title = { Text(stringResource(R.string.member_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -61,7 +61,7 @@ fun MemberManagementScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ) {
-                Icon(Icons.Default.Add, contentDescription = "Thêm thành viên")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.member_add))
             }
         }
     ) { innerPadding ->
@@ -90,7 +90,7 @@ fun MemberManagementScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Chưa có thành viên nào.\nHãy thêm thành viên để quản lý thuốc hiệu quả hơn.",
+                            text = stringResource(R.string.member_empty),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -197,7 +197,7 @@ fun EditMemberDialog(
                     .fillMaxWidth()
             ) {
                 Text(
-                    text = if (uiState.selectedMember == null) "Thêm thành viên" else "Chỉnh sửa thông tin",
+                    text = if (uiState.selectedMember == null) stringResource(R.string.member_add_title) else stringResource(R.string.member_edit_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -213,7 +213,7 @@ fun EditMemberDialog(
                     AppOutlinedTextField(
                         value = uiState.name,
                         onValueChange = viewModel::updateName,
-                        label = "Tên thành viên (*)",
+                        label = stringResource(R.string.member_name),
                         error = uiState.nameError
                     )
 
@@ -221,7 +221,7 @@ fun EditMemberDialog(
                         AppOutlinedTextField(
                             value = uiState.birthYear,
                             onValueChange = viewModel::updateBirthYear,
-                            label = "Năm sinh",
+                            label = stringResource(R.string.member_birth_year),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.weight(1f)
                         )
@@ -229,7 +229,7 @@ fun EditMemberDialog(
                         AppOutlinedTextField(
                             value = uiState.weight,
                             onValueChange = viewModel::updateWeight,
-                            label = "Cân nặng (kg)",
+                            label = stringResource(R.string.member_weight_kg),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             modifier = Modifier.weight(1f)
                         )
@@ -238,23 +238,23 @@ fun EditMemberDialog(
                     AppOutlinedTextField(
                         value = uiState.allergies,
                         onValueChange = viewModel::updateAllergies,
-                        label = "Dị ứng thuốc",
-                        placeholder = "Ví dụ: Penicillin, Aspirin...",
+                        label = stringResource(R.string.member_allergies),
+                        placeholder = stringResource(R.string.member_allergies_hint),
                         minLines = 2
                     )
                     
                     AppOutlinedTextField(
                         value = uiState.conditions,
                         onValueChange = viewModel::updateConditions,
-                        label = "Bệnh lý mạn tính",
-                        placeholder = "Ví dụ: Cao huyết áp, Dạ dày...",
+                        label = stringResource(R.string.member_conditions),
+                        placeholder = stringResource(R.string.member_conditions_hint),
                         minLines = 2
                     )
 
                     AppOutlinedTextField(
                         value = uiState.notes,
                         onValueChange = viewModel::updateNotes,
-                        label = "Ghi chú khác",
+                        label = stringResource(R.string.member_notes),
                         minLines = 2
                     )
                     
@@ -270,7 +270,7 @@ fun EditMemberDialog(
                             checked = uiState.isPregnant,
                             onCheckedChange = { viewModel.updatePregnant(it) }
                         )
-                        Text("Đang mang thai")
+                        Text(stringResource(R.string.member_pregnant))
                     }
                     
                     Row(
@@ -284,7 +284,7 @@ fun EditMemberDialog(
                             checked = uiState.isBreastfeeding,
                             onCheckedChange = { viewModel.updateBreastfeeding(it) }
                         )
-                        Text("Đang cho con bú")
+                        Text(stringResource(R.string.member_breastfeeding))
                     }
                 }
                 
@@ -296,11 +296,11 @@ fun EditMemberDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text("Hủy")
+                        Text(stringResource(R.string.dialog_cancel))
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     AppButton(
-                        text = "Lưu",
+                        text = stringResource(R.string.member_save),
                         onClick = { viewModel.saveMember() },
                         enabled = !uiState.isSaving
                     )

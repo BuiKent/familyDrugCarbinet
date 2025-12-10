@@ -105,7 +105,7 @@ fun HistoryScreen(
             if (uiState.expiringSoonMedicines.isNotEmpty()) {
                 item {
                     SectionHeader(
-                        title = "Sắp hết hạn",
+                        title = stringResource(R.string.history_expiring_soon),
                         icon = Icons.Rounded.Warning,
                         iconColor = Color(0xFFF59E0B),
                         isDarkTheme = isDarkTheme
@@ -131,7 +131,7 @@ fun HistoryScreen(
             if (uiState.topUsedMedicines.isNotEmpty()) {
                 item {
                     SectionHeader(
-                        title = "Thuốc hay dùng",
+                        title = stringResource(R.string.history_top_used),
                         icon = Icons.Rounded.TrendingUp,
                         iconColor = Color(0xFF22C55E),
                         isDarkTheme = isDarkTheme
@@ -152,7 +152,7 @@ fun HistoryScreen(
                 item {
                     Spacer(modifier = Modifier.height(8.dp))
                     SectionHeader(
-                        title = "Hoạt động gần đây",
+                        title = stringResource(R.string.history_recent_actions),
                         icon = Icons.Rounded.History,
                         iconColor = MaterialTheme.colorScheme.primary,
                         isDarkTheme = isDarkTheme
@@ -227,9 +227,9 @@ private fun ExpiringMedicineCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = when {
-                        medicine.daysLeft <= 0 -> "Đã hết hạn"
-                        medicine.daysLeft == 1 -> "Còn 1 ngày"
-                        else -> "Còn ${medicine.daysLeft} ngày"
+                        medicine.daysLeft <= 0 -> stringResource(R.string.history_expired)
+                        medicine.daysLeft == 1 -> stringResource(R.string.history_days_left_1)
+                        else -> stringResource(R.string.history_days_left, medicine.daysLeft)
                     },
                     style = MaterialTheme.typography.labelSmall,
                     color = getExpiryColor(medicine.expiryStatus)
@@ -249,7 +249,7 @@ private fun ExpiringMedicineCard(
             Spacer(modifier = Modifier.height(4.dp))
             
             Text(
-                text = "HSD: ${medicine.expiryDisplay}",
+                text = stringResource(R.string.history_expiry_date, medicine.expiryDisplay),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                        else Color.Black.copy(alpha = 0.5f)
@@ -292,7 +292,7 @@ private fun TopUsedMedicineRow(
                     color = if (isDarkTheme) Color.White else Color.Black
                 )
                 Text(
-                    text = "Đã dùng ${topUsed.usageCount} lần",
+                    text = stringResource(R.string.history_used_times, topUsed.usageCount),
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                            else Color.Black.copy(alpha = 0.5f)
@@ -411,14 +411,14 @@ private fun EmptyHistoryState(isDarkTheme: Boolean) {
             Spacer(modifier = Modifier.height(16.dp))
             
             Text(
-                text = "Chưa có dữ liệu",
+                text = stringResource(R.string.history_empty_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.7f)
                        else Color.Black.copy(alpha = 0.6f)
             )
             
             Text(
-                text = "Bắt đầu thêm và sử dụng thuốc để xem thống kê",
+                text = stringResource(R.string.history_empty_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.5f)
                        else Color.Black.copy(alpha = 0.4f),
