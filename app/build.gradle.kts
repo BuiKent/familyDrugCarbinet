@@ -33,17 +33,20 @@ android {
         // AdMob Test IDs (for debug builds)
         val testBannerId = "ca-app-pub-3940256099942544/6300978111"
         val testInterstitialId = "ca-app-pub-3940256099942544/1033173712"
+        val testNativeId = "ca-app-pub-3940256099942544/2247696110"
         val testAppOpenId = "ca-app-pub-3940256099942544/9257395921"
         
         // Production IDs from local.properties (optional)
         val prodBannerId = localProperties.getProperty("AD_UNIT_BANNER") ?: ""
         val prodInterstitialId = localProperties.getProperty("AD_UNIT_INTERSTITIAL") ?: ""
+        val prodNativeId = localProperties.getProperty("AD_UNIT_NATIVE") ?: ""
         val prodAppOpenId = localProperties.getProperty("AD_UNIT_APP_OPEN") ?: ""
         
         debug {
             // DEBUG: Use Test IDs
             buildConfigField("String", "AD_UNIT_BANNER", "\"$testBannerId\"")
             buildConfigField("String", "AD_UNIT_INTERSTITIAL", "\"$testInterstitialId\"")
+            buildConfigField("String", "AD_UNIT_NATIVE", "\"$testNativeId\"")
             buildConfigField("String", "AD_UNIT_APP_OPEN", "\"$testAppOpenId\"")
             buildConfigField("Boolean", "IS_TEST_ADS", "true")
         }
@@ -59,6 +62,7 @@ android {
             // RELEASE: Use Production IDs or fallback to test
             buildConfigField("String", "AD_UNIT_BANNER", "\"${prodBannerId.ifBlank { testBannerId }}\"")
             buildConfigField("String", "AD_UNIT_INTERSTITIAL", "\"${prodInterstitialId.ifBlank { testInterstitialId }}\"")
+            buildConfigField("String", "AD_UNIT_NATIVE", "\"${prodNativeId.ifBlank { testNativeId }}\"")
             buildConfigField("String", "AD_UNIT_APP_OPEN", "\"${prodAppOpenId.ifBlank { testAppOpenId }}\"")
             buildConfigField("Boolean", "IS_TEST_ADS", "${prodBannerId.isBlank()}")
         }
