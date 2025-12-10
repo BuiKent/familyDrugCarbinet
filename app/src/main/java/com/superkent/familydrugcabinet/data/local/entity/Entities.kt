@@ -47,6 +47,13 @@ class Converters {
     @TypeConverter
     fun toScheduleStatus(value: String?): ScheduleStatus? =
         value?.let { ScheduleStatus.valueOf(it) }
+
+    @TypeConverter
+    fun fromKitType(value: KitType?): String? = value?.name
+
+    @TypeConverter
+    fun toKitType(value: String?): KitType? =
+        value?.let { KitType.valueOf(it) }
 }
 
 // ============ CABINET & MEMBER ============
@@ -239,3 +246,60 @@ data class MedicationScheduleEntity(
     val subtractFromInventory: Boolean = true  // Auto-deduct inventory
 )
 
+// ============ EMERGENCY KIT ============
+
+/**
+ * Kit type presets
+ */
+enum class KitType {
+    TRAVEL,     // Du lịch
+    CAR,        // Xe hơi
+    KIDS,       // Trẻ nhỏ
+    ELDERLY,    // Người già
+    CUSTOM      // Tùy chỉnh
+}
+
+/**
+ * Emergency Kit - a collection of medicines for specific purposes
+ */
+@Entity(tableName = "emergency_kits")
+data class EmergencyKitEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,                   // "Kit du lịch"
+    val type: KitType,
+    val iconEmoji: String = "🎒",        // Display emoji
+    val createdAt: LocalDateTime,
+    val lastCheckedAt: LocalDateTime? = null,
+    val notes: String? = null
+)
+
+/**
+ * Item in an emergency kit - links to medicine category or actual medicine
+ */
+@Entity(
+    tableName = "kit_items",
+    foreignKeys = [
+        ForeignKey(
+            entity = EmergencyKitEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["kitId"],
+            onDelete = ForeignKey.CASCADE
+        ),
+        ForeignKey(
+            entity = MedicineEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["medicineId"],
+            onDelete = ForeignKey.SET_NULL
+        )
+    ],
+    indices = [Index("kitId"), Index("medicineId")]
+)
+data class KitItemEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val kitId: Long,
+    val categoryLabel: String,          // "Hạ sốt", "Bù nước", "Băng gạc"
+    val medicineId: Long? = null,        // Link to actual medicine if assigned
+    val isChecked: Boolean = false,      // Packed/ready status
+    val requiredQuantity: Int = 1,
+    val notes: String? = null
+)

@@ -4,6 +4,7 @@ import androidx.room.*
 import com.superkent.familydrugcabinet.data.local.entity.*
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
+import java.time.LocalDateTime
 
 // ============ CABINET DAO ============
 
@@ -342,3 +343,54 @@ data class ScheduleWithMedicine(
     val memberName: String?
 )
 
+// ============ EMERGENCY KIT DAO ============
+
+@Dao
+interface EmergencyKitDao {
+    @Query("SELECT * FROM emergency_kits ORDER BY createdAt DESC")
+    fun getAllKits(): Flow<List<EmergencyKitEntity>>
+
+    @Query("SELECT * FROM emergency_kits WHERE id = :id")
+    fun getKit(id: Long): Flow<EmergencyKitEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertKit(kit: EmergencyKitEntity): Long
+
+    @Delete
+    suspend fun deleteKit(kit: EmergencyKitEntity)
+
+    @Query("UPDATE emergency_kits SET lastCheckedAt = :dateTime WHERE id = :kitId")
+    suspend fun updateLastChecked(kitId: Long, dateTime: LocalDateTime)
+
+    // Kit Items
+    @Query("SELECT * FROM kit_items WHERE kitId = :kitId ORDER BY categoryLabel")
+    fun getKitItems(kitId: Long): Flow<List<KitItemEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertItem(item: KitItemEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertItems(items: List<KitItemEntity>)
+
+    @Delete
+    suspend fun deleteItem(item: KitItemEntity)
+
+    @Query("UPDATE kit_items SET isChecked = :checked WHERE id = :itemId")
+    suspend fun updateItemChecked(itemId: Long, checked: Boolean)
+
+    @Query("UPDATE kit_items SET medicineId = :medicineId WHERE id = :itemId")
+    suspend fun assignMedicine(itemId: Long, medicineId: Long?)
+
+    @Query("SELECT COUNT(*) FROM emergency_kits")
+    fun getKitCount(): Flow<Int>
+}
+
+/**
+ * Kit item with assigned medicine details
+ */
+data class KitItemWithMedicine(
+    @Embedded val item: KitItemEntity,
+    val medicineName: String?,
+    val medicineForm: String?,
+    val expiryDate: LocalDate?
+)

@@ -215,6 +215,31 @@ fun NavGraph(
             SettingsScreen(
                 onNavigateToPremium = {
                     navController.navigate(Screen.Premium.route)
+                },
+                onNavigateToEmergencyKits = {
+                    navController.navigate(Screen.EmergencyKits.route)
+                }
+            )
+        }
+        
+        // Emergency Kits Screen
+        composable(Screen.EmergencyKits.route) {
+            EmergencyKitsScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+        
+        // Cabinet Scan Screen
+        composable(Screen.CabinetScan.route) {
+            CabinetScanScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                onAddMedicines = { medicines ->
+                    // TODO: Add medicines to inventory
+                    navController.popBackStack()
                 }
             )
         }
