@@ -152,6 +152,29 @@ fun NavGraph(
                 onBackClick = { navController.popBackStack() },
                 onSuccess = {
                     navController.popBackStack()
+                },
+                onScanClick = {
+                    navController.navigate(Screen.Scanner.route)
+                }
+            )
+        }
+        
+        // Scanner Screen
+        composable(Screen.Scanner.route) {
+            ScannerScreen(
+                onBackClick = { navController.popBackStack() },
+                onScanComplete = { scannedInfo ->
+                    // Save scanned info to savedStateHandle for AddMedicineScreen
+                    navController.previousBackStackEntry?.savedStateHandle?.set(
+                        "scanned_name", scannedInfo.name ?: ""
+                    )
+                    navController.previousBackStackEntry?.savedStateHandle?.set(
+                        "scanned_strength", scannedInfo.strength ?: ""
+                    )
+                    navController.previousBackStackEntry?.savedStateHandle?.set(
+                        "scanned_form", scannedInfo.form ?: ""
+                    )
+                    navController.popBackStack()
                 }
             )
         }

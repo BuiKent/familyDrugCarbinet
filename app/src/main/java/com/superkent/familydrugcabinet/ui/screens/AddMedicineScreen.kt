@@ -38,7 +38,8 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun AddMedicineScreen(
     onBackClick: () -> Unit,
-    onSuccess: () -> Unit
+    onSuccess: () -> Unit,
+    onScanClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val viewModel: AddMedicineViewModel = viewModel(
@@ -145,7 +146,8 @@ fun AddMedicineScreen(
                     AddMedicineStep.MEDICINE_INFO -> Step3MedicineInfo(
                         viewModel = viewModel,
                         uiState = uiState,
-                        isDarkTheme = isDarkTheme
+                        isDarkTheme = isDarkTheme,
+                        onScanClick = onScanClick
                     )
                     AddMedicineStep.INVENTORY_INFO -> Step4InventoryInfo(
                         viewModel = viewModel,
@@ -396,12 +398,33 @@ private fun Step2SelectMonograph(
 private fun Step3MedicineInfo(
     viewModel: AddMedicineViewModel,
     uiState: com.superkent.familydrugcabinet.ui.cabinet.AddMedicineUiState,
-    isDarkTheme: Boolean
+    isDarkTheme: Boolean,
+    onScanClick: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        // Scan button
+        OutlinedButton(
+            onClick = onScanClick,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.CameraAlt,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("📷 Quét hộp thuốc")
+        }
+        
+        HorizontalDivider(
+            modifier = Modifier.padding(vertical = 8.dp),
+            color = if (isDarkTheme) Color.White.copy(alpha = 0.1f) else Color.Black.copy(alpha = 0.05f)
+        )
+        
         OutlinedTextField(
             value = uiState.medicineName,
             onValueChange = { viewModel.updateMedicineName(it) },
