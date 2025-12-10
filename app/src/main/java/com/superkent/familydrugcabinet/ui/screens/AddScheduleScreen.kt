@@ -1,0 +1,523 @@
+package com.superkent.familydrugcabinet.ui.screens
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.superkent.familydrugcabinet.ui.cabinet.AddScheduleViewModel
+import com.superkent.familydrugcabinet.ui.cabinet.AddScheduleStep
+import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
+import com.superkent.familydrugcabinet.ui.components.GlassScaffold
+
+/**
+ * Add Schedule Screen - 3-step wizard to create medication schedule
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddScheduleScreen(
+    onBackClick: () -> Unit,
+    onSuccess: () -> Unit
+) {
+    val context = LocalContext.current
+    val viewModel: AddScheduleViewModel = viewModel(
+        factory = AddScheduleViewModel.provideFactory(context)
+    )
+    val uiState by viewModel.uiState.collectAsState()
+    val isDarkTheme = isSystemInDarkTheme()
+
+    // Handle success
+    LaunchedEffect(uiState.saveSuccess) {
+        if (uiState.saveSuccess) {
+            onSuccess()
+        }
+    }
+
+    GlassScaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = getStepTitle(uiState.currentStep),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isDarkTheme) Color.White else Color.Black
+                    )
+                },
+                navigationIcon = {
+                    IconButton(
+                        onClick = {
+                            if (uiState.currentStep == AddScheduleStep.SELECT_MEDICINE) {
+                                onBackClick()
+                            } else {
+                                viewModel.goToPreviousStep()
+                            }
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Quay lại",
+                            tint = if (isDarkTheme) Color.White else Color.Black
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent
+                ),
+                windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+            )
+        }
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
+                    top = paddingValues.calculateTopPadding(),
+                    end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
+                    bottom = 80.dp  // Space for banner ads
+                )
+        ) {
+            // Progress indicator
+            LinearProgressIndicator(
+                progress = { uiState.stepProgress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(4.dp),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = if (isDarkTheme) Color.White.copy(alpha = 0.1f)
+                            else Color.Black.copy(alpha = 0.05f)
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Step indicator text
+            Text(
+                text = "Bước ${uiState.currentStep.ordinal + 1}/3",
+                style = MaterialTheme.typography.bodySmall,
+                color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                       else Color.Black.copy(alpha = 0.5f)
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Step content
+            Box(modifier = Modifier.weight(1f)) {
+                when (uiState.currentStep) {
+                    AddScheduleStep.SELECT_MEDICINE -> Step1SelectMedicine(
+                        medicines = uiState.medicines,
+                        selectedMedicineId = uiState.selectedMedicineId,
+                        onMedicineSelect = { viewModel.selectMedicine(it) },
+                        isDarkTheme = isDarkTheme
+                    )
+                    AddScheduleStep.DOSAGE_FREQUENCY -> Step2DosageFrequency(
+                        viewModel = viewModel,
+                        uiState = uiState,
+                        isDarkTheme = isDarkTheme
+                    )
+                    AddScheduleStep.DURATION -> Step3Duration(
+                        viewModel = viewModel,
+                        uiState = uiState,
+                        isDarkTheme = isDarkTheme
+                    )
+                }
+            }
+
+            // Error message
+            uiState.errorMessage?.let { error ->
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = error,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFEF4444)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Next/Save button
+            Button(
+                onClick = {
+                    if (uiState.currentStep == AddScheduleStep.DURATION) {
+                        viewModel.saveSchedule()
+                    } else {
+                        viewModel.goToNextStep()
+                    }
+                },
+                enabled = uiState.canGoNext && !uiState.isSaving,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
+            ) {
+                if (uiState.isSaving) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        color = Color.White,
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    Text(
+                        text = if (uiState.currentStep == AddScheduleStep.DURATION)
+                            "Tạo lịch uống thuốc" else "Tiếp tục",
+                        modifier = Modifier.padding(vertical = 4.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Icon(
+                        imageVector = if (uiState.currentStep == AddScheduleStep.DURATION)
+                            Icons.Rounded.Check else Icons.Rounded.ChevronRight,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun getStepTitle(step: AddScheduleStep): String {
+    return when (step) {
+        AddScheduleStep.SELECT_MEDICINE -> "Chọn thuốc"
+        AddScheduleStep.DOSAGE_FREQUENCY -> "Liều lượng & tần suất"
+        AddScheduleStep.DURATION -> "Thời gian dùng"
+    }
+}
+
+@Composable
+private fun Step1SelectMedicine(
+    medicines: List<com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine>,
+    selectedMedicineId: Long?,
+    onMedicineSelect: (Long) -> Unit,
+    isDarkTheme: Boolean
+) {
+    if (medicines.isEmpty()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Medication,
+                    contentDescription = null,
+                    modifier = Modifier.size(48.dp),
+                    tint = if (isDarkTheme) Color.White.copy(alpha = 0.3f)
+                          else Color.Black.copy(alpha = 0.2f)
+                )
+                Text(
+                    text = "Chưa có thuốc trong tủ",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                           else Color.Black.copy(alpha = 0.5f)
+                )
+                Text(
+                    text = "Thêm thuốc vào tủ trước khi tạo lịch",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (isDarkTheme) Color.White.copy(alpha = 0.4f)
+                           else Color.Black.copy(alpha = 0.3f)
+                )
+            }
+        }
+        return
+    }
+
+    LazyColumn(
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(medicines) { med ->
+            val isSelected = selectedMedicineId == med.inventory.medicineId
+
+            BlurredGlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                borderColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                onClick = { onMedicineSelect(med.inventory.medicineId) }
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = med.medicineName,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = if (isDarkTheme) Color.White else Color.Black
+                        )
+                        Text(
+                            text = "${med.form} • ${med.inventory.quantity.toInt()} ${med.inventory.unit} còn",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                                   else Color.Black.copy(alpha = 0.5f)
+                        )
+                    }
+                    if (isSelected) {
+                        Icon(
+                            imageVector = Icons.Rounded.CheckCircle,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun Step2DosageFrequency(
+    viewModel: AddScheduleViewModel,
+    uiState: com.superkent.familydrugcabinet.ui.cabinet.AddScheduleUiState,
+    isDarkTheme: Boolean
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // Dosage
+        Text(
+            text = "Liều mỗi lần",
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isDarkTheme) Color.White else Color.Black
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            OutlinedTextField(
+                value = uiState.dosage,
+                onValueChange = { viewModel.updateDosage(it) },
+                label = { Text("Số lượng") },
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp)
+            )
+
+            var unitExpanded by remember { mutableStateOf(false) }
+            ExposedDropdownMenuBox(
+                expanded = unitExpanded,
+                onExpandedChange = { unitExpanded = it },
+                modifier = Modifier.weight(1f)
+            ) {
+                OutlinedTextField(
+                    value = uiState.dosageUnit,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Đơn vị") },
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitExpanded) },
+                    modifier = Modifier.menuAnchor(),
+                    shape = RoundedCornerShape(12.dp)
+                )
+                ExposedDropdownMenu(
+                    expanded = unitExpanded,
+                    onDismissRequest = { unitExpanded = false }
+                ) {
+                    listOf("viên", "gói", "ml", "ống", "giọt").forEach { unit ->
+                        DropdownMenuItem(
+                            text = { Text(unit) },
+                            onClick = {
+                                viewModel.updateDosageUnit(unit)
+                                unitExpanded = false
+                            }
+                        )
+                    }
+                }
+            }
+        }
+
+        // Frequency
+        Text(
+            text = "Số lần mỗi ngày",
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isDarkTheme) Color.White else Color.Black
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            listOf(1, 2, 3, 4).forEach { times ->
+                FilterChip(
+                    selected = uiState.timesPerDay == times,
+                    onClick = { viewModel.updateTimesPerDay(times) },
+                    label = { Text("${times}x") }
+                )
+            }
+        }
+
+        // Reminder times
+        Text(
+            text = "Giờ nhắc nhở",
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isDarkTheme) Color.White else Color.Black
+        )
+
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            uiState.reminderTimes.forEachIndexed { index, time ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "Lần ${index + 1}:",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (isDarkTheme) Color.White.copy(alpha = 0.7f)
+                               else Color.Black.copy(alpha = 0.6f)
+                    )
+                    OutlinedTextField(
+                        value = time,
+                        onValueChange = { viewModel.updateReminderTime(index, it) },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true,
+                        placeholder = { Text("07:00") },
+                        shape = RoundedCornerShape(12.dp)
+                    )
+                }
+            }
+        }
+
+        // Member selection
+        if (uiState.members.isNotEmpty()) {
+            Text(
+                text = "Cho ai?",
+                style = MaterialTheme.typography.labelLarge,
+                color = if (isDarkTheme) Color.White else Color.Black
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilterChip(
+                    selected = uiState.selectedMemberId == null,
+                    onClick = { viewModel.selectMember(null) },
+                    label = { Text("Cả nhà") }
+                )
+                uiState.members.forEach { member ->
+                    FilterChip(
+                        selected = uiState.selectedMemberId == member.id,
+                        onClick = { viewModel.selectMember(member.id) },
+                        label = { Text(member.name) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun Step3Duration(
+    viewModel: AddScheduleViewModel,
+    uiState: com.superkent.familydrugcabinet.ui.cabinet.AddScheduleUiState,
+    isDarkTheme: Boolean
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // Duration type
+        Text(
+            text = "Thời gian dùng thuốc",
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isDarkTheme) Color.White else Color.Black
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            FilterChip(
+                selected = uiState.isOngoing,
+                onClick = { viewModel.setOngoing(true) },
+                label = { Text("Dùng liên tục") }
+            )
+            FilterChip(
+                selected = !uiState.isOngoing,
+                onClick = { viewModel.setOngoing(false) },
+                label = { Text("Có thời hạn") }
+            )
+        }
+
+        if (!uiState.isOngoing) {
+            // Duration in days
+            Text(
+                text = "Số ngày dùng",
+                style = MaterialTheme.typography.labelLarge,
+                color = if (isDarkTheme) Color.White else Color.Black
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                listOf(3, 5, 7, 14, 30).forEach { days ->
+                    FilterChip(
+                        selected = uiState.durationDays == days,
+                        onClick = { viewModel.updateDurationDays(days) },
+                        label = { Text("$days ngày") }
+                    )
+                }
+            }
+
+            OutlinedTextField(
+                value = if (uiState.durationDays > 0) uiState.durationDays.toString() else "",
+                onValueChange = { viewModel.updateDurationDays(it.toIntOrNull() ?: 0) },
+                label = { Text("Hoặc nhập số ngày") },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp)
+            )
+        }
+
+        // Auto subtract from inventory
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { viewModel.toggleSubtractInventory() },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Checkbox(
+                checked = uiState.subtractFromInventory,
+                onCheckedChange = { viewModel.toggleSubtractInventory() }
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Column {
+                Text(
+                    text = "Tự động trừ số lượng trong tủ",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (isDarkTheme) Color.White else Color.Black
+                )
+                Text(
+                    text = "Khi đánh dấu đã uống, số lượng thuốc sẽ tự động giảm",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
+                           else Color.Black.copy(alpha = 0.5f)
+                )
+            }
+        }
+
+        // Notes
+        OutlinedTextField(
+            value = uiState.notes,
+            onValueChange = { viewModel.updateNotes(it) },
+            label = { Text("Ghi chú (không bắt buộc)") },
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 2,
+            shape = RoundedCornerShape(12.dp)
+        )
+    }
+}

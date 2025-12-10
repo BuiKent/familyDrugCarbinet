@@ -273,3 +273,69 @@ data class GroupSummary(
     val expiredCount: Int,
     val expiringSoonCount: Int
 )
+
+// ============ MEDICATION SCHEDULE DAO ============
+
+@Dao
+interface MedicationScheduleDao {
+    @Query("""
+        SELECT s.*, m.name as medicineName, m.form, mem.name as memberName
+        FROM medication_schedules s
+        JOIN medicines m ON m.id = s.medicineId
+        LEFT JOIN members mem ON mem.id = s.memberId
+        WHERE s.status = 'ACTIVE'
+        ORDER BY s.startDate
+    """)
+    fun getActiveSchedules(): Flow<List<ScheduleWithMedicine>>
+
+    @Query("""
+        SELECT s.*, m.name as medicineName, m.form, mem.name as memberName
+        FROM medication_schedules s
+        JOIN medicines m ON m.id = s.medicineId
+        LEFT JOIN members mem ON mem.id = s.memberId
+        ORDER BY s.createdAt DESC
+    """)
+    fun getAllSchedules(): Flow<List<ScheduleWithMedicine>>
+
+    @Query("""
+        SELECT s.*, m.name as medicineName, m.form, mem.name as memberName
+        FROM medication_schedules s
+        JOIN medicines m ON m.id = s.medicineId
+        LEFT JOIN members mem ON mem.id = s.memberId
+        WHERE s.id = :id
+    """)
+    fun getScheduleById(id: Long): Flow<ScheduleWithMedicine?>
+
+    @Query("""
+        SELECT s.*, m.name as medicineName, m.form, mem.name as memberName
+        FROM medication_schedules s
+        JOIN medicines m ON m.id = s.medicineId
+        LEFT JOIN members mem ON mem.id = s.memberId
+        WHERE s.memberId = :memberId
+        ORDER BY s.startDate
+    """)
+    fun getSchedulesForMember(memberId: Long): Flow<List<ScheduleWithMedicine>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(schedule: MedicationScheduleEntity): Long
+
+    @Query("UPDATE medication_schedules SET status = :status WHERE id = :id")
+    suspend fun updateStatus(id: Long, status: ScheduleStatus)
+
+    @Delete
+    suspend fun delete(schedule: MedicationScheduleEntity)
+
+    @Query("SELECT COUNT(*) FROM medication_schedules WHERE status = 'ACTIVE'")
+    fun getActiveCount(): Flow<Int>
+}
+
+/**
+ * Projection for schedule with medicine details
+ */
+data class ScheduleWithMedicine(
+    @Embedded val schedule: MedicationScheduleEntity,
+    val medicineName: String,
+    val form: String,
+    val memberName: String?
+)
+

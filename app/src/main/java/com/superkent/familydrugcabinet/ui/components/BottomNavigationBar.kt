@@ -52,6 +52,8 @@ import com.superkent.familydrugcabinet.ui.theme.SoftMist
 import com.superkent.familydrugcabinet.ui.theme.LightGlassBorder
 import com.superkent.familydrugcabinet.ui.theme.LightGlassShadow
 import com.superkent.familydrugcabinet.ui.theme.LightElectricCyan
+import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.ui.res.stringResource
 import com.superkent.familydrugcabinet.R
 
@@ -74,6 +76,12 @@ val bottomNavItems = listOf(
         labelResId = R.string.nav_home,
         selectedIcon = Icons.Filled.Home,
         unselectedIcon = Icons.Outlined.Home
+    ),
+    BottomNavItem(
+        screen = Screen.Schedule,
+        labelResId = R.string.nav_schedule,
+        selectedIcon = Icons.Filled.Alarm,
+        unselectedIcon = Icons.Outlined.Alarm
     ),
     BottomNavItem(
         screen = Screen.History,

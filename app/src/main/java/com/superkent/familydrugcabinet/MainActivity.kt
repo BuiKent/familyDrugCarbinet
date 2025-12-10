@@ -84,8 +84,9 @@ fun MainApp() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     
-    // Show bottom MENU only on 3 main screens
+    // Show bottom MENU only on 4 main screens
     val showBottomMenu = currentRoute == Screen.Home.route || 
+                         currentRoute == Screen.Schedule.route ||
                          currentRoute == Screen.History.route || 
                          currentRoute == Screen.Settings.route
     

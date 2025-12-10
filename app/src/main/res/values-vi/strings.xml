@@ -7,6 +7,7 @@
     
     <!-- Bottom Navigation -->
     <string name="nav_home">Trang chủ</string>
+    <string name="nav_schedule">Lịch uống</string>
     <string name="nav_history">Lịch sử</string>
     <string name="nav_settings">Cài đặt</string>
     

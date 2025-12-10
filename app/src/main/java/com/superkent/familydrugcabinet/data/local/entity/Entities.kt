@@ -40,6 +40,13 @@ class Converters {
     @TypeConverter
     fun toUsageActionType(value: String?): UsageActionType? =
         value?.let { UsageActionType.valueOf(it) }
+
+    @TypeConverter
+    fun fromScheduleStatus(value: ScheduleStatus?): String? = value?.name
+
+    @TypeConverter
+    fun toScheduleStatus(value: String?): ScheduleStatus? =
+        value?.let { ScheduleStatus.valueOf(it) }
 }
 
 // ============ CABINET & MEMBER ============
@@ -177,3 +184,53 @@ data class UsageLogEntity(
     val at: LocalDateTime,
     val notes: String? = null
 )
+
+// ============ MEDICATION SCHEDULE ============
+
+/**
+ * Status of a medication schedule
+ */
+enum class ScheduleStatus {
+    ACTIVE,     // Currently running
+    PAUSED,     // Temporarily paused
+    COMPLETED,  // Finished (end date reached)
+    CANCELLED   // User cancelled
+}
+
+/**
+ * Medication schedule for reminders (e.g., "Paracetamol - 2 times/day for 7 days")
+ */
+@Entity(
+    tableName = "medication_schedules",
+    foreignKeys = [
+        ForeignKey(
+            entity = MedicineEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["medicineId"],
+            onDelete = ForeignKey.CASCADE
+        ),
+        ForeignKey(
+            entity = MemberEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["memberId"],
+            onDelete = ForeignKey.SET_NULL
+        )
+    ],
+    indices = [Index("medicineId"), Index("memberId")]
+)
+data class MedicationScheduleEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val medicineId: Long,               // FK -> medicines
+    val memberId: Long?,                // For whom (null = cả nhà)
+    val dosage: Float,                  // 1, 2, 0.5...
+    val dosageUnit: String,             // "viên", "ml"
+    val timesPerDay: Int,               // 1, 2, 3...
+    val reminderTimes: String,          // JSON: ["07:00", "19:00"]
+    val startDate: LocalDate,
+    val endDate: LocalDate?,            // null = ongoing
+    val status: ScheduleStatus = ScheduleStatus.ACTIVE,
+    val notes: String? = null,
+    val createdAt: LocalDateTime,
+    val subtractFromInventory: Boolean = true  // Auto-deduct inventory
+)
+

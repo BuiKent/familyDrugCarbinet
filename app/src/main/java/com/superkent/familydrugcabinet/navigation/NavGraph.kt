@@ -156,6 +156,28 @@ fun NavGraph(
             )
         }
         
+        // Schedule Screen
+        composable(Screen.Schedule.route) {
+            ScheduleScreen(
+                onAddScheduleClick = {
+                    navController.navigate(Screen.AddSchedule.route)
+                },
+                onScheduleClick = { scheduleId ->
+                    // TODO: Navigate to schedule detail
+                }
+            )
+        }
+        
+        // Add Schedule Screen
+        composable(Screen.AddSchedule.route) {
+            AddScheduleScreen(
+                onBackClick = { navController.popBackStack() },
+                onSuccess = {
+                    navController.popBackStack()
+                }
+            )
+        }
+        
         // History Screen
         composable(Screen.History.route) {
             HistoryScreen(
