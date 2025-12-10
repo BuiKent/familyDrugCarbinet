@@ -404,7 +404,7 @@ private fun RecommendationCard(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Add,
-                            contentDescription = "Thêm thuốc",
+                            contentDescription = stringResource(R.string.add_medicine),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -415,7 +415,7 @@ private fun RecommendationCard(
             if (recommendation.existingMedicines.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Đã có: ${recommendation.existingMedicines.joinToString(", ")}",
+                    text = stringResource(R.string.already_have, recommendation.existingMedicines.joinToString(", ")),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFF10B981)
                 )

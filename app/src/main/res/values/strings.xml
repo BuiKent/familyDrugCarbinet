@@ -74,6 +74,14 @@
     <string name="language_vietnamese">Tiếng Việt</string>
     <string name="language_english">English</string>
     
+    <!-- Family Members -->
+    <string name="settings_family_members">Family Members</string>
+    <string name="settings_family_members_desc">Manage health profiles</string>
+    
+    <!-- Emergency Kits -->
+    <string name="settings_emergency_kits">Emergency Kits</string>
+    <string name="settings_emergency_kits_desc">Travel, car, baby kits</string>
+    
     <!-- Premium -->
     <string name="settings_go_premium">Go Premium</string>
     <string name="settings_go_premium_desc">Remove ads and unlock all features</string>
@@ -434,6 +442,11 @@
     <string name="about_feature_kit_desc">Prepare travel medicines</string>
     <string name="about_developer">Developed by</string>
     <string name="about_copyright">© 2024 SuperKent. All rights reserved.</string>
+    <!-- MedicineDetailScreen -->
+    <string name="interaction_with">Interacts with: %1$s</string>
+    <string name="add_medicine">Add medicine</string>
+    <string name="already_have">Already have: %1$s</string>
+    
 </resources>
 
 

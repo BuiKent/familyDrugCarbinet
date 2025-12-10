@@ -74,6 +74,14 @@
     <string name="language_vietnamese">Tiếng Việt</string>
     <string name="language_english">English</string>
     
+    <!-- Family Members -->
+    <string name="settings_family_members">Thành viên gia đình</string>
+    <string name="settings_family_members_desc">Quản lý hồ sơ sức khỏe</string>
+    
+    <!-- Emergency Kits -->
+    <string name="settings_emergency_kits">Túi cấp cứu</string>
+    <string name="settings_emergency_kits_desc">Kit du lịch, xe hơi, trẻ nhỏ</string>
+    
     <!-- Premium -->
     <string name="settings_go_premium">Nâng cấp Premium</string>
     <string name="settings_go_premium_desc">Gỡ quảng cáo và mở khóa mọi tính năng</string>
@@ -425,6 +433,11 @@
     <string name="about_feature_kit_desc">Chuẩn bị thuốc du lịch</string>
     <string name="about_developer">Phát triển bởi</string>
     <string name="about_copyright">© 2024 SuperKent. All rights reserved.</string>
+    <!-- MedicineDetailScreen -->
+    <string name="interaction_with">Tương tác với: %1$s</string>
+    <string name="add_medicine">Thêm thuốc</string>
+    <string name="already_have">Đã có: %1$s</string>
+    
 </resources>
 
 

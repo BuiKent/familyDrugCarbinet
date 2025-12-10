@@ -145,7 +145,7 @@ fun OnboardingScreen(
                                     ) {
                                         Text(text = "🇻🇳", fontSize = 18.sp)
                                         Text(
-                                            text = "Tiếng Việt",
+                                            text = stringResource(R.string.language_vietnamese),
                                             color = if (isDarkTheme) Color.White else Color.Black,
                                             fontWeight = if (currentLanguage == "vi") FontWeight.Bold else FontWeight.Normal
                                         )

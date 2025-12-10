@@ -318,7 +318,7 @@ fun MedicineDetailScreen(
                                             Spacer(modifier = Modifier.height(4.dp))
                                             
                                             Text(
-                                                text = "Tương tác với: $otherDrug",
+                                                text = stringResource(R.string.interaction_with, otherDrug),
                                                 style = MaterialTheme.typography.titleSmall,
                                                 fontWeight = FontWeight.Bold,
                                                 color = if (isDarkTheme) Color.White else Color.Black
