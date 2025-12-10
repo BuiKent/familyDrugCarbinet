@@ -309,7 +309,7 @@ private fun Step1SelectGroup(
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = group.label,
+                        text = MedicineGroupLabel(group.id, group.label),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         color = if (isDarkTheme) Color.White else Color.Black

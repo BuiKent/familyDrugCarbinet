@@ -500,6 +500,48 @@
     <string name="search_in_cabinet">In your cabinet (%1$d)</string>
     <string name="search_from_reference">From Drug Reference</string>
     
+    <!-- Kit Types -->
+    <string name="kit_type_travel_title">Travel Kit</string>
+    <string name="kit_type_travel_desc">Basic medicines for trips</string>
+    <string name="kit_type_car_title">Car Kit</string>
+    <string name="kit_type_car_desc">First aid in vehicle</string>
+    <string name="kit_type_kids_title">Kids Kit</string>
+    <string name="kit_type_kids_desc">Medicines for children</string>
+    <string name="kit_type_elderly_title">Elderly Kit</string>
+    <string name="kit_type_elderly_desc">Medicines for seniors</string>
+    <string name="kit_type_custom_title">Custom Kit</string>
+    <string name="kit_type_custom_desc">Create your own list</string>
+    
+    <!-- Kit Items -->
+    <string name="kit_item_fever_reducer">Fever reducer</string>
+    <string name="kit_item_diarrhea">Anti-diarrhea</string>
+    <string name="kit_item_motion_sickness">Motion sickness pills</string>
+    <string name="kit_item_allergy">Allergy medicine</string>
+    <string name="kit_item_bandages">Bandages</string>
+    <string name="kit_item_balm">Medicated balm</string>
+    <string name="kit_item_antiseptic">Antiseptic solution</string>
+    <string name="kit_item_insect_repellent">Insect repellent</string>
+    <string name="kit_item_eye_drops">Eye drops</string>
+    <string name="kit_item_pain_reliever">Pain reliever</string>
+    <string name="kit_item_gauze">Medical gauze</string>
+    <string name="kit_item_alcohol">Rubbing alcohol</string>
+    <string name="kit_item_scissors">Medical scissors</string>
+    <string name="kit_item_kids_fever_syrup">Children\'s fever syrup</string>
+    <string name="kit_item_kids_diarrhea">Children\'s anti-diarrhea</string>
+    <string name="kit_item_ors">ORS (Oral Rehydration)</string>
+    <string name="kit_item_nasal_drops">Nasal drops</string>
+    <string name="kit_item_diaper_cream">Diaper rash cream</string>
+    <string name="kit_item_kids_cough">Children\'s cough medicine</string>
+    <string name="kit_item_thermometer">Thermometer</string>
+    <string name="kit_item_blood_pressure">Blood pressure medicine</string>
+    <string name="kit_item_diabetes">Diabetes medicine (if prescribed)</string>
+    <string name="kit_item_stomach">Stomach medicine</string>
+    <string name="kit_item_joint">Joint pain medicine</string>
+    <string name="kit_item_heart">Heart medicine (if prescribed)</string>
+    <string name="kit_item_muscle_balm">Muscle balm</string>
+    <string name="kit_item_bp_monitor">Blood pressure monitor</string>
+    <string name="kit_item_sleep">Sleep aid (if prescribed)</string>
+    
 </resources>
 
 

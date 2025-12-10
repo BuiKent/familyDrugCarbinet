@@ -1,5 +1,7 @@
 package com.superkent.familydrugcabinet.data.local
 
+import androidx.annotation.StringRes
+import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.entity.KitType
 
 /**
@@ -9,51 +11,51 @@ object PresetKitData {
     
     /**
      * Get suggested items for a kit type
-     * Returns list of category labels (not medicine names)
+     * Returns list of string resource IDs (not direct strings)
      */
-    fun getSuggestedItems(kitType: KitType): List<String> = when (kitType) {
+    fun getSuggestedItems(kitType: KitType): List<Int> = when (kitType) {
         KitType.TRAVEL -> listOf(
-            "Thuốc hạ sốt",
-            "Thuốc tiêu chảy",
-            "Thuốc chống say tàu xe",
-            "Thuốc dị ứng",
-            "Băng cá nhân",
-            "Dầu gió",
-            "Thuốc sát trùng vết thương",
-            "Kem chống côn trùng",
-            "Dung dịch nhỏ mắt"
+            R.string.kit_item_fever_reducer,
+            R.string.kit_item_diarrhea,
+            R.string.kit_item_motion_sickness,
+            R.string.kit_item_allergy,
+            R.string.kit_item_bandages,
+            R.string.kit_item_balm,
+            R.string.kit_item_antiseptic,
+            R.string.kit_item_insect_repellent,
+            R.string.kit_item_eye_drops
         )
         KitType.CAR -> listOf(
-            "Thuốc hạ sốt",
-            "Thuốc giảm đau",
-            "Băng gạc y tế",
-            "Cồn sát trùng",
-            "Thuốc dị ứng",
-            "Thuốc chống say xe",
-            "Dầu gió",
-            "Kéo y tế nhỏ"
+            R.string.kit_item_fever_reducer,
+            R.string.kit_item_pain_reliever,
+            R.string.kit_item_gauze,
+            R.string.kit_item_alcohol,
+            R.string.kit_item_allergy,
+            R.string.kit_item_motion_sickness,
+            R.string.kit_item_balm,
+            R.string.kit_item_scissors
         )
         KitType.KIDS -> listOf(
-            "Thuốc hạ sốt trẻ em (siro)",
-            "Thuốc tiêu chảy trẻ em",
-            "Oresol",
-            "Thuốc nhỏ mũi",
-            "Kem chống hăm",
-            "Thuốc ho trẻ em",
-            "Nhiệt kế",
-            "Băng cá nhân",
-            "Dung dịch sát trùng"
+            R.string.kit_item_kids_fever_syrup,
+            R.string.kit_item_kids_diarrhea,
+            R.string.kit_item_ors,
+            R.string.kit_item_nasal_drops,
+            R.string.kit_item_diaper_cream,
+            R.string.kit_item_kids_cough,
+            R.string.kit_item_thermometer,
+            R.string.kit_item_bandages,
+            R.string.kit_item_antiseptic
         )
         KitType.ELDERLY -> listOf(
-            "Thuốc huyết áp",
-            "Thuốc tiểu đường (nếu có)",
-            "Thuốc đau dạ dày",
-            "Thuốc xương khớp",
-            "Thuốc giảm đau",
-            "Thuốc tim mạch (nếu có)",
-            "Dầu xoa bóp",
-            "Máy đo huyết áp",
-            "Thuốc ngủ (nếu được kê)"
+            R.string.kit_item_blood_pressure,
+            R.string.kit_item_diabetes,
+            R.string.kit_item_stomach,
+            R.string.kit_item_joint,
+            R.string.kit_item_pain_reliever,
+            R.string.kit_item_heart,
+            R.string.kit_item_muscle_balm,
+            R.string.kit_item_bp_monitor,
+            R.string.kit_item_sleep
         )
         KitType.CUSTOM -> emptyList()
     }
@@ -64,34 +66,35 @@ object PresetKitData {
     fun getKitTypeInfo(kitType: KitType): KitTypeInfo = when (kitType) {
         KitType.TRAVEL -> KitTypeInfo(
             emoji = "🧳",
-            title = "Kit du lịch",
-            description = "Thuốc cơ bản cho chuyến đi"
+            titleResId = R.string.kit_type_travel_title,
+            descriptionResId = R.string.kit_type_travel_desc
         )
         KitType.CAR -> KitTypeInfo(
             emoji = "🚗",
-            title = "Kit xe hơi",
-            description = "Sơ cứu trên xe"
+            titleResId = R.string.kit_type_car_title,
+            descriptionResId = R.string.kit_type_car_desc
         )
         KitType.KIDS -> KitTypeInfo(
             emoji = "👶",
-            title = "Kit trẻ nhỏ",
-            description = "Thuốc cho bé"
+            titleResId = R.string.kit_type_kids_title,
+            descriptionResId = R.string.kit_type_kids_desc
         )
         KitType.ELDERLY -> KitTypeInfo(
             emoji = "👴",
-            title = "Kit người lớn tuổi",
-            description = "Thuốc cho người cao tuổi"
+            titleResId = R.string.kit_type_elderly_title,
+            descriptionResId = R.string.kit_type_elderly_desc
         )
         KitType.CUSTOM -> KitTypeInfo(
             emoji = "📦",
-            title = "Kit tùy chỉnh",
-            description = "Tự tạo danh sách"
+            titleResId = R.string.kit_type_custom_title,
+            descriptionResId = R.string.kit_type_custom_desc
         )
     }
     
     data class KitTypeInfo(
         val emoji: String,
-        val title: String,
-        val description: String
+        @StringRes val titleResId: Int,
+        @StringRes val descriptionResId: Int
     )
 }
+

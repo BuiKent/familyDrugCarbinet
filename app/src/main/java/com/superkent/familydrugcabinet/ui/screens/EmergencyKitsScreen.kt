@@ -235,12 +235,13 @@ private fun CreateKitDialog(
                 
                 KitType.entries.forEach { type ->
                     val info = PresetKitData.getKitTypeInfo(type)
+                    val title = stringResource(info.titleResId)
                     FilterChip(
                         selected = selectedType == type,
                         onClick = { 
                             selectedType = type
                             if (type != KitType.CUSTOM) {
-                                customName = info.title
+                                customName = title
                             }
                         },
                         label = {
@@ -249,7 +250,7 @@ private fun CreateKitDialog(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(info.emoji)
-                                Text(info.title)
+                                Text(title)
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
@@ -266,8 +267,9 @@ private fun CreateKitDialog(
             }
         },
         confirmButton = {
+            val defaultTitle = stringResource(PresetKitData.getKitTypeInfo(selectedType).titleResId)
             Button(
-                onClick = { onCreate(customName.ifBlank { PresetKitData.getKitTypeInfo(selectedType).title }, selectedType) },
+                onClick = { onCreate(customName.ifBlank { defaultTitle }, selectedType) },
                 enabled = customName.isNotBlank() || selectedType != KitType.CUSTOM
             ) {
                 Text(stringResource(R.string.kit_create))

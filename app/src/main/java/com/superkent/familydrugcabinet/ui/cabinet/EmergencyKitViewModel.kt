@@ -21,7 +21,8 @@ data class EmergencyKitUiState(
 )
 
 class EmergencyKitViewModel(
-    private val database: AppDatabase
+    private val database: AppDatabase,
+    private val context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(EmergencyKitUiState())
@@ -60,12 +61,12 @@ class EmergencyKitViewModel(
             )
             val kitId = dao.upsertKit(kit)
 
-            // Add preset items
-            val suggestedItems = PresetKitData.getSuggestedItems(type)
-            val items = suggestedItems.map { label ->
+            // Add preset items - resolve resource IDs to strings
+            val suggestedItemResIds = PresetKitData.getSuggestedItems(type)
+            val items = suggestedItemResIds.map { resId ->
                 KitItemEntity(
                     kitId = kitId,
-                    categoryLabel = label
+                    categoryLabel = context.getString(resId)
                 )
             }
             if (items.isNotEmpty()) {
@@ -132,7 +133,7 @@ class EmergencyKitViewModel(
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     val database = AppDatabase.getInstance(context)
-                    return EmergencyKitViewModel(database) as T
+                    return EmergencyKitViewModel(database, context) as T
                 }
             }
         }

@@ -491,6 +491,48 @@
     <string name="search_in_cabinet">Trong tủ của bạn (%1$d)</string>
     <string name="search_from_reference">Tra cứu từ Dược thư</string>
     
+    <!-- Kit Types -->
+    <string name="kit_type_travel_title">Kit du lịch</string>
+    <string name="kit_type_travel_desc">Thuốc cơ bản cho chuyến đi</string>
+    <string name="kit_type_car_title">Kit xe hơi</string>
+    <string name="kit_type_car_desc">Sơ cứu trên xe</string>
+    <string name="kit_type_kids_title">Kit trẻ nhỏ</string>
+    <string name="kit_type_kids_desc">Thuốc cho bé</string>
+    <string name="kit_type_elderly_title">Kit người lớn tuổi</string>
+    <string name="kit_type_elderly_desc">Thuốc cho người cao tuổi</string>
+    <string name="kit_type_custom_title">Kit tùy chỉnh</string>
+    <string name="kit_type_custom_desc">Tự tạo danh sách</string>
+    
+    <!-- Kit Items -->
+    <string name="kit_item_fever_reducer">Thuốc hạ sốt</string>
+    <string name="kit_item_diarrhea">Thuốc tiêu chảy</string>
+    <string name="kit_item_motion_sickness">Thuốc chống say tàu xe</string>
+    <string name="kit_item_allergy">Thuốc dị ứng</string>
+    <string name="kit_item_bandages">Băng cá nhân</string>
+    <string name="kit_item_balm">Dầu gió</string>
+    <string name="kit_item_antiseptic">Thuốc sát trùng vết thương</string>
+    <string name="kit_item_insect_repellent">Kem chống côn trùng</string>
+    <string name="kit_item_eye_drops">Dung dịch nhỏ mắt</string>
+    <string name="kit_item_pain_reliever">Thuốc giảm đau</string>
+    <string name="kit_item_gauze">Băng gạc y tế</string>
+    <string name="kit_item_alcohol">Cồn sát trùng</string>
+    <string name="kit_item_scissors">Kéo y tế nhỏ</string>
+    <string name="kit_item_kids_fever_syrup">Thuốc hạ sốt trẻ em (siro)</string>
+    <string name="kit_item_kids_diarrhea">Thuốc tiêu chảy trẻ em</string>
+    <string name="kit_item_ors">Oresol</string>
+    <string name="kit_item_nasal_drops">Thuốc nhỏ mũi</string>
+    <string name="kit_item_diaper_cream">Kem chống hăm</string>
+    <string name="kit_item_kids_cough">Thuốc ho trẻ em</string>
+    <string name="kit_item_thermometer">Nhiệt kế</string>
+    <string name="kit_item_blood_pressure">Thuốc huyết áp</string>
+    <string name="kit_item_diabetes">Thuốc tiểu đường (nếu có)</string>
+    <string name="kit_item_stomach">Thuốc đau dạ dày</string>
+    <string name="kit_item_joint">Thuốc xương khớp</string>
+    <string name="kit_item_heart">Thuốc tim mạch (nếu có)</string>
+    <string name="kit_item_muscle_balm">Dầu xoa bóp</string>
+    <string name="kit_item_bp_monitor">Máy đo huyết áp</string>
+    <string name="kit_item_sleep">Thuốc ngủ (nếu được kê)</string>
+    
 </resources>
 
 
