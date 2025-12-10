@@ -1,0 +1,82 @@
+[
+    {
+        "drugA": "Ibuprofen",
+        "drugB": "Aspirin",
+        "severity": "HIGH",
+        "description": "Phối hợp làm tăng nguy cơ chảy máu đường tiêu hóa và giảm hiệu quả bảo vệ tim mạch của aspirin liều thấp.",
+        "recommendation": "Tránh dùng đồng thời. Nếu cần giảm đau, cân nhắc paracetamol thay thế.",
+        "source": "FDA Drug Safety Communication, DrugBank"
+    },
+    {
+        "drugA": "Ibuprofen",
+        "drugB": "Warfarin",
+        "severity": "HIGH",
+        "description": "Tăng nguy cơ chảy máu nghiêm trọng do cả hai đều ảnh hưởng đến đông máu.",
+        "recommendation": "Tránh phối hợp. Nếu cần, theo dõi INR chặt chẽ và dùng liều thấp nhất có hiệu quả.",
+        "source": "DrugBank, Clinical Pharmacology"
+    },
+    {
+        "drugA": "Paracetamol",
+        "drugB": "Warfarin",
+        "severity": "MODERATE",
+        "description": "Paracetamol liều cao kéo dài có thể làm tăng tác dụng chống đông của warfarin.",
+        "recommendation": "Dùng paracetamol liều thấp (< 2g/ngày). Theo dõi INR nếu dùng trên 7 ngày.",
+        "source": "FDA, MIMS"
+    },
+    {
+        "drugA": "Omeprazole",
+        "drugB": "Clopidogrel",
+        "severity": "HIGH",
+        "description": "Omeprazole ức chế enzyme CYP2C19, làm giảm chuyển hóa clopidogrel thành dạng hoạt động.",
+        "recommendation": "Cân nhắc dùng pantoprazole hoặc H2 blocker thay thế nếu cần thuốc giảm acid.",
+        "source": "FDA Drug Safety Communication 2010"
+    },
+    {
+        "drugA": "Amlodipine",
+        "drugB": "Simvastatin",
+        "severity": "MODERATE",
+        "description": "Amlodipine làm tăng nồng độ simvastatin trong máu, tăng nguy cơ bệnh cơ/tiêu cơ vân.",
+        "recommendation": "Giới hạn liều simvastatin không quá 20mg/ngày khi dùng chung amlodipine.",
+        "source": "FDA, DrugBank"
+    },
+    {
+        "drugA": "Losartan",
+        "drugB": "Potassium supplements",
+        "severity": "MODERATE",
+        "description": "Losartan làm tăng kali máu, phối hợp với bổ sung kali có thể gây tăng kali máu nguy hiểm.",
+        "recommendation": "Theo dõi kali máu định kỳ. Tránh bổ sung kali nếu không cần thiết.",
+        "source": "Clinical Pharmacology, MIMS"
+    },
+    {
+        "drugA": "Dextromethorphan",
+        "drugB": "MAO Inhibitors",
+        "severity": "HIGH",
+        "description": "Kết hợp có thể gây hội chứng serotonin nghiêm trọng (sốt cao, co giật, loạn nhịp tim).",
+        "recommendation": "Tuyệt đối không phối hợp. Đợi ít nhất 14 ngày sau khi ngừng MAOI.",
+        "source": "FDA, DrugBank"
+    },
+    {
+        "drugA": "Cetirizine",
+        "drugB": "Alcohol",
+        "severity": "MODERATE",
+        "description": "Rượu làm tăng tác dụng an thần của cetirizine, gây buồn ngủ và giảm phản xạ quá mức.",
+        "recommendation": "Tránh uống rượu khi dùng cetirizine, đặc biệt khi lái xe hoặc vận hành máy móc.",
+        "source": "Clinical Pharmacology"
+    },
+    {
+        "drugA": "Ibuprofen",
+        "drugB": "Losartan",
+        "severity": "MODERATE",
+        "description": "NSAID làm giảm hiệu quả hạ huyết áp và có thể làm suy giảm chức năng thận ở người dùng ARB.",
+        "recommendation": "Hạn chế dùng NSAID. Nếu cần, dùng liều thấp trong thời gian ngắn và theo dõi huyết áp, chức năng thận.",
+        "source": "DrugBank, FDA"
+    },
+    {
+        "drugA": "Ambroxol",
+        "drugB": "Antitussives",
+        "severity": "LOW",
+        "description": "Ambroxol làm loãng đờm trong khi thuốc ức chế ho làm giữ đờm, có thể gây tích tụ đờm.",
+        "recommendation": "Tránh dùng đồng thời thuốc long đờm và thuốc ho khan. Chọn một loại phù hợp với triệu chứng.",
+        "source": "MIMS, Clinical Pharmacology"
+    }
+]

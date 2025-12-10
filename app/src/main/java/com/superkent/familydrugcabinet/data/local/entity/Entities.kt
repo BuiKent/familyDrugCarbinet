@@ -54,6 +54,13 @@ class Converters {
     @TypeConverter
     fun toKitType(value: String?): KitType? =
         value?.let { KitType.valueOf(it) }
+
+    @TypeConverter
+    fun fromInteractionSeverity(value: InteractionSeverity?): String? = value?.name
+
+    @TypeConverter
+    fun toInteractionSeverity(value: String?): InteractionSeverity? =
+        value?.let { InteractionSeverity.valueOf(it) }
 }
 
 // ============ CABINET & MEMBER ============
@@ -302,4 +309,33 @@ data class KitItemEntity(
     val isChecked: Boolean = false,      // Packed/ready status
     val requiredQuantity: Int = 1,
     val notes: String? = null
+)
+
+// ============ DRUG INTERACTION ============
+
+/**
+ * Severity levels for drug interactions
+ */
+enum class InteractionSeverity {
+    HIGH,       // Tránh phối hợp - Nguy hiểm
+    MODERATE,   // Cần thận trọng - Theo dõi
+    LOW         // Tương tác nhẹ - Có thể xảy ra
+}
+
+/**
+ * Drug interaction database - verified from pharmaceutical sources
+ * Source: DrugBank, FDA Drug Interactions, MIMS
+ */
+@Entity(
+    tableName = "drug_interactions",
+    indices = [Index("drugA"), Index("drugB")]
+)
+data class DrugInteractionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val drugA: String,                    // Active ingredient A (e.g., "Ibuprofen")
+    val drugB: String,                    // Active ingredient B (e.g., "Aspirin")
+    val severity: InteractionSeverity,    // Mức độ nghiêm trọng
+    val description: String,              // Mô tả tương tác
+    val recommendation: String,           // Khuyến nghị xử lý
+    val source: String = "DrugBank/FDA"   // Nguồn tham khảo
 )

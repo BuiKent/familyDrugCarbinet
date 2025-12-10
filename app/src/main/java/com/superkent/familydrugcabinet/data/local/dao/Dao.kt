@@ -423,3 +423,39 @@ data class KitItemWithMedicine(
     val medicineForm: String?,
     val expiryDate: LocalDate?
 )
+
+// ============ DRUG INTERACTION DAO ============
+
+@Dao
+interface DrugInteractionDao {
+    @Query("SELECT * FROM drug_interactions ORDER BY severity, drugA")
+    fun getAllInteractions(): Flow<List<DrugInteractionEntity>>
+
+    @Query("""
+        SELECT * FROM drug_interactions 
+        WHERE (drugA = :ingredient OR drugB = :ingredient) 
+        ORDER BY severity
+    """)
+    fun getInteractionsFor(ingredient: String): Flow<List<DrugInteractionEntity>>
+
+    @Query("""
+        SELECT * FROM drug_interactions 
+        WHERE (drugA = :drugA AND drugB = :drugB) 
+           OR (drugA = :drugB AND drugB = :drugA)
+        LIMIT 1
+    """)
+    suspend fun checkInteraction(drugA: String, drugB: String): DrugInteractionEntity?
+
+    @Query("""
+        SELECT di.* FROM drug_interactions di
+        WHERE di.drugA IN (:ingredients) OR di.drugB IN (:ingredients)
+        ORDER BY di.severity
+    """)
+    fun getInteractionsForMultiple(ingredients: List<String>): Flow<List<DrugInteractionEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(interactions: List<DrugInteractionEntity>)
+
+    @Query("SELECT COUNT(*) FROM drug_interactions")
+    suspend fun getCount(): Int
+}

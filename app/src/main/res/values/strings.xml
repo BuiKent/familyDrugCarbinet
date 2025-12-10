@@ -99,4 +99,19 @@
     <string name="share_subject">Tủ thuốc tại gia – Sức khoẻ cả nhà</string>
     <string name="share_text">Check out Tủ thuốc tại gia – Sức khoẻ cả nhà!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_via">Share via</string>
+    
+    <!-- Medical Disclaimer -->
+    <string name="medical_disclaimer_title">Tuyên bố từ chối trách nhiệm y tế</string>
+    <string name="medical_disclaimer">Thông tin trong ứng dụng chỉ mang tính chất tham khảo. Không thay thế chẩn đoán, điều trị của bác sĩ hoặc dược sĩ. Luôn tham vấn chuyên gia y tế trước khi sử dụng thuốc.</string>
+    <string name="disclaimer_source">Dữ liệu dược phẩm tham khảo từ DrugBank, FDA, MIMS Vietnam.</string>
+    
+    <!-- Legal URLs - TODO: Replace with actual URLs before release -->
+    <string name="privacy_policy_url">https://docs.google.com/document/d/YOUR_PRIVACY_POLICY_ID/edit</string>
+    <string name="terms_of_service_url">https://docs.google.com/document/d/YOUR_TERMS_OF_SERVICE_ID/edit</string>
+    
+    <!-- Drug Interaction -->
+    <string name="drug_interaction_warning">Cảnh báo tương tác thuốc</string>
+    <string name="interaction_high">Mức độ cao - Tránh phối hợp</string>
+    <string name="interaction_moderate">Cần thận trọng - Theo dõi</string>
+    <string name="interaction_low">Tương tác nhẹ</string>
 </resources>

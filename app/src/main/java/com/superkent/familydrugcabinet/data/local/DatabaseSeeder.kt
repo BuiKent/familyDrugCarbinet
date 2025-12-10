@@ -5,6 +5,7 @@ import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity
+import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity
 import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
 import com.superkent.familydrugcabinet.data.local.entity.MedicineGroupEntity
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +31,8 @@ class DatabaseSeeder(
             val existingGroups = database.medicineGroupDao().getAllGroups().firstOrNull()
             if (!existingGroups.isNullOrEmpty()) {
                 Log.d(tag, "Database already seeded, skipping")
+                // Still check if drug interactions need seeding (added in update)
+                seedDrugInteractionsIfEmpty()
                 return@withContext
             }
 
@@ -43,6 +46,9 @@ class DatabaseSeeder(
             
             // Seed default cabinet
             seedDefaultCabinet()
+            
+            // Seed drug interactions
+            seedDrugInteractions()
             
             Log.d(tag, "Database seeding complete")
         } catch (e: Exception) {
@@ -79,6 +85,33 @@ class DatabaseSeeder(
             Log.d(tag, "Seeded ${monographs.size} drug monographs")
         } catch (e: Exception) {
             Log.e(tag, "Error seeding drug monographs", e)
+        }
+    }
+    
+    private suspend fun seedDrugInteractions() {
+        try {
+            val json = context.assets.open("seed/drug_interactions.json")
+                .bufferedReader()
+                .use { it.readText() }
+
+            val type = object : TypeToken<List<DrugInteractionEntity>>() {}.type
+            val interactions: List<DrugInteractionEntity> = gson.fromJson(json, type)
+            
+            database.drugInteractionDao().upsertAll(interactions)
+            Log.d(tag, "Seeded ${interactions.size} drug interactions")
+        } catch (e: Exception) {
+            Log.e(tag, "Error seeding drug interactions", e)
+        }
+    }
+    
+    private suspend fun seedDrugInteractionsIfEmpty() {
+        try {
+            val count = database.drugInteractionDao().getCount()
+            if (count == 0) {
+                seedDrugInteractions()
+            }
+        } catch (e: Exception) {
+            Log.e(tag, "Error checking drug interactions", e)
         }
     }
 
