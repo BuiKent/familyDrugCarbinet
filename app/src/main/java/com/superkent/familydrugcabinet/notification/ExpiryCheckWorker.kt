@@ -56,6 +56,14 @@ class ExpiryCheckWorker(
 
     private suspend fun checkExpiringMedicines() {
         val database = AppDatabase.getInstance(context)
+        
+        // Check if notifications are enabled
+        val settingsStore = com.superkent.familydrugcabinet.data.SettingsStore.getInstance(context)
+        val notificationsEnabled = settingsStore.notificationsEnabled.first()
+        if (!notificationsEnabled) {
+            return // User disabled notifications
+        }
+        
         val today = LocalDate.now()
         
         // Get settings for warning days (default 30)

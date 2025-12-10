@@ -6,8 +6,8 @@ import android.content.Intent
 import com.superkent.familydrugcabinet.data.local.AppDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /**
  * Receiver for AlarmManager broadcasts to trigger medication reminders
@@ -21,19 +21,36 @@ class AlarmReceiver : BroadcastReceiver() {
         val memberName = intent.getStringExtra("MEMBER_NAME")
 
         if (scheduleId != -1L) {
-            // Show notification efficiently without heavy DB queries if data is passed
-            ReminderNotificationHelper.showReminderNotification(
-                context,
-                scheduleId,
-                medicineName,
-                dosage,
-                memberName
-            )
-            
-            // Optional: Reschedule for next day if it's a repeating alarm
-            // Note: If using setRepeating or setExactAndAllowWhileIdle logic,
-            // we might need to handle rescheduling here or rely on the scheduler.
-            // For now, assuming we use repeating alarms or handle next alarm logic.
+            // Check notification settings (using goAsync for receiver)
+            val pendingResult = goAsync()
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
+                    val settingsStore = com.superkent.familydrugcabinet.data.SettingsStore.getInstance(context)
+                    val notificationsEnabled = settingsStore.notificationsEnabled.first()
+                    
+                    if (notificationsEnabled) {
+                        // Show notification
+                        ReminderNotificationHelper.showReminderNotification(
+                            context,
+                            scheduleId,
+                            medicineName,
+                            dosage,
+                            memberName
+                        )
+                    }
+                } catch (e: Exception) {
+                    // Show notification anyway if check fails
+                    ReminderNotificationHelper.showReminderNotification(
+                        context,
+                        scheduleId,
+                        medicineName,
+                        dosage,
+                        memberName
+                    )
+                } finally {
+                    pendingResult.finish()
+                }
+            }
         }
     }
 }

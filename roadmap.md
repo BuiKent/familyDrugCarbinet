@@ -96,6 +96,7 @@
 - [x] Allergy/condition warnings
 - [x] Persist cabinet/filter selection
 
-### Phase 3 - Advanced
+### Phase 3 - Advanced ✅
+- [x] Notification preferences respect
+- [x] Health timeline with rich notes
 - [ ] Drug interaction database
-- [ ] Health timeline with rich notes

@@ -321,8 +321,8 @@ fun MedicineDetailScreen(
             medicineName = uiState.name,
             currentQuantity = uiState.quantity,
             unit = uiState.unit,
-            onConfirm = { amount ->
-                viewModel.logUsageDose(amount)
+            onConfirm = { amount, notes ->
+                viewModel.logUsageDose(amount, notes)
                 showTakeDoseDialog = false
             },
             onDismiss = { showTakeDoseDialog = false }
@@ -650,10 +650,11 @@ private fun TakeDoseDialog(
     medicineName: String,
     currentQuantity: Float,
     unit: String,
-    onConfirm: (Float) -> Unit,
+    onConfirm: (Float, String?) -> Unit,
     onDismiss: () -> Unit
 ) {
     var amount by remember { mutableStateOf("1") }
+    var notes by remember { mutableStateOf("") }
     
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -666,7 +667,17 @@ private fun TakeDoseDialog(
                     value = amount,
                     onValueChange = { amount = it.filter { c -> c.isDigit() || c == '.' } },
                     label = { Text("Số lượng dùng ($unit)") },
-                    singleLine = true
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    label = { Text("Ghi chú (tùy chọn)") },
+                    placeholder = { Text("VD: Sau ăn, cảm thấy tốt hơn...") },
+                    minLines = 2,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
         },
@@ -675,7 +686,7 @@ private fun TakeDoseDialog(
                 onClick = {
                     val qty = amount.toFloatOrNull() ?: 0f
                     if (qty > 0 && qty <= currentQuantity) {
-                        onConfirm(qty)
+                        onConfirm(qty, notes.ifBlank { null })
                     }
                 }
             ) {

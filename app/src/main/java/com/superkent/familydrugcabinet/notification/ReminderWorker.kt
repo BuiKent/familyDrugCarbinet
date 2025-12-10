@@ -58,6 +58,13 @@ class ReminderWorker(
     }
 
     private suspend fun checkAndTriggerReminders() {
+        // Check if notifications are enabled
+        val settingsStore = com.superkent.familydrugcabinet.data.SettingsStore.getInstance(context)
+        val notificationsEnabled = settingsStore.notificationsEnabled.first()
+        if (!notificationsEnabled) {
+            return // User disabled notifications
+        }
+        
         val database = AppDatabase.getInstance(context)
         val today = LocalDate.now()
         val currentTime = LocalTime.now()

@@ -162,7 +162,7 @@ class MedicineDetailViewModel(
         }
     }
 
-    fun logUsageDose(amount: Float) {
+    fun logUsageDose(amount: Float, notes: String? = null) {
         viewModelScope.launch {
             repository.logUsage(
                 medicineId = inventoryId,
@@ -170,7 +170,7 @@ class MedicineDetailViewModel(
                 action = UsageActionType.TOOK_DOSE,
                 amount = -amount,
                 unit = _uiState.value.unit,
-                note = null
+                note = notes
             )
             // Update quantity
             val newQuantity = (_uiState.value.quantity - amount).coerceAtLeast(0f)
