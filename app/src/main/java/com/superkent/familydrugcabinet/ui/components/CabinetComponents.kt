@@ -230,6 +230,38 @@ fun getGroupColor(colorKey: String): Color {
 }
 
 /**
+ * Helper function to translate medicine group ID to localized label
+ */
+@Composable
+fun MedicineGroupLabel(groupId: String, fallbackLabel: String): String {
+    return when (groupId.lowercase()) {
+        "pain_fever", "pain-fever" -> stringResource(R.string.group_pain_fever)
+        "blood_pressure", "blood-pressure" -> stringResource(R.string.group_blood_pressure)
+        "digestive" -> stringResource(R.string.group_digestive)
+        "allergy" -> stringResource(R.string.group_allergy)
+        "antibiotic" -> stringResource(R.string.group_antibiotic)
+        "respiratory" -> stringResource(R.string.group_respiratory)
+        "vitamins" -> stringResource(R.string.group_vitamins)
+        "emergency" -> stringResource(R.string.group_emergency)
+        "dermatology" -> stringResource(R.string.group_dermatology)
+        "kids" -> stringResource(R.string.group_kids)
+        else -> fallbackLabel
+    }
+}
+
+/**
+ * Helper function to translate cabinet name to localized label
+ */
+@Composable
+fun CabinetLabel(name: String): String {
+    return when (name) {
+        "Nhà chính" -> stringResource(R.string.cabinet_main_house)
+        "Tủ thuốc gia đình" -> stringResource(R.string.cabinet_family_cabinet)
+        else -> name
+    }
+}
+
+/**
  * Card representing a medicine group/category
  */
 @Composable
@@ -276,7 +308,7 @@ fun GroupCard(
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = group.label,
+                    text = MedicineGroupLabel(group.id, group.label),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2,

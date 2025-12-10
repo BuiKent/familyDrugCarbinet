@@ -465,6 +465,26 @@
     <string name="history_action_removed_expired">Bỏ đi</string>
     <string name="history_action_edited_info">Điều chỉnh</string>
     
+    <!-- Medicine Group Labels (from database) -->
+    <string name="group_pain_fever">Hạ sốt – Giảm đau</string>
+    <string name="group_blood_pressure">Thuốc hạ huyết áp</string>
+    <string name="group_digestive">Tiêu hoá – Dạ dày</string>
+    <string name="group_allergy">Kháng dị ứng</string>
+    <string name="group_antibiotic">Kháng sinh thường dùng</string>
+    <string name="group_respiratory">Ho – Hô hấp</string>
+    <string name="group_vitamins">Vitamin – Khoáng</string>
+    <string name="group_emergency">Cấp cứu tại nhà</string>
+    <string name="group_dermatology">Da liễu – Ngoài da</string>
+    <string name="group_kids">Thuốc cho trẻ em</string>
+    
+    <!-- Button Labels -->
+    <string name="btn_save_medicine">Lưu thuốc</string>
+    <string name="btn_continue">Tiếp tục</string>
+    
+    <!-- Cabinet/Location Names -->
+    <string name="cabinet_main_house">Nhà chính</string>
+    <string name="cabinet_family_cabinet">Tủ thuốc gia đình</string>
+    
 </resources>
 
 

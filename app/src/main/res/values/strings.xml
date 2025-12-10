@@ -474,6 +474,26 @@
     <string name="history_action_removed_expired">Removed expired</string>
     <string name="history_action_edited_info">Adjusted</string>
     
+    <!-- Medicine Group Labels (from database) -->
+    <string name="group_pain_fever">Pain Relief – Fever</string>
+    <string name="group_blood_pressure">Blood Pressure</string>
+    <string name="group_digestive">Digestive – Stomach</string>
+    <string name="group_allergy">Allergy</string>
+    <string name="group_antibiotic">Antibiotics</string>
+    <string name="group_respiratory">Cough – Respiratory</string>
+    <string name="group_vitamins">Vitamins – Minerals</string>
+    <string name="group_emergency">Home Emergency</string>
+    <string name="group_dermatology">Dermatology – Skin</string>
+    <string name="group_kids">Children\'s Medicine</string>
+    
+    <!-- Button Labels -->
+    <string name="btn_save_medicine">Save Medicine</string>
+    <string name="btn_continue">Continue</string>
+    
+    <!-- Cabinet/Location Names -->
+    <string name="cabinet_main_house">Main House</string>
+    <string name="cabinet_family_cabinet">Family Medicine Cabinet</string>
+    
 </resources>
 
 

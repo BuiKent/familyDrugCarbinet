@@ -255,7 +255,7 @@ fun AddMedicineScreen(
                 } else {
                     Text(
                         text = if (uiState.currentStep == AddMedicineStep.INVENTORY_INFO) 
-                            "Lưu thuốc" else "Tiếp tục",
+                            stringResource(R.string.btn_save_medicine) else stringResource(R.string.btn_continue),
                         modifier = Modifier.padding(vertical = 4.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -601,7 +601,7 @@ private fun Step4InventoryInfo(
                 FilterChip(
                     selected = uiState.selectedCabinet?.id == cabinet.id,
                     onClick = { viewModel.selectCabinet(cabinet) },
-                    label = { Text(cabinet.name) }
+                    label = { Text(CabinetLabel(cabinet.name)) }
                 )
             }
         }
