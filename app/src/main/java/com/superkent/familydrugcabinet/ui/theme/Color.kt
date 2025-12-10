@@ -81,11 +81,11 @@ val FrostedOverlay = Color(0xFFFFFFFF).copy(alpha = 0.85f)  // Overlay for liqui
 val LightSurfaceLow = Color(0xFFFFFFFF)    // Card solid white
 val LightSurfaceHigh = Color(0xFFFFFFFF)   // Card solid white
 
-// Glass Colors (Light Mode) - For background only now
-val LightGlassBase = Color(0xFFFFFFFF).copy(alpha = 0.90f)  // More opaque white
-val LightGlassBorder = Color(0xFFD1D5DB).copy(alpha = 0.50f)  // Gray border
-val LightGlassBorderFaint = Color(0xFFE5E7EB).copy(alpha = 0.30f)
-val LightGlassShadow = Color(0xFF9CA3AF).copy(alpha = 0.15f)  // Soft gray shadow
+// Glass Colors (Light Mode) - NumerologyApp style
+val LightGlassBase = Color(0xFFFFFFFF).copy(alpha = 0.70f)           // Base white, glassy
+val LightGlassBorder = Color(0xFFCBD5F5)         // Border with soft blue-gray
+val LightGlassBorderFaint = Color(0xFFE5E7EB).copy(alpha = 0.30f)    // Secondary outline
+val LightGlassShadow = Color(0xFF94A3B8).copy(alpha = 0.18f)         // Soft gray shadow
 
 // Text Colors (Light Mode) - Pure black
 val LightTextPrimary = Color(0xFF000000)   // Pure black

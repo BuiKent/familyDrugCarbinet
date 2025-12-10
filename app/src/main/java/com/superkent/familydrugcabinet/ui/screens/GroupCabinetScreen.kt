@@ -168,6 +168,7 @@ fun GroupCabinetScreen(
             
             uiState.isEmpty -> {
                 EmptyGroupState(
+                    groupId = groupId,
                     groupLabel = uiState.groupLabel,
                     groupColor = groupColor,
                     onAddClick = onAddMedicineClick,
@@ -249,12 +250,14 @@ private fun SortMenuItem(
  */
 @Composable
 private fun EmptyGroupState(
+    groupId: String,
     groupLabel: String,
     groupColor: Color,
     onAddClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isDarkTheme = isSystemInDarkTheme()
+    val translatedLabel = MedicineGroupLabel(groupId, groupLabel)
     
     BlurredGlassCard(
         modifier = modifier,
@@ -286,7 +289,7 @@ private fun EmptyGroupState(
             Spacer(modifier = Modifier.height(8.dp))
             
             Text(
-                text = stringResource(R.string.group_empty_desc, groupLabel),
+                text = stringResource(R.string.group_empty_desc, translatedLabel),
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f) 
                        else Color.Black.copy(alpha = 0.5f),

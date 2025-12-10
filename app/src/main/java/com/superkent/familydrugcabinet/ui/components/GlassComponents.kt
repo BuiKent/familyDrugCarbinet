@@ -209,7 +209,7 @@ fun GlassScaffold(
  * BlurredGlassCard - Enhanced Liquid Glass effect
  * 
  * In Dark Mode: Semi-transparent glass with gradient
- * In Light Mode: Solid white card with soft shadow
+ * In Light Mode: NumerologyApp style - semi-transparent white with gradient border
  */
 @Composable
 fun BlurredGlassCard(
@@ -224,40 +224,39 @@ fun BlurredGlassCard(
 ) {
     // Detect theme
     val isDarkTheme = isSystemInDarkTheme()
+    val lightSurface = com.superkent.familydrugcabinet.ui.theme.LightGlassBase
+    val lightOutline = com.superkent.familydrugcabinet.ui.theme.LightGlassBorder
+    val lightShadow = com.superkent.familydrugcabinet.ui.theme.LightGlassShadow
     
-    // Theme-aware colors
-    // Light Mode: Solid white card
+    // Theme-aware colors - NumerologyApp style
+    // Light Mode: LightGlassBase (semi-transparent white)
     // Dark Mode: Semi-transparent glass
     val effectiveBgColor = if (isDarkTheme) {
         backgroundColor
     } else {
-        Color.White // Solid white for light mode
+        lightSurface // alpha already set in LightGlassBase (0.70f)
     }
     
-    // Light Mode: Solid background (1.0 alpha)
-    // Dark Mode: Gradient from top to bottom
-    val effectiveBgAlphaTop = if (isDarkTheme) 0.18f else 1.0f
-    val effectiveBgAlphaBottom = if (isDarkTheme) 0.08f else 1.0f
+    // NumerologyApp style: 0.85 -> 0.60 gradient for semi-glass effect
+    val effectiveBgAlphaTop = if (isDarkTheme) 0.18f else 0.85f
+    val effectiveBgAlphaBottom = if (isDarkTheme) 0.08f else 0.60f
     
-    // Border - Follow SmartRecorderNotes pattern:
-    // When custom borderColor is provided, use it directly with gradient 0.5f→0.1f
-    // Otherwise use theme-aware defaults
+    // Border - NumerologyApp style: stronger border in light mode
     val hasCustomBorder = borderColor != GlassWhiteStrong
     
-    // For custom borders: use the color directly (works on both themes)
-    // For default: use theme-aware colors
-    val borderTopAlpha = if (hasCustomBorder) 0.5f else if (isDarkTheme) 0.35f else 0.15f
-    val borderBottomAlpha = if (hasCustomBorder) 0.1f else if (isDarkTheme) 0.08f else 0.08f
-    val borderBaseColor = if (hasCustomBorder) borderColor else if (isDarkTheme) Color.White else Color(0xFFE5E7EB)
+    // NumerologyApp style: 0.8 -> 0.2 alpha gradient for clear border
+    val borderTopAlpha = if (hasCustomBorder) 0.5f else if (isDarkTheme) 0.35f else 0.8f
+    val borderBottomAlpha = if (hasCustomBorder) 0.1f else if (isDarkTheme) 0.08f else 0.2f
+    val borderBaseColor = if (hasCustomBorder) borderColor else if (isDarkTheme) Color.White else lightOutline
     
-    // Shadow - standard gray shadow for all cards
-    val shadowColor = if (isDarkTheme) GlassWhiteStrong.copy(alpha = 0.3f) else Color(0xFF9CA3AF).copy(alpha = 0.25f)
-    val shadowElevation = if (isDarkTheme) elevation else 8.dp
+    // Shadow - NumerologyApp style: only apply when elevation > 0
+    val shadowColor = if (isDarkTheme) Color.Transparent else lightShadow
+    val shadowElevation = if (isDarkTheme) elevation else if (elevation > 0.dp) elevation + 4.dp else 0.dp
     
     Box(
         modifier = modifier
             .then(
-                if (shadowElevation > 0.dp) {
+                if (elevation > 0.dp) {
                     Modifier.shadow(
                         elevation = shadowElevation,
                         shape = shape,
@@ -270,22 +269,16 @@ fun BlurredGlassCard(
             )
             .clip(shape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            // Background: solid white in light mode, gradient glass in dark mode
+            // Background: semi-transparent glass in both themes (NumerologyApp style)
             .background(
-                if (isDarkTheme) {
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            effectiveBgColor.copy(alpha = effectiveBgAlphaTop),
-                            effectiveBgColor.copy(alpha = effectiveBgAlphaBottom)
-                        )
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        effectiveBgColor.copy(alpha = effectiveBgAlphaTop),
+                        effectiveBgColor.copy(alpha = effectiveBgAlphaBottom)
                     )
-                } else {
-                    Brush.linearGradient(
-                        colors = listOf(Color.White, Color.White) // Solid white
-                    )
-                }
+                )
             )
-            // Border - gradient from borderColor (SmartRecorderNotes pattern)
+            // Border - gradient from borderBaseColor (NumerologyApp pattern)
             .border(
                 width = 1.dp,
                 brush = Brush.verticalGradient(
@@ -299,6 +292,7 @@ fun BlurredGlassCard(
         content = content
     )
 }
+
 
 /**
  * GlassCard - A container with frosted glass effect (no blur, works on all APIs)
