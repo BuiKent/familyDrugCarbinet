@@ -127,6 +127,15 @@ fun AddMedicineScreen(
                         )
                     }
                 },
+                actions = {
+                    IconButton(onClick = onScanClick) {
+                        Icon(
+                            imageVector = Icons.Rounded.CameraAlt,
+                            contentDescription = "Quét mã/tên thuốc",
+                            tint = if (isDarkTheme) Color.White else Color.Black
+                        )
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
                     scrolledContainerColor = Color.Transparent
