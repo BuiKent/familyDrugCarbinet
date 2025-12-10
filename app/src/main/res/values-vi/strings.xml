@@ -375,7 +375,26 @@
     <string name="scan_cabinet_rescan">Quét lại</string>
     <string name="scan_cabinet_no_results">Không phát hiện tên thuốc nào</string>
     <string name="scan_cabinet_add">Thêm vào tủ</string>
+    
+    <!-- ScannerScreen -->
+    <string name="scanner_title">Quét hộp thuốc</string>
+    <string name="scanner_back">Quay lại</string>
+    <string name="scanner_permission">Cần quyền truy cập camera</string>
+    <string name="scanner_permission_desc">Cho phép ứng dụng truy cập camera để quét hộp thuốc</string>
+    <string name="scanner_grant">Cấp quyền</string>
+    <string name="scanner_hint_barcode">Đưa mã vạch vào khung</string>
+    <string name="scanner_hint_text">Đưa tên thuốc vào khung</string>
+    <string name="scanner_mode_text">📝 Quét chữ</string>
+    <string name="scanner_mode_barcode">📊 Mã vạch</string>
+    <string name="scanner_result">Kết quả quét</string>
+    <string name="scanner_barcode_found">Mã vạch: %1$s</string>
+    <string name="scanner_name">Tên: %1$s</string>
+    <string name="scanner_strength">Hàm lượng: %1$s</string>
+    <string name="scanner_form">Dạng: %1$s</string>
+    <string name="scanner_rescan">Quét lại</string>
+    <string name="scanner_use">Sử dụng</string>
 </resources>
+
 
 
 

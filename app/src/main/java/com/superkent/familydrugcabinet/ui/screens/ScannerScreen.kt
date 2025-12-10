@@ -34,6 +34,8 @@ import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import java.util.concurrent.Executors
 
 /**
@@ -94,7 +96,7 @@ fun ScannerScreen(
         TopAppBar(
             title = {
                 Text(
-                    text = "Quét hộp thuốc",
+                    text = stringResource(R.string.scanner_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = if (isDarkTheme) Color.White else Color.Black
@@ -104,7 +106,7 @@ fun ScannerScreen(
                 IconButton(onClick = onBackClick) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.scanner_back),
                         tint = if (isDarkTheme) Color.White else Color.Black
                     )
                 }
@@ -131,17 +133,17 @@ fun ScannerScreen(
                         tint = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Cần quyền truy cập camera",
+                        text = stringResource(R.string.scanner_permission),
                         style = MaterialTheme.typography.titleMedium
                     )
                     Text(
-                        text = "Cho phép ứng dụng truy cập camera để quét hộp thuốc",
+                        text = stringResource(R.string.scanner_permission_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
                         color = Color.Gray
                     )
                     Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) {
-                        Text("Cấp quyền")
+                        Text(stringResource(R.string.scanner_grant))
                     }
                 }
             }
@@ -189,7 +191,7 @@ fun ScannerScreen(
                     // Instructions
                     Text(
                         text = if (scanMode == ScanMode.BARCODE) 
-                            "Đưa mã vạch vào khung" else "Đưa tên thuốc vào khung",
+                            stringResource(R.string.scanner_hint_barcode) else stringResource(R.string.scanner_hint_text),
                         modifier = Modifier
                             .align(Alignment.TopCenter)
                             .padding(top = 100.dp)
@@ -224,7 +226,7 @@ fun ScannerScreen(
                             isScanning = true
                             scannedInfo = null
                         },
-                        label = { Text("📝 Quét chữ") }
+                        label = { Text(stringResource(R.string.scanner_mode_text)) }
                     )
                     FilterChip(
                         selected = scanMode == ScanMode.BARCODE,
@@ -233,7 +235,7 @@ fun ScannerScreen(
                             isScanning = true
                             scannedInfo = null
                         },
-                        label = { Text("📊 Mã vạch") }
+                        label = { Text(stringResource(R.string.scanner_mode_barcode)) }
                     )
                 }
                 
@@ -248,17 +250,17 @@ fun ScannerScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "Kết quả quét",
+                                text = stringResource(R.string.scanner_result),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold
                             )
                             
                             if (info.barcode != null) {
-                                Text("Mã vạch: ${info.barcode}")
+                                Text(stringResource(R.string.scanner_barcode_found, info.barcode))
                             }
-                            info.name?.let { Text("Tên: $it") }
-                            info.strength?.let { Text("Hàm lượng: $it") }
-                            info.form?.let { Text("Dạng: $it") }
+                            info.name?.let { Text(stringResource(R.string.scanner_name, it)) }
+                            info.strength?.let { Text(stringResource(R.string.scanner_strength, it)) }
+                            info.form?.let { Text(stringResource(R.string.scanner_form, it)) }
                             
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -271,13 +273,13 @@ fun ScannerScreen(
                                     },
                                     modifier = Modifier.weight(1f)
                                 ) {
-                                    Text("Quét lại")
+                                    Text(stringResource(R.string.scanner_rescan))
                                 }
                                 Button(
                                     onClick = { onScanComplete(info) },
                                     modifier = Modifier.weight(1f)
                                 ) {
-                                    Text("Sử dụng")
+                                    Text(stringResource(R.string.scanner_use))
                                 }
                             }
                         }

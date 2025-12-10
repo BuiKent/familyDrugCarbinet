@@ -384,7 +384,26 @@
     <string name="scan_cabinet_rescan">Rescan</string>
     <string name="scan_cabinet_no_results">No medicine names detected</string>
     <string name="scan_cabinet_add">Add to cabinet</string>
+    
+    <!-- ScannerScreen -->
+    <string name="scanner_title">Scan medicine box</string>
+    <string name="scanner_back">Back</string>
+    <string name="scanner_permission">Camera permission required</string>
+    <string name="scanner_permission_desc">Please allow the app to access the camera to scan medicine boxes</string>
+    <string name="scanner_grant">Grant permission</string>
+    <string name="scanner_hint_barcode">Position barcode in frame</string>
+    <string name="scanner_hint_text">Position medicine name in frame</string>
+    <string name="scanner_mode_text">📝 Scan text</string>
+    <string name="scanner_mode_barcode">📊 Barcode</string>
+    <string name="scanner_result">Scan result</string>
+    <string name="scanner_barcode_found">Barcode: %1$s</string>
+    <string name="scanner_name">Name: %1$s</string>
+    <string name="scanner_strength">Strength: %1$s</string>
+    <string name="scanner_form">Form: %1$s</string>
+    <string name="scanner_rescan">Rescan</string>
+    <string name="scanner_use">Use</string>
 </resources>
+
 
 
 
