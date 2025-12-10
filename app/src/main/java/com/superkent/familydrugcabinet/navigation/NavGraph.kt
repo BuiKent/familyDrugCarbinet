@@ -120,10 +120,25 @@ fun NavGraph(
             MedicineDetailScreen(
                 inventoryId = inventoryId,
                 onBackClick = { navController.popBackStack() },
-                onEditClick = { /* TODO: Edit medicine screen */ },
+                onEditClick = { 
+                    navController.navigate("edit_medicine/$inventoryId")
+                },
                 onDrugReferenceClick = {
                     navController.navigate("drug_reference")
                 }
+            )
+        }
+        
+        // Edit Medicine Screen
+        composable(
+            route = "edit_medicine/{inventoryId}",
+            arguments = listOf(navArgument("inventoryId") { type = NavType.LongType })
+        ) { backStackEntry ->
+            val inventoryId = backStackEntry.arguments?.getLong("inventoryId") ?: 0L
+            EditMedicineScreen(
+                inventoryId = inventoryId,
+                onBackClick = { navController.popBackStack() },
+                onSuccess = { navController.popBackStack() }
             )
         }
         
@@ -188,9 +203,7 @@ fun NavGraph(
                 onAddScheduleClick = {
                     navController.navigate(Screen.AddSchedule.route)
                 },
-                onScheduleClick = { scheduleId ->
-                    // TODO: Navigate to schedule detail
-                }
+                onScheduleClick = { /* Schedule detail - future enhancement */ }
             )
         }
         
@@ -241,8 +254,17 @@ fun NavGraph(
                     navController.popBackStack()
                 },
                 onAddMedicines = { medicines ->
-                    // TODO: Add medicines to inventory
-                    navController.popBackStack()
+                    if (medicines.isNotEmpty()) {
+                        // Save first scanned name to AddMedicine prefill
+                        navController.currentBackStackEntry?.savedStateHandle?.set(
+                            "scanned_name", medicines.firstOrNull() ?: ""
+                        )
+                        navController.navigate("add_medicine") {
+                            popUpTo(Screen.CabinetScan.route) { inclusive = true }
+                        }
+                    } else {
+                        navController.popBackStack()
+                    }
                 }
             )
         }

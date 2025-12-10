@@ -196,6 +196,29 @@ interface InventoryDao {
         ORDER BY i.expiryDate
     """)
     fun getExpiringBetween(startDate: String, endDate: String): Flow<List<InventoryWithMedicine>>
+
+    @Query("""
+        SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
+               mg.label as groupLabel, mg.colorKey
+        FROM inventory_items i
+        JOIN medicines m ON m.id = i.medicineId
+        LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        WHERE i.id = :inventoryId
+    """)
+    fun getInventoryItem(inventoryId: Long): Flow<InventoryWithMedicine?>
+
+    @Query("UPDATE inventory_items SET quantity = :quantity WHERE id = :id")
+    suspend fun updateInventoryQuantity(id: Long, quantity: Float)
+
+    @Query("""
+        UPDATE inventory_items 
+        SET quantity = :quantity, expiryDate = :expiryDate, locationNote = :locationNote
+        WHERE id = :id
+    """)
+    suspend fun updateInventoryItem(id: Long, quantity: Float, expiryDate: LocalDate?, locationNote: String?)
+
+    @Query("DELETE FROM inventory_items WHERE id = :id")
+    suspend fun deleteById(id: Long)
 }
 
 /**
