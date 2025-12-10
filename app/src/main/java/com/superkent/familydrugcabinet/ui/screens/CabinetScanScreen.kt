@@ -40,6 +40,8 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import java.util.concurrent.Executors
 
 /**
@@ -95,7 +97,7 @@ fun CabinetScanScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "📷 Quét tủ thuốc",
+                        text = stringResource(R.string.scan_cabinet_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -105,7 +107,7 @@ fun CabinetScanScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.scan_cabinet_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -138,11 +140,11 @@ fun CabinetScanScreen(
                             tint = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Cần quyền truy cập camera",
+                            text = stringResource(R.string.scan_cabinet_permission),
                             style = MaterialTheme.typography.titleMedium
                         )
                         Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) {
-                            Text("Cấp quyền")
+                            Text(stringResource(R.string.scan_cabinet_grant))
                         }
                     }
                 }
@@ -189,7 +191,7 @@ fun CabinetScanScreen(
                                     modifier = Modifier.size(48.dp)
                                 )
                                 Text(
-                                    text = "Đang quét tủ thuốc...",
+                                    text = stringResource(R.string.scan_cabinet_scanning),
                                     modifier = Modifier
                                         .background(
                                             Color.Black.copy(alpha = 0.5f),
@@ -218,7 +220,7 @@ fun CabinetScanScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Phát hiện (${detectedMedicines.count { it.isSelected }})",
+                            text = stringResource(R.string.scan_cabinet_detected, detectedMedicines.count { it.isSelected }),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = if (isDarkTheme) Color.White else Color.Black
@@ -232,7 +234,7 @@ fun CabinetScanScreen(
                             }) {
                                 Icon(Icons.Rounded.Refresh, contentDescription = null)
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Quét lại")
+                                Text(stringResource(R.string.scan_cabinet_rescan))
                             }
                         }
                     }
@@ -241,7 +243,7 @@ fun CabinetScanScreen(
                     
                     if (detectedMedicines.isEmpty() && !isScanning) {
                         Text(
-                            text = "Không phát hiện tên thuốc nào",
+                            text = stringResource(R.string.scan_cabinet_no_results),
                             color = Color.Gray,
                             modifier = Modifier.padding(vertical = 16.dp)
                         )
@@ -276,7 +278,7 @@ fun CabinetScanScreen(
                             onClick = onBackClick,
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("Hủy")
+                            Text(stringResource(R.string.dialog_cancel))
                         }
                         
                         Button(
@@ -291,7 +293,7 @@ fun CabinetScanScreen(
                         ) {
                             Icon(Icons.Rounded.Add, contentDescription = null)
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Thêm vào tủ")
+                            Text(stringResource(R.string.scan_cabinet_add))
                         }
                     }
                 }

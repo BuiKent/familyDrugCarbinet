@@ -364,7 +364,19 @@
     <string name="kit_delete_title">Xóa kit?</string>
     <string name="kit_delete_message">Bạn có chắc muốn xóa \"%1$s\"? Hành động này không thể hoàn tác.</string>
     <string name="kit_delete_confirm">Xóa</string>
+    
+    <!-- CabinetScanScreen -->
+    <string name="scan_cabinet_title">📷 Quét tủ thuốc</string>
+    <string name="scan_cabinet_back">Quay lại</string>
+    <string name="scan_cabinet_permission">Cần quyền truy cập camera</string>
+    <string name="scan_cabinet_grant">Cấp quyền</string>
+    <string name="scan_cabinet_scanning">Đang quét tủ thuốc...</string>
+    <string name="scan_cabinet_detected">Phát hiện (%1$d)</string>
+    <string name="scan_cabinet_rescan">Quét lại</string>
+    <string name="scan_cabinet_no_results">Không phát hiện tên thuốc nào</string>
+    <string name="scan_cabinet_add">Thêm vào tủ</string>
 </resources>
+
 
 
 

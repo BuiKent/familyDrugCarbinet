@@ -373,7 +373,19 @@
     <string name="kit_delete_title">Delete kit?</string>
     <string name="kit_delete_message">Are you sure you want to delete \"%1$s\"? This action cannot be undone.</string>
     <string name="kit_delete_confirm">Delete</string>
+    
+    <!-- CabinetScanScreen -->
+    <string name="scan_cabinet_title">📷 Scan Cabinet</string>
+    <string name="scan_cabinet_back">Back</string>
+    <string name="scan_cabinet_permission">Camera permission required</string>
+    <string name="scan_cabinet_grant">Grant permission</string>
+    <string name="scan_cabinet_scanning">Scanning cabinet...</string>
+    <string name="scan_cabinet_detected">Detected (%1$d)</string>
+    <string name="scan_cabinet_rescan">Rescan</string>
+    <string name="scan_cabinet_no_results">No medicine names detected</string>
+    <string name="scan_cabinet_add">Add to cabinet</string>
 </resources>
+
 
 
 
