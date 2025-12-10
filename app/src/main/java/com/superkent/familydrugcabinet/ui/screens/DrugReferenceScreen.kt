@@ -22,6 +22,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
 import com.superkent.familydrugcabinet.ui.cabinet.DrugReferenceViewModel
 import com.superkent.familydrugcabinet.ui.components.*
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 
 /**
  * Drug Reference Screen - Search and browse drug monographs
@@ -44,7 +46,7 @@ fun DrugReferenceScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Dược thư",
+                        text = stringResource(R.string.drug_ref_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -54,7 +56,7 @@ fun DrugReferenceScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.drug_ref_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -82,14 +84,14 @@ fun DrugReferenceScreen(
                 value = uiState.searchQuery,
                 onValueChange = { viewModel.onSearchQueryChange(it) },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Tìm hoạt chất, chỉ định...") },
+                placeholder = { Text(stringResource(R.string.drug_ref_search_hint)) },
                 leadingIcon = {
                     Icon(Icons.Rounded.Search, contentDescription = null)
                 },
                 trailingIcon = {
                     if (uiState.searchQuery.isNotEmpty()) {
                         IconButton(onClick = { viewModel.onSearchQueryChange("") }) {
-                            Icon(Icons.Rounded.Clear, contentDescription = "Xóa")
+                            Icon(Icons.Rounded.Clear, contentDescription = stringResource(R.string.drug_ref_clear))
                         }
                     }
                 },
@@ -123,7 +125,7 @@ fun DrugReferenceScreen(
             
             // Results count
             Text(
-                text = "${uiState.filteredMonographs.size} hoạt chất",
+                text = stringResource(R.string.drug_ref_count, uiState.filteredMonographs.size),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                        else Color.Black.copy(alpha = 0.5f)
@@ -154,7 +156,7 @@ fun DrugReferenceScreen(
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "Không tìm thấy kết quả",
+                            text = stringResource(R.string.drug_ref_no_results),
                             style = MaterialTheme.typography.bodyLarge,
                             color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                                    else Color.Black.copy(alpha = 0.5f)

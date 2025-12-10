@@ -332,7 +332,41 @@
     <string name="add_schedule_notes">Ghi chú (không bắt buộc)</string>
     <string name="add_schedule_create">Tạo lịch uống thuốc</string>
     <string name="add_schedule_continue">Tiếp tục</string>
+    
+    <!-- DrugReferenceScreen -->
+    <string name="drug_ref_title">Dược thư</string>
+    <string name="drug_ref_back">Quay lại</string>
+    <string name="drug_ref_search_hint">Tìm hoạt chất, chỉ định...</string>
+    <string name="drug_ref_clear">Xóa</string>
+    <string name="drug_ref_count">%1$d hoạt chất</string>
+    <string name="drug_ref_no_results">Không tìm thấy kết quả</string>
+    
+    <!-- EmergencyKitsScreen -->
+    <string name="kit_title">🎒 Túi cấp cứu</string>
+    <string name="kit_back">Quay lại</string>
+    <string name="kit_add_new">Tạo kit mới</string>
+    <string name="kit_empty_title">Chưa có túi cấp cứu nào</string>
+    <string name="kit_empty_desc">Tạo kit cho du lịch, xe hơi, trẻ nhỏ...</string>
+    <string name="kit_created">Tạo: %1$s</string>
+    <string name="kit_checked">Kiểm tra: %1$s</string>
+    <string name="kit_delete">Xóa kit</string>
+    <string name="kit_add_item">Thêm item</string>
+    <string name="kit_progress">Tiến độ chuẩn bị</string>
+    <string name="kit_mark_checked">Đánh dấu đã kiểm tra</string>
+    <string name="kit_empty_items">Chưa có item nào. Thêm mới!</string>
+    <string name="kit_create_title">Tạo túi cấp cứu</string>
+    <string name="kit_select_type">Chọn loại kit:</string>
+    <string name="kit_name">Tên kit</string>
+    <string name="kit_create">Tạo</string>
+    <string name="kit_add_item_title">Thêm item</string>
+    <string name="kit_item_name">Tên thuốc/vật dụng</string>
+    <string name="kit_add">Thêm</string>
+    <string name="kit_delete_title">Xóa kit?</string>
+    <string name="kit_delete_message">Bạn có chắc muốn xóa \"%1$s\"? Hành động này không thể hoàn tác.</string>
+    <string name="kit_delete_confirm">Xóa</string>
 </resources>
+
+
 
 
 

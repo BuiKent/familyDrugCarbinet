@@ -26,6 +26,8 @@ import com.superkent.familydrugcabinet.data.local.entity.*
 import com.superkent.familydrugcabinet.ui.cabinet.EmergencyKitViewModel
 import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -62,7 +64,7 @@ fun EmergencyKitsScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "🎒 Túi cấp cứu",
+                        text = stringResource(R.string.kit_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -72,7 +74,7 @@ fun EmergencyKitsScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.kit_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -87,7 +89,7 @@ fun EmergencyKitsScreen(
                 onClick = { viewModel.showCreateDialog() },
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.Rounded.Add, contentDescription = "Tạo kit mới")
+                Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.kit_add_new))
             }
         }
     ) { paddingValues ->
@@ -115,19 +117,19 @@ fun EmergencyKitsScreen(
                         fontSize = 64.sp
                     )
                     Text(
-                        text = "Chưa có túi cấp cứu nào",
+                        text = stringResource(R.string.kit_empty_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = if (isDarkTheme) Color.White else Color.Black
                     )
                     Text(
-                        text = "Tạo kit cho du lịch, xe hơi, trẻ nhỏ...",
+                        text = stringResource(R.string.kit_empty_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.Gray
                     )
                     Button(onClick = { viewModel.showCreateDialog() }) {
                         Icon(Icons.Rounded.Add, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Tạo kit mới")
+                        Text(stringResource(R.string.kit_add_new))
                     }
                 }
             }
@@ -193,13 +195,13 @@ private fun KitCard(
                     color = if (isDarkTheme) Color.White else Color.Black
                 )
                 Text(
-                    text = "Tạo: ${kit.createdAt.format(dateFormatter)}",
+                    text = stringResource(R.string.kit_created, kit.createdAt.format(dateFormatter)),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray
                 )
                 kit.lastCheckedAt?.let { lastChecked ->
                     Text(
-                        text = "Kiểm tra: ${lastChecked.format(dateFormatter)}",
+                        text = stringResource(R.string.kit_checked, lastChecked.format(dateFormatter)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -226,10 +228,10 @@ private fun CreateKitDialog(
     
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Tạo túi cấp cứu") },
+        title = { Text(stringResource(R.string.kit_create_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text("Chọn loại kit:", fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.kit_select_type), fontWeight = FontWeight.Medium)
                 
                 KitType.entries.forEach { type ->
                     val info = PresetKitData.getKitTypeInfo(type)
@@ -257,7 +259,7 @@ private fun CreateKitDialog(
                 OutlinedTextField(
                     value = customName,
                     onValueChange = { customName = it },
-                    label = { Text("Tên kit") },
+                    label = { Text(stringResource(R.string.kit_name)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )
@@ -268,12 +270,12 @@ private fun CreateKitDialog(
                 onClick = { onCreate(customName.ifBlank { PresetKitData.getKitTypeInfo(selectedType).title }, selectedType) },
                 enabled = customName.isNotBlank() || selectedType != KitType.CUSTOM
             ) {
-                Text("Tạo")
+                Text(stringResource(R.string.kit_create))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Hủy")
+                Text(stringResource(R.string.dialog_cancel))
             }
         }
     )
@@ -320,7 +322,7 @@ private fun KitDetailScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.kit_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -329,7 +331,7 @@ private fun KitDetailScreen(
                     IconButton(onClick = { showDeleteConfirm = true }) {
                         Icon(
                             imageVector = Icons.Rounded.Delete,
-                            contentDescription = "Xóa kit",
+                            contentDescription = stringResource(R.string.kit_delete),
                             tint = Color(0xFFEF4444)
                         )
                     }
@@ -344,7 +346,7 @@ private fun KitDetailScreen(
                 onClick = { showAddDialog = true },
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.Rounded.Add, contentDescription = "Thêm item")
+                Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.kit_add_item))
             }
         }
     ) { paddingValues ->
@@ -370,7 +372,7 @@ private fun KitDetailScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Tiến độ chuẩn bị",
+                                text = stringResource(R.string.kit_progress),
                                 fontWeight = FontWeight.Medium,
                                 color = if (isDarkTheme) Color.White else Color.Black
                             )
@@ -396,7 +398,7 @@ private fun KitDetailScreen(
                             ) {
                                 Icon(Icons.Rounded.Check, contentDescription = null)
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Đánh dấu đã kiểm tra")
+                                Text(stringResource(R.string.kit_mark_checked))
                             }
                         }
                     }
@@ -423,7 +425,7 @@ private fun KitDetailScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Chưa có item nào. Thêm mới!",
+                            text = stringResource(R.string.kit_empty_items),
                             color = Color.Gray
                         )
                     }
@@ -439,12 +441,12 @@ private fun KitDetailScreen(
         var newItemName by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showAddDialog = false },
-            title = { Text("Thêm item") },
+            title = { Text(stringResource(R.string.kit_add_item_title)) },
             text = {
                 OutlinedTextField(
                     value = newItemName,
                     onValueChange = { newItemName = it },
-                    label = { Text("Tên thuốc/vật dụng") },
+                    label = { Text(stringResource(R.string.kit_item_name)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )
@@ -457,12 +459,12 @@ private fun KitDetailScreen(
                     },
                     enabled = newItemName.isNotBlank()
                 ) {
-                    Text("Thêm")
+                    Text(stringResource(R.string.kit_add))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showAddDialog = false }) {
-                    Text("Hủy")
+                    Text(stringResource(R.string.dialog_cancel))
                 }
             }
         )
@@ -479,8 +481,8 @@ private fun KitDetailScreen(
                     tint = Color(0xFFEF4444)
                 )
             },
-            title = { Text("Xóa kit?") },
-            text = { Text("Bạn có chắc muốn xóa \"${kit.name}\"? Hành động này không thể hoàn tác.") },
+            title = { Text(stringResource(R.string.kit_delete_title)) },
+            text = { Text(stringResource(R.string.kit_delete_message, kit.name)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -491,12 +493,12 @@ private fun KitDetailScreen(
                         containerColor = Color(0xFFEF4444)
                     )
                 ) {
-                    Text("Xóa")
+                    Text(stringResource(R.string.kit_delete_confirm))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) {
-                    Text("Hủy")
+                    Text(stringResource(R.string.dialog_cancel))
                 }
             }
         )
@@ -538,7 +540,7 @@ private fun ChecklistItem(
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
-                    contentDescription = "Xóa",
+                    contentDescription = stringResource(R.string.drug_ref_clear),
                     tint = Color.Gray,
                     modifier = Modifier.size(20.dp)
                 )

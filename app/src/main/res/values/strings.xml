@@ -341,7 +341,41 @@
     <string name="add_schedule_notes">Notes (optional)</string>
     <string name="add_schedule_create">Create medication schedule</string>
     <string name="add_schedule_continue">Continue</string>
+    
+    <!-- DrugReferenceScreen -->
+    <string name="drug_ref_title">Drug Reference</string>
+    <string name="drug_ref_back">Back</string>
+    <string name="drug_ref_search_hint">Search ingredients, indications...</string>
+    <string name="drug_ref_clear">Clear</string>
+    <string name="drug_ref_count">%1$d active ingredients</string>
+    <string name="drug_ref_no_results">No results found</string>
+    
+    <!-- EmergencyKitsScreen -->
+    <string name="kit_title">🎒 Emergency Kits</string>
+    <string name="kit_back">Back</string>
+    <string name="kit_add_new">Create new kit</string>
+    <string name="kit_empty_title">No emergency kits yet</string>
+    <string name="kit_empty_desc">Create kits for travel, car, kids...</string>
+    <string name="kit_created">Created: %1$s</string>
+    <string name="kit_checked">Checked: %1$s</string>
+    <string name="kit_delete">Delete kit</string>
+    <string name="kit_add_item">Add item</string>
+    <string name="kit_progress">Preparation progress</string>
+    <string name="kit_mark_checked">Mark as checked</string>
+    <string name="kit_empty_items">No items yet. Add some!</string>
+    <string name="kit_create_title">Create emergency kit</string>
+    <string name="kit_select_type">Select kit type:</string>
+    <string name="kit_name">Kit name</string>
+    <string name="kit_create">Create</string>
+    <string name="kit_add_item_title">Add item</string>
+    <string name="kit_item_name">Medicine/item name</string>
+    <string name="kit_add">Add</string>
+    <string name="kit_delete_title">Delete kit?</string>
+    <string name="kit_delete_message">Are you sure you want to delete \"%1$s\"? This action cannot be undone.</string>
+    <string name="kit_delete_confirm">Delete</string>
 </resources>
+
+
 
 
 
