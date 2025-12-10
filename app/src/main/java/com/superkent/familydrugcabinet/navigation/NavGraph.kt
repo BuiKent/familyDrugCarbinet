@@ -78,7 +78,7 @@ fun NavGraph(
                     navController.navigate("group_cabinet/$groupId")
                 },
                 onSearchClick = {
-                    navController.navigate("drug_reference")
+                    navController.navigate("unified_search")
                 },
                 onAlertClick = {
                     // Navigate to history to see expiring medicines
@@ -156,7 +156,20 @@ fun NavGraph(
             )
         }
 
-        // Drug Reference Screen
+        // Unified Search Screen (combines cabinet search + drug reference)
+        composable("unified_search") {
+            UnifiedSearchScreen(
+                onBackClick = { navController.popBackStack() },
+                onMedicineClick = { medicineId ->
+                    navController.navigate("medicine_detail/$medicineId")
+                },
+                onMonographClick = { monographId ->
+                    navController.navigate("drug_monograph/$monographId")
+                }
+            )
+        }
+        
+        // Drug Reference Screen (kept for deep linking / settings access)
         composable("drug_reference") {
             DrugReferenceScreen(
                 onBackClick = { navController.popBackStack() },

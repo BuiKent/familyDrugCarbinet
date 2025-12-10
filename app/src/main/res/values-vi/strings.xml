@@ -485,6 +485,12 @@
     <string name="cabinet_main_house">Nhà chính</string>
     <string name="cabinet_family_cabinet">Tủ thuốc gia đình</string>
     
+    <!-- Unified Search Screen -->
+    <string name="search_unified_placeholder">Tìm tên thuốc hoặc hoạt chất…</string>
+    <string name="search_unified_hint">Tìm thuốc trong tủ hoặc tra cứu dược thư</string>
+    <string name="search_in_cabinet">Trong tủ của bạn (%1$d)</string>
+    <string name="search_from_reference">Tra cứu từ Dược thư</string>
+    
 </resources>
 
 
