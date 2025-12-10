@@ -133,5 +133,239 @@
         "commonSideEffects": "Mỏng da, teo da nếu dùng lâu.",
         "specialWarnings": "Không dùng trên vết thương hở, nhiễm trùng da chưa được điều trị.",
         "tags": "Ngứa;Viêm da;Dị ứng da"
+    },
+    {
+        "activeIngredient": "Amoxicillin",
+        "therapeuticClass": "Kháng sinh – Penicillin",
+        "indicationsSummary": "Điều trị nhiễm khuẩn đường hô hấp, tai mũi họng, da, đường tiết niệu theo chỉ định bác sĩ.",
+        "safetySummary": "Thuốc kê đơn, uống đủ liệu trình để tránh kháng thuốc. Kiểm tra dị ứng penicillin trước khi dùng.",
+        "commonSideEffects": "Tiêu chảy, buồn nôn, phát ban nhẹ.",
+        "specialWarnings": "Không tự ý dùng nếu không có chỉ định. Dị ứng penicillin có thể gây sốc phản vệ.",
+        "tags": "Nhiễm khuẩn;Viêm họng;Viêm tai"
+    },
+    {
+        "activeIngredient": "Azithromycin",
+        "therapeuticClass": "Kháng sinh – Macrolid",
+        "indicationsSummary": "Điều trị nhiễm khuẩn hô hấp, da, mô mềm, một số bệnh lây qua đường tình dục theo chỉ định.",
+        "safetySummary": "Thuốc kê đơn. Liệu trình thường ngắn (3-5 ngày). Không tự ý ngưng sớm.",
+        "commonSideEffects": "Buồn nôn, tiêu chảy, đau bụng.",
+        "specialWarnings": "Thận trọng ở người có vấn đề về nhịp tim (QT kéo dài). Không phối hợp với một số thuốc tim mạch.",
+        "tags": "Nhiễm khuẩn;Viêm phổi;Viêm phế quản"
+    },
+    {
+        "activeIngredient": "Metformin",
+        "therapeuticClass": "Thuốc tiểu đường – Biguanide",
+        "indicationsSummary": "Điều trị đái tháo đường type 2 khi chế độ ăn và tập luyện không đủ kiểm soát đường huyết.",
+        "safetySummary": "Thuốc kê đơn. Uống trong hoặc sau bữa ăn để giảm tác dụng phụ tiêu hóa.",
+        "commonSideEffects": "Buồn nôn, tiêu chảy, đầy bụng, vị kim loại trong miệng.",
+        "specialWarnings": "Không dùng ở người suy thận nặng hoặc trước khi chụp cản quang. Theo dõi chức năng thận định kỳ.",
+        "tags": "Tiểu đường;Kiểm soát đường huyết"
+    },
+    {
+        "activeIngredient": "Atorvastatin",
+        "therapeuticClass": "Thuốc hạ mỡ máu – Statin",
+        "indicationsSummary": "Giảm cholesterol máu, phòng ngừa biến cố tim mạch ở người nguy cơ cao.",
+        "safetySummary": "Thuốc kê đơn. Uống vào buổi tối. Kết hợp chế độ ăn giảm chất béo.",
+        "commonSideEffects": "Đau cơ, mệt mỏi, đau đầu, rối loạn tiêu hóa.",
+        "specialWarnings": "Ngưng thuốc và đi khám ngay nếu đau cơ nặng hoặc nước tiểu sẫm màu. Thận trọng với bệnh gan.",
+        "tags": "Mỡ máu cao;Cholesterol;Tim mạch"
+    },
+    {
+        "activeIngredient": "Aspirin (liều thấp)",
+        "therapeuticClass": "Chống kết tập tiểu cầu",
+        "indicationsSummary": "Phòng ngừa huyết khối ở bệnh nhân nguy cơ tim mạch, sau nhồi máu cơ tim, đột quỵ.",
+        "safetySummary": "Thuốc kê đơn ở liều dự phòng. Uống sau ăn để giảm kích ứng dạ dày.",
+        "commonSideEffects": "Đau dạ dày, chảy máu nhẹ (chảy máu nướu, bầm da).",
+        "specialWarnings": "Không dùng cho người loét dạ dày, xuất huyết, dị ứng aspirin. Ngưng trước phẫu thuật.",
+        "tags": "Tim mạch;Phòng huyết khối"
+    },
+    {
+        "activeIngredient": "Diclofenac",
+        "therapeuticClass": "Giảm đau – Kháng viêm NSAID",
+        "indicationsSummary": "Giảm đau, kháng viêm trong đau khớp, đau lưng, đau sau chấn thương, sau phẫu thuật.",
+        "safetySummary": "Uống sau ăn. Không dùng kéo dài nếu không có chỉ định. Thận trọng với dạ dày, thận, tim mạch.",
+        "commonSideEffects": "Đau thượng vị, buồn nôn, tiêu chảy, chóng mặt.",
+        "specialWarnings": "Tăng nguy cơ biến cố tim mạch khi dùng liều cao kéo dài. Không dùng với aspirin.",
+        "tags": "Đau khớp;Đau lưng;Viêm khớp"
+    },
+    {
+        "activeIngredient": "Naproxen",
+        "therapeuticClass": "Giảm đau – Kháng viêm NSAID",
+        "indicationsSummary": "Giảm đau, kháng viêm trong viêm khớp, đau bụng kinh, đau răng, đau cơ.",
+        "safetySummary": "Uống sau ăn. Tác dụng kéo dài hơn ibuprofen nên thường uống 2 lần/ngày.",
+        "commonSideEffects": "Đau dạ dày, buồn nôn, đau đầu, chóng mặt.",
+        "specialWarnings": "Thận trọng với người có bệnh tim mạch, thận, loét dạ dày. Không dùng với aspirin hoặc NSAID khác.",
+        "tags": "Đau bụng kinh;Viêm khớp;Đau cơ"
+    },
+    {
+        "activeIngredient": "Simvastatin",
+        "therapeuticClass": "Thuốc hạ mỡ máu – Statin",
+        "indicationsSummary": "Giảm cholesterol máu, phòng ngừa bệnh tim mạch.",
+        "safetySummary": "Thuốc kê đơn. Uống buổi tối. Không uống cùng nước bưởi.",
+        "commonSideEffects": "Đau cơ, rối loạn tiêu hóa, đau đầu.",
+        "specialWarnings": "Nguy cơ tiêu cơ vân nếu phối hợp với một số thuốc. Liều tối đa 20mg nếu dùng với amlodipine.",
+        "tags": "Mỡ máu cao;Cholesterol"
+    },
+    {
+        "activeIngredient": "Esomeprazole",
+        "therapeuticClass": "Tiêu hoá – Ức chế bơm proton",
+        "indicationsSummary": "Điều trị trào ngược dạ dày thực quản, loét dạ dày tá tràng, viêm thực quản.",
+        "safetySummary": "Uống trước ăn 30-60 phút. Không dùng kéo dài nếu không có chỉ định.",
+        "commonSideEffects": "Đau đầu, buồn nôn, đau bụng, tiêu chảy.",
+        "specialWarnings": "Dùng dài ngày có thể giảm hấp thu canxi, magie, vitamin B12.",
+        "tags": "Trào ngược;Viêm loét dạ dày"
+    },
+    {
+        "activeIngredient": "Pantoprazole",
+        "therapeuticClass": "Tiêu hoá – Ức chế bơm proton",
+        "indicationsSummary": "Điều trị trào ngược, loét dạ dày, dự phòng loét do stress.",
+        "safetySummary": "An toàn hơn omeprazole khi phối hợp với clopidogrel. Uống trước ăn.",
+        "commonSideEffects": "Đau đầu, tiêu chảy, buồn nôn.",
+        "specialWarnings": "Thận trọng khi dùng dài ngày. Báo bác sĩ nếu dùng trên 8 tuần.",
+        "tags": "Trào ngược;Viêm loét"
+    },
+    {
+        "activeIngredient": "Domperidone",
+        "therapeuticClass": "Tiêu hoá – Chống nôn",
+        "indicationsSummary": "Giảm buồn nôn, nôn, đầy bụng, khó tiêu.",
+        "safetySummary": "Uống 15-30 phút trước ăn. Không dùng kéo dài trên 7 ngày nếu không có chỉ định.",
+        "commonSideEffects": "Khô miệng, đau đầu, tiêu chảy.",
+        "specialWarnings": "Có thể gây rối loạn nhịp tim ở liều cao hoặc dùng kéo dài. Thận trọng với người có bệnh tim.",
+        "tags": "Buồn nôn;Đầy bụng;Khó tiêu"
+    },
+    {
+        "activeIngredient": "Metoclopramide",
+        "therapeuticClass": "Tiêu hoá – Chống nôn",
+        "indicationsSummary": "Điều trị buồn nôn, nôn, trào ngược, liệt dạ dày.",
+        "safetySummary": "Thuốc kê đơn. Không dùng quá 5 ngày liên tục ở liều thông thường.",
+        "commonSideEffects": "Mệt mỏi, buồn ngủ, bồn chồn.",
+        "specialWarnings": "Có thể gây rối loạn vận động ngoại tháp, đặc biệt ở trẻ em và người trẻ.",
+        "tags": "Buồn nôn;Nôn;Trào ngược"
+    },
+    {
+        "activeIngredient": "Calcium + Vitamin D",
+        "therapeuticClass": "Vitamin – Khoáng chất",
+        "indicationsSummary": "Bổ sung canxi và vitamin D cho phụ nữ mãn kinh, người nguy cơ loãng xương.",
+        "safetySummary": "Uống sau ăn để tăng hấp thu. Không dùng quá liều khuyến cáo.",
+        "commonSideEffects": "Táo bón, đầy bụng.",
+        "specialWarnings": "Thận trọng ở người có sỏi thận, tăng canxi máu. Không uống cùng thuốc kháng sinh tetracycline.",
+        "tags": "Loãng xương;Bổ sung canxi"
+    },
+    {
+        "activeIngredient": "Vitamin B complex",
+        "therapeuticClass": "Vitamin – Khoáng chất",
+        "indicationsSummary": "Bổ sung vitamin nhóm B khi thiếu hụt, hỗ trợ chức năng thần kinh, mệt mỏi.",
+        "safetySummary": "An toàn khi dùng đúng liều. Nước tiểu có thể vàng sáng do vitamin B2.",
+        "commonSideEffects": "Thường dung nạp tốt; hiếm gặp buồn nôn.",
+        "specialWarnings": "Vitamin B6 liều cao kéo dài có thể gây tổn thương thần kinh ngoại biên.",
+        "tags": "Mệt mỏi;Thần kinh;Bổ sung"
+    },
+    {
+        "activeIngredient": "Clopidogrel",
+        "therapeuticClass": "Chống kết tập tiểu cầu",
+        "indicationsSummary": "Phòng ngừa huyết khối ở bệnh nhân sau đặt stent, nhồi máu cơ tim, đột quỵ.",
+        "safetySummary": "Thuốc kê đơn. Không tự ý ngưng. Báo bác sĩ trước khi làm thủ thuật.",
+        "commonSideEffects": "Chảy máu (mũi, nướu, bầm da), rối loạn tiêu hóa.",
+        "specialWarnings": "Tránh phối hợp với omeprazole (dùng pantoprazole thay thế). Tăng nguy cơ chảy máu khi phối hợp aspirin.",
+        "tags": "Tim mạch;Phòng huyết khối;Đột quỵ"
+    },
+    {
+        "activeIngredient": "Bisoprolol",
+        "therapeuticClass": "Thuốc tim mạch – Beta blocker",
+        "indicationsSummary": "Điều trị tăng huyết áp, suy tim mạn, kiểm soát nhịp tim nhanh.",
+        "safetySummary": "Thuốc kê đơn. Không ngưng đột ngột. Giảm liều từ từ nếu cần ngưng.",
+        "commonSideEffects": "Mệt mỏi, chậm nhịp tim, tay chân lạnh, chóng mặt.",
+        "specialWarnings": "Không dùng ở người hen phế quản, block tim nặng, hạ huyết áp.",
+        "tags": "Tăng huyết áp;Suy tim;Nhịp tim nhanh"
+    },
+    {
+        "activeIngredient": "Furosemide",
+        "therapeuticClass": "Thuốc lợi tiểu quai",
+        "indicationsSummary": "Điều trị phù do suy tim, xơ gan, suy thận; hạ huyết áp cấp.",
+        "safetySummary": "Thuốc kê đơn. Uống buổi sáng để tránh tiểu đêm. Theo dõi điện giải.",
+        "commonSideEffects": "Tiểu nhiều, mất nước, hạ kali máu, chóng mặt.",
+        "specialWarnings": "Bổ sung kali nếu cần. Thận trọng với người suy thận, gout.",
+        "tags": "Phù;Suy tim;Lợi tiểu"
+    },
+    {
+        "activeIngredient": "Hydrochlorothiazide",
+        "therapeuticClass": "Thuốc lợi tiểu thiazide",
+        "indicationsSummary": "Điều trị tăng huyết áp, phù nhẹ đến vừa.",
+        "safetySummary": "Thuốc kê đơn. Thường phối hợp với thuốc hạ áp khác. Uống buổi sáng.",
+        "commonSideEffects": "Tiểu nhiều, hạ kali máu, tăng acid uric.",
+        "specialWarnings": "Theo dõi điện giải, đường huyết. Thận trọng với tiểu đường, gout.",
+        "tags": "Tăng huyết áp;Lợi tiểu;Phù"
+    },
+    {
+        "activeIngredient": "Levothyroxine",
+        "therapeuticClass": "Hormon tuyến giáp",
+        "indicationsSummary": "Điều trị suy giáp, bướu giáp lành tính.",
+        "safetySummary": "Thuốc kê đơn. Uống lúc đói, sáng sớm, cách bữa ăn 30-60 phút.",
+        "commonSideEffects": "Thường dung nạp tốt nếu đúng liều; quá liều gây tim nhanh, lo âu, giảm cân.",
+        "specialWarnings": "Xét nghiệm TSH định kỳ để điều chỉnh liều. Cách xa thuốc canxi, sắt ít nhất 4 giờ.",
+        "tags": "Suy giáp;Tuyến giáp"
+    },
+    {
+        "activeIngredient": "Fluconazole",
+        "therapeuticClass": "Kháng nấm",
+        "indicationsSummary": "Điều trị nhiễm nấm candida miệng, âm đạo, da, móng.",
+        "safetySummary": "Thuốc kê đơn. Liều đơn hoặc liệu trình tùy loại nhiễm nấm.",
+        "commonSideEffects": "Buồn nôn, đau đầu, đau bụng, phát ban.",
+        "specialWarnings": "Tương tác với nhiều thuốc khác. Thận trọng với bệnh gan. Kiểm tra chức năng gan nếu dùng kéo dài.",
+        "tags": "Nhiễm nấm;Nấm candida;Nấm da"
+    },
+    {
+        "activeIngredient": "Acyclovir",
+        "therapeuticClass": "Kháng virus – Herpes",
+        "indicationsSummary": "Điều trị và dự phòng herpes simplex, zona, thủy đậu.",
+        "safetySummary": "Thuốc kê đơn. Uống nhiều nước để tránh kết tinh trong thận.",
+        "commonSideEffects": "Buồn nôn, tiêu chảy, đau đầu.",
+        "specialWarnings": "Điều chỉnh liều ở người suy thận. Bắt đầu sớm để đạt hiệu quả tốt nhất.",
+        "tags": "Herpes;Zona;Thủy đậu"
+    },
+    {
+        "activeIngredient": "Chlorpheniramine",
+        "therapeuticClass": "Kháng histamin thế hệ 1",
+        "indicationsSummary": "Giảm triệu chứng dị ứng, ngứa, sổ mũi, cảm lạnh.",
+        "safetySummary": "Gây buồn ngủ mạnh. Không lái xe sau khi uống.",
+        "commonSideEffects": "Buồn ngủ, khô miệng, bí tiểu, táo bón.",
+        "specialWarnings": "Không dùng cho trẻ nhỏ. Thận trọng với người cao tuổi, glaucoma, phì đại tiền liệt tuyến.",
+        "tags": "Dị ứng;Cảm lạnh;Ngứa"
+    },
+    {
+        "activeIngredient": "Pseudoephedrine",
+        "therapeuticClass": "Thông mũi – Giảm xung huyết",
+        "indicationsSummary": "Giảm nghẹt mũi trong cảm cúm, viêm mũi, viêm xoang.",
+        "safetySummary": "Không dùng quá 7 ngày. Tránh dùng buổi tối vì có thể gây mất ngủ.",
+        "commonSideEffects": "Mất ngủ, bồn chồn, tim nhanh, tăng huyết áp.",
+        "specialWarnings": "Không dùng cho người tăng huyết áp, bệnh tim mạch, cường giáp. Cần kê đơn ở một số nước.",
+        "tags": "Nghẹt mũi;Cảm cúm;Viêm xoang"
+    },
+    {
+        "activeIngredient": "Nước muối sinh lý (NaCl 0.9%)",
+        "therapeuticClass": "Dung dịch vệ sinh",
+        "indicationsSummary": "Vệ sinh mũi, mắt, rửa vết thương nhẹ.",
+        "safetySummary": "An toàn, dùng được cho trẻ sơ sinh. Dùng lọ riêng cho mỗi người.",
+        "commonSideEffects": "Không có tác dụng phụ đáng kể.",
+        "specialWarnings": "Không dùng nếu dung dịch đổi màu hoặc có cặn. Bảo quản nơi mát.",
+        "tags": "Vệ sinh mũi;Vệ sinh mắt;Rửa vết thương"
+    },
+    {
+        "activeIngredient": "Miconazole cream",
+        "therapeuticClass": "Kháng nấm ngoài da",
+        "indicationsSummary": "Điều trị nấm da, nấm kẽ chân, lang ben, nấm bẹn.",
+        "safetySummary": "Bôi ngày 2 lần, tiếp tục 1-2 tuần sau khi hết triệu chứng.",
+        "commonSideEffects": "Kích ứng da nhẹ, ngứa, rát tại chỗ bôi.",
+        "specialWarnings": "Không dùng trên vết thương hở. Giữ vùng da sạch khô.",
+        "tags": "Nấm da;Lang ben;Nấm kẽ chân"
+    },
+    {
+        "activeIngredient": "Clotrimazole cream",
+        "therapeuticClass": "Kháng nấm ngoài da",
+        "indicationsSummary": "Điều trị nấm da, nấm âm đạo, nấm miệng (dạng bôi).",
+        "safetySummary": "Bôi 2-3 lần/ngày trong 2-4 tuần. Không ngưng sớm.",
+        "commonSideEffects": "Ngứa, rát nhẹ tại chỗ bôi.",
+        "specialWarnings": "Tham khảo bác sĩ nếu triệu chứng không cải thiện sau 4 tuần.",
+        "tags": "Nấm da;Nấm âm đạo;Nấm miệng"
     }
 ]
