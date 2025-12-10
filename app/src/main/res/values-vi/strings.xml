@@ -267,7 +267,26 @@
     <string name="member_pregnant">Đang mang thai</string>
     <string name="member_breastfeeding">Đang cho con bú</string>
     <string name="member_save">Lưu</string>
+    
+    <!-- HealthTwinScreen -->
+    <string name="health_twin_title">Health Twin</string>
+    <string name="health_twin_back">Quay lại</string>
+    <string name="health_twin_urgent">⚠️ Cần mua ngay</string>
+    <string name="health_twin_other">📋 Gợi ý khác</string>
+    <string name="health_twin_empty">Thêm thành viên gia đình để nhận gợi ý thuốc phù hợp</string>
+    <string name="health_twin_score_title">Điểm sức khỏe tủ thuốc</string>
+    <string name="health_twin_fulfilled">Đã có</string>
+    <string name="health_twin_partial">Một phần</string>
+    <string name="health_twin_missing">Thiếu</string>
+    <string name="health_twin_priority_high">🔴 Quan trọng</string>
+    <string name="health_twin_priority_medium">🟡 Nên có</string>
+    <string name="health_twin_priority_low">🟢 Tùy chọn</string>
+    <string name="health_twin_status_fulfilled">✓ Đã có</string>
+    <string name="health_twin_status_partial">◐ Một phần</string>
+    <string name="health_twin_status_missing">✗ Cần mua</string>
+    <string name="health_twin_need_buy">Cần mua:</string>
 </resources>
+
 
 
 

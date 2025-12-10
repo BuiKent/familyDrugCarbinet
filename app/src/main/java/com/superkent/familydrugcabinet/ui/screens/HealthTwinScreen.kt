@@ -25,6 +25,8 @@ import com.superkent.familydrugcabinet.data.local.AppDatabase
 import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
 import com.superkent.familydrugcabinet.util.HealthTwinHelper
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -49,7 +51,7 @@ fun HealthTwinScreen(
             TopAppBar(
                 title = { 
                     Text(
-                        "Health Twin",
+                        stringResource(R.string.health_twin_title),
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
                     )
@@ -58,7 +60,7 @@ fun HealthTwinScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.health_twin_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -95,7 +97,7 @@ fun HealthTwinScreen(
             if (criticalMissing.isNotEmpty()) {
                 item {
                     Text(
-                        text = "⚠️ Cần mua ngay",
+                        text = stringResource(R.string.health_twin_urgent),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFEF4444),
@@ -119,7 +121,7 @@ fun HealthTwinScreen(
             if (otherRecommendations.isNotEmpty()) {
                 item {
                     Text(
-                        text = "📋 Gợi ý khác",
+                        text = stringResource(R.string.health_twin_other),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black,
@@ -155,7 +157,7 @@ fun HealthTwinScreen(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
-                                text = "Thêm thành viên gia đình để nhận gợi ý thuốc phù hợp",
+                                text = stringResource(R.string.health_twin_empty),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f) 
                                        else Color.Black.copy(alpha = 0.5f)
@@ -193,7 +195,7 @@ private fun HealthScoreCard(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Điểm sức khỏe tủ thuốc",
+                text = stringResource(R.string.health_twin_score_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.7f) 
                        else Color.Black.copy(alpha = 0.6f)
@@ -224,21 +226,21 @@ private fun HealthScoreCard(
                 StatItem(
                     icon = Icons.Rounded.CheckCircle,
                     count = fulfilledCount,
-                    label = "Đã có",
+                    label = stringResource(R.string.health_twin_fulfilled),
                     color = Color(0xFF10B981),
                     isDarkTheme = isDarkTheme
                 )
                 StatItem(
                     icon = Icons.Rounded.Warning,
                     count = partialCount,
-                    label = "Một phần",
+                    label = stringResource(R.string.health_twin_partial),
                     color = Color(0xFFF59E0B),
                     isDarkTheme = isDarkTheme
                 )
                 StatItem(
                     icon = Icons.Rounded.Error,
                     count = missingCount,
-                    label = "Thiếu",
+                    label = stringResource(R.string.health_twin_missing),
                     color = Color(0xFFEF4444),
                     isDarkTheme = isDarkTheme
                 )
@@ -290,9 +292,9 @@ private fun RecommendationCard(
     }
     
     val priorityBadge = when (recommendation.priority) {
-        HealthTwinHelper.Priority.HIGH -> "🔴 Quan trọng"
-        HealthTwinHelper.Priority.MEDIUM -> "🟡 Nên có"
-        HealthTwinHelper.Priority.LOW -> "🟢 Tùy chọn"
+        HealthTwinHelper.Priority.HIGH -> stringResource(R.string.health_twin_priority_high)
+        HealthTwinHelper.Priority.MEDIUM -> stringResource(R.string.health_twin_priority_medium)
+        HealthTwinHelper.Priority.LOW -> stringResource(R.string.health_twin_priority_low)
     }
 
     BlurredGlassCard(
@@ -322,9 +324,9 @@ private fun RecommendationCard(
                 ) {
                     Text(
                         text = when (recommendation.status) {
-                            HealthTwinHelper.RecommendationStatus.FULFILLED -> "✓ Đã có"
-                            HealthTwinHelper.RecommendationStatus.PARTIAL -> "◐ Một phần"
-                            HealthTwinHelper.RecommendationStatus.MISSING -> "✗ Cần mua"
+                            HealthTwinHelper.RecommendationStatus.FULFILLED -> stringResource(R.string.health_twin_status_fulfilled)
+                            HealthTwinHelper.RecommendationStatus.PARTIAL -> stringResource(R.string.health_twin_status_partial)
+                            HealthTwinHelper.RecommendationStatus.MISSING -> stringResource(R.string.health_twin_status_missing)
                         },
                         style = MaterialTheme.typography.labelSmall,
                         color = statusColor,
@@ -384,7 +386,7 @@ private fun RecommendationCard(
                 ) {
                     Column {
                         Text(
-                            text = "Cần mua:",
+                            text = stringResource(R.string.health_twin_need_buy),
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFFEF4444)
                         )

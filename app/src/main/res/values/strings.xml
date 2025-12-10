@@ -276,7 +276,26 @@
     <string name="member_pregnant">Currently pregnant</string>
     <string name="member_breastfeeding">Currently breastfeeding</string>
     <string name="member_save">Save</string>
+    
+    <!-- HealthTwinScreen -->
+    <string name="health_twin_title">Health Twin</string>
+    <string name="health_twin_back">Back</string>
+    <string name="health_twin_urgent">⚠️ Buy immediately</string>
+    <string name="health_twin_other">📋 Other suggestions</string>
+    <string name="health_twin_empty">Add family members to receive suitable medicine recommendations</string>
+    <string name="health_twin_score_title">Medicine Cabinet Health Score</string>
+    <string name="health_twin_fulfilled">Have</string>
+    <string name="health_twin_partial">Partial</string>
+    <string name="health_twin_missing">Missing</string>
+    <string name="health_twin_priority_high">🔴 Important</string>
+    <string name="health_twin_priority_medium">🟡 Should have</string>
+    <string name="health_twin_priority_low">🟢 Optional</string>
+    <string name="health_twin_status_fulfilled">✓ Have</string>
+    <string name="health_twin_status_partial">◐ Partial</string>
+    <string name="health_twin_status_missing">✗ Need to buy</string>
+    <string name="health_twin_need_buy">Need to buy:</string>
 </resources>
+
 
 
 
