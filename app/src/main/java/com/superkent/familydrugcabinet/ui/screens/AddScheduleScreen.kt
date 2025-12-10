@@ -220,13 +220,13 @@ private fun Step1SelectMedicine(
                           else Color.Black.copy(alpha = 0.2f)
                 )
                 Text(
-                    text = "Chưa có thuốc trong tủ",
+                    text = stringResource(R.string.add_schedule_no_medicine),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                            else Color.Black.copy(alpha = 0.5f)
                 )
                 Text(
-                    text = "Thêm thuốc vào tủ trước khi tạo lịch",
+                    text = stringResource(R.string.add_schedule_add_first),
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isDarkTheme) Color.White.copy(alpha = 0.4f)
                            else Color.Black.copy(alpha = 0.3f)
@@ -262,7 +262,7 @@ private fun Step1SelectMedicine(
                             color = if (isDarkTheme) Color.White else Color.Black
                         )
                         Text(
-                            text = "${med.form} • ${med.inventory.quantity.toInt()} ${med.inventory.unit} còn",
+                            text = stringResource(R.string.add_schedule_remaining, med.form, med.inventory.quantity.toInt(), med.inventory.unit),
                             style = MaterialTheme.typography.bodySmall,
                             color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                                    else Color.Black.copy(alpha = 0.5f)
@@ -294,7 +294,7 @@ private fun Step2DosageFrequency(
     ) {
         // Dosage
         Text(
-            text = "Liều mỗi lần",
+            text = stringResource(R.string.add_schedule_dosage_label),
             style = MaterialTheme.typography.labelLarge,
             color = if (isDarkTheme) Color.White else Color.Black
         )
@@ -304,7 +304,7 @@ private fun Step2DosageFrequency(
             OutlinedTextField(
                 value = uiState.dosage,
                 onValueChange = { viewModel.updateDosage(it) },
-                label = { Text("Số lượng") },
+                label = { Text(stringResource(R.string.add_schedule_quantity)) },
                 modifier = Modifier.weight(1f),
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
@@ -320,7 +320,7 @@ private fun Step2DosageFrequency(
                     value = uiState.dosageUnit,
                     onValueChange = {},
                     readOnly = true,
-                    label = { Text("Đơn vị") },
+                    label = { Text(stringResource(R.string.add_schedule_unit)) },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitExpanded) },
                     modifier = Modifier.menuAnchor(),
                     shape = RoundedCornerShape(12.dp)
@@ -344,7 +344,7 @@ private fun Step2DosageFrequency(
 
         // Frequency
         Text(
-            text = "Số lần mỗi ngày",
+            text = stringResource(R.string.add_schedule_times_day),
             style = MaterialTheme.typography.labelLarge,
             color = if (isDarkTheme) Color.White else Color.Black
         )
@@ -362,7 +362,7 @@ private fun Step2DosageFrequency(
 
         // Reminder times
         Text(
-            text = "Giờ nhắc nhở",
+            text = stringResource(R.string.add_schedule_reminder_times),
             style = MaterialTheme.typography.labelLarge,
             color = if (isDarkTheme) Color.White else Color.Black
         )
@@ -377,7 +377,7 @@ private fun Step2DosageFrequency(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Lần ${index + 1}:",
+                        text = stringResource(R.string.add_schedule_time_n, index + 1),
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (isDarkTheme) Color.White.copy(alpha = 0.7f)
                                else Color.Black.copy(alpha = 0.6f)
@@ -397,7 +397,7 @@ private fun Step2DosageFrequency(
         // Member selection
         if (uiState.members.isNotEmpty()) {
             Text(
-                text = "Cho ai?",
+                text = stringResource(R.string.add_schedule_member),
                 style = MaterialTheme.typography.labelLarge,
                 color = if (isDarkTheme) Color.White else Color.Black
             )
@@ -407,7 +407,7 @@ private fun Step2DosageFrequency(
                 FilterChip(
                     selected = uiState.selectedMemberId == null,
                     onClick = { viewModel.selectMember(null) },
-                    label = { Text("Cả nhà") }
+                    label = { Text(stringResource(R.string.add_schedule_family)) }
                 )
                 uiState.members.forEach { member ->
                     FilterChip(
@@ -433,7 +433,7 @@ private fun Step3Duration(
     ) {
         // Duration type
         Text(
-            text = "Thời gian dùng thuốc",
+            text = stringResource(R.string.add_schedule_duration_label),
             style = MaterialTheme.typography.labelLarge,
             color = if (isDarkTheme) Color.White else Color.Black
         )
@@ -443,19 +443,19 @@ private fun Step3Duration(
             FilterChip(
                 selected = uiState.isOngoing,
                 onClick = { viewModel.setOngoing(true) },
-                label = { Text("Dùng liên tục") }
+                label = { Text(stringResource(R.string.add_schedule_ongoing)) }
             )
             FilterChip(
                 selected = !uiState.isOngoing,
                 onClick = { viewModel.setOngoing(false) },
-                label = { Text("Có thời hạn") }
+                label = { Text(stringResource(R.string.add_schedule_limited)) }
             )
         }
 
         if (!uiState.isOngoing) {
             // Duration in days
             Text(
-                text = "Số ngày dùng",
+                text = stringResource(R.string.add_schedule_days_count),
                 style = MaterialTheme.typography.labelLarge,
                 color = if (isDarkTheme) Color.White else Color.Black
             )
@@ -466,7 +466,7 @@ private fun Step3Duration(
                     FilterChip(
                         selected = uiState.durationDays == days,
                         onClick = { viewModel.updateDurationDays(days) },
-                        label = { Text("$days ngày") }
+                        label = { Text(stringResource(R.string.add_schedule_n_days, days)) }
                     )
                 }
             }
@@ -474,7 +474,7 @@ private fun Step3Duration(
             OutlinedTextField(
                 value = if (uiState.durationDays > 0) uiState.durationDays.toString() else "",
                 onValueChange = { viewModel.updateDurationDays(it.toIntOrNull() ?: 0) },
-                label = { Text("Hoặc nhập số ngày") },
+                label = { Text(stringResource(R.string.add_schedule_days_input)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
@@ -495,12 +495,12 @@ private fun Step3Duration(
             Spacer(modifier = Modifier.width(8.dp))
             Column {
                 Text(
-                    text = "Tự động trừ số lượng trong tủ",
+                    text = stringResource(R.string.add_schedule_subtract_title),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (isDarkTheme) Color.White else Color.Black
                 )
                 Text(
-                    text = "Khi đánh dấu đã uống, số lượng thuốc sẽ tự động giảm",
+                    text = stringResource(R.string.add_schedule_subtract_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                            else Color.Black.copy(alpha = 0.5f)
@@ -512,7 +512,7 @@ private fun Step3Duration(
         OutlinedTextField(
             value = uiState.notes,
             onValueChange = { viewModel.updateNotes(it) },
-            label = { Text("Ghi chú (không bắt buộc)") },
+            label = { Text(stringResource(R.string.add_schedule_notes)) },
             modifier = Modifier.fillMaxWidth(),
             minLines = 2,
             shape = RoundedCornerShape(12.dp)
