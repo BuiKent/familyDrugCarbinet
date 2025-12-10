@@ -142,7 +142,7 @@ class GroupCabinetViewModel(
         return MedicineRowUi(
             id = inventory.id,
             name = medicineName,
-            activeIngredient = null, // TODO: Join with monograph
+            activeIngredient = activeIngredient,
             expiryDisplay = expiryDisplay,
             expiryStatus = expiryStatus,
             quantityDisplay = "${inventory.quantity.toInt()} ${inventory.unit}",

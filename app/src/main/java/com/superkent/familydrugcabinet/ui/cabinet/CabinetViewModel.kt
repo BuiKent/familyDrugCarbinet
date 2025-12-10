@@ -111,13 +111,14 @@ class CabinetViewModel(
                 repository.getAllInventory().collect { items ->
                     val filtered = items.filter { item ->
                         item.medicineName.contains(query, ignoreCase = true) ||
-                        item.groupLabel?.contains(query, ignoreCase = true) == true
+                        item.groupLabel?.contains(query, ignoreCase = true) == true ||
+                        item.activeIngredient?.contains(query, ignoreCase = true) == true
                     }
                     _searchResults.value = filtered.map { item ->
                         SearchResult(
                             inventoryId = item.inventory.id,
                             name = item.medicineName,
-                            activeIngredient = null, // Not available in InventoryWithMedicine
+                            activeIngredient = item.activeIngredient,
                             groupName = item.groupLabel ?: "Khác",
                             quantity = item.inventory.quantity,
                             unit = item.inventory.unit

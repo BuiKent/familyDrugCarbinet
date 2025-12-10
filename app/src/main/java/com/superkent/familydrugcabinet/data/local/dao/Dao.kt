@@ -128,20 +128,22 @@ interface MedicineDao {
 interface InventoryDao {
     @Query("""
         SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
-               mg.label as groupLabel, mg.colorKey
+               mg.label as groupLabel, mg.colorKey, dm.activeIngredient
         FROM inventory_items i
         JOIN medicines m ON m.id = i.medicineId
         LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        LEFT JOIN drug_monographs dm ON dm.id = m.monographId
         ORDER BY i.expiryDate IS NULL, i.expiryDate
     """)
     fun getAllInventoryWithMedicine(): Flow<List<InventoryWithMedicine>>
 
     @Query("""
         SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
-               mg.label as groupLabel, mg.colorKey
+               mg.label as groupLabel, mg.colorKey, dm.activeIngredient
         FROM inventory_items i
         JOIN medicines m ON m.id = i.medicineId
         LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        LEFT JOIN drug_monographs dm ON dm.id = m.monographId
         WHERE m.groupId = :groupId
         ORDER BY i.expiryDate IS NULL, i.expiryDate
     """)
@@ -149,10 +151,11 @@ interface InventoryDao {
 
     @Query("""
         SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
-               mg.label as groupLabel, mg.colorKey
+               mg.label as groupLabel, mg.colorKey, dm.activeIngredient
         FROM inventory_items i
         JOIN medicines m ON m.id = i.medicineId
         LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        LEFT JOIN drug_monographs dm ON dm.id = m.monographId
         WHERE i.medicineId = :medicineId
     """)
     fun getInventoryForMedicine(medicineId: Long): Flow<List<InventoryWithMedicine>>
@@ -186,10 +189,11 @@ interface InventoryDao {
 
     @Query("""
         SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
-               mg.label as groupLabel, mg.colorKey
+               mg.label as groupLabel, mg.colorKey, dm.activeIngredient
         FROM inventory_items i
         JOIN medicines m ON m.id = i.medicineId
         LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        LEFT JOIN drug_monographs dm ON dm.id = m.monographId
         WHERE i.expiryDate IS NOT NULL 
         AND date(i.expiryDate) >= date(:startDate)
         AND date(i.expiryDate) <= date(:endDate)
@@ -199,10 +203,11 @@ interface InventoryDao {
 
     @Query("""
         SELECT i.*, m.name as medicineName, m.groupId, m.form, m.strength,
-               mg.label as groupLabel, mg.colorKey
+               mg.label as groupLabel, mg.colorKey, dm.activeIngredient
         FROM inventory_items i
         JOIN medicines m ON m.id = i.medicineId
         LEFT JOIN medicine_groups mg ON mg.id = m.groupId
+        LEFT JOIN drug_monographs dm ON dm.id = m.monographId
         WHERE i.id = :inventoryId
     """)
     fun getInventoryItem(inventoryId: Long): Flow<InventoryWithMedicine?>
@@ -231,7 +236,8 @@ data class InventoryWithMedicine(
     val form: String,
     val strength: String?,
     val groupLabel: String?,
-    val colorKey: String?
+    val colorKey: String?,
+    val activeIngredient: String?
 )
 
 // ============ USAGE LOG DAO ============
