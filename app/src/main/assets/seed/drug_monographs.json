@@ -367,5 +367,320 @@
         "commonSideEffects": "Ngứa, rát nhẹ tại chỗ bôi.",
         "specialWarnings": "Tham khảo bác sĩ nếu triệu chứng không cải thiện sau 4 tuần.",
         "tags": "Nấm da;Nấm âm đạo;Nấm miệng"
+    },
+    {
+        "activeIngredient": "Tobramycin eye drops",
+        "therapeuticClass": "Thuốc nhỏ mắt – Kháng sinh",
+        "indicationsSummary": "Điều trị nhiễm khuẩn mắt do vi khuẩn nhạy cảm.",
+        "safetySummary": "Thuốc kê đơn. Nhỏ theo đúng liều và thời gian bác sĩ chỉ định.",
+        "commonSideEffects": "Kích ứng mắt, ngứa, rát nhẹ.",
+        "specialWarnings": "Không dùng kéo dài nếu không có chỉ định. Không dùng khi bị dị ứng aminoglycoside.",
+        "tags": "Nhiễm khuẩn mắt;Viêm kết mạc"
+    },
+    {
+        "activeIngredient": "Ofloxacin eye drops",
+        "therapeuticClass": "Thuốc nhỏ mắt – Kháng sinh",
+        "indicationsSummary": "Điều trị viêm kết mạc, viêm giác mạc do vi khuẩn.",
+        "safetySummary": "Thuốc kê đơn. Dùng đủ liệu trình để tránh kháng thuốc.",
+        "commonSideEffects": "Cảm giác châm chích, kích ứng nhẹ.",
+        "specialWarnings": "Tránh tiếp xúc với ánh sáng mạnh khi dùng thuốc.",
+        "tags": "Viêm kết mạc;Nhiễm khuẩn mắt"
+    },
+    {
+        "activeIngredient": "Natri clorid 0.9% eye drops",
+        "therapeuticClass": "Thuốc nhỏ mắt – Làm ẩm",
+        "indicationsSummary": "Làm ẩm, rửa mắt, giảm khô mắt nhẹ.",
+        "safetySummary": "An toàn, dùng khi cần. Không chứa chất bảo quản ở dạng lọ nhỏ giọt riêng.",
+        "commonSideEffects": "Thường không có tác dụng phụ.",
+        "specialWarnings": "Bỏ lọ sau 24 giờ mở nắp nếu là lọ không chứa chất bảo quản.",
+        "tags": "Khô mắt;Vệ sinh mắt"
+    },
+    {
+        "activeIngredient": "Ciprofloxacin ear drops",
+        "therapeuticClass": "Thuốc nhỏ tai – Kháng sinh",
+        "indicationsSummary": "Điều trị viêm tai ngoài, viêm tai giữa có chảy mủ.",
+        "safetySummary": "Thuốc kê đơn. Làm ấm thuốc trước khi nhỏ.",
+        "commonSideEffects": "Ngứa tai, khó chịu nhẹ.",
+        "specialWarnings": "Không dùng nếu nghi ngờ thủng màng nhĩ. Tham khảo bác sĩ.",
+        "tags": "Viêm tai;Nhiễm khuẩn tai"
+    },
+    {
+        "activeIngredient": "Dexamethasone eye drops",
+        "therapeuticClass": "Thuốc nhỏ mắt – Corticoid",
+        "indicationsSummary": "Giảm viêm mắt do dị ứng, sau phẫu thuật, hoặc các bệnh viêm không nhiễm khuẩn.",
+        "safetySummary": "Thuốc kê đơn. Chỉ dùng theo chỉ định. Không dùng kéo dài.",
+        "commonSideEffects": "Tăng nhãn áp, đục thủy tinh thể nếu dùng lâu.",
+        "specialWarnings": "Không dùng khi có nhiễm khuẩn, nhiễm virus, nhiễm nấm mắt.",
+        "tags": "Viêm mắt;Dị ứng mắt"
+    },
+    {
+        "activeIngredient": "Cefuroxime",
+        "therapeuticClass": "Kháng sinh – Cephalosporin thế hệ 2",
+        "indicationsSummary": "Điều trị nhiễm khuẩn hô hấp, da, mô mềm, đường tiết niệu.",
+        "safetySummary": "Thuốc kê đơn. Uống sau ăn để tăng hấp thu.",
+        "commonSideEffects": "Tiêu chảy, buồn nôn, đau đầu.",
+        "specialWarnings": "Thận trọng với người dị ứng penicillin (có thể dị ứng chéo).",
+        "tags": "Nhiễm khuẩn;Viêm họng;Viêm phế quản"
+    },
+    {
+        "activeIngredient": "Cefixime",
+        "therapeuticClass": "Kháng sinh – Cephalosporin thế hệ 3",
+        "indicationsSummary": "Điều trị nhiễm khuẩn hô hấp, tiết niệu, tai mũi họng.",
+        "safetySummary": "Thuốc kê đơn. Uống ngày 1-2 lần tùy chỉ định.",
+        "commonSideEffects": "Tiêu chảy, đau bụng, buồn nôn.",
+        "specialWarnings": "Dùng đủ liệu trình. Thận trọng với suy thận.",
+        "tags": "Nhiễm khuẩn;Viêm phổi;Viêm xoang"
+    },
+    {
+        "activeIngredient": "Ceftriaxone",
+        "therapeuticClass": "Kháng sinh – Cephalosporin thế hệ 3",
+        "indicationsSummary": "Điều trị nhiễm khuẩn nặng: viêm phổi, viêm màng não, nhiễm khuẩn huyết.",
+        "safetySummary": "Thuốc kê đơn. Tiêm bắp hoặc tĩnh mạch. Chỉ dùng tại cơ sở y tế.",
+        "commonSideEffects": "Đau tại chỗ tiêm, tiêu chảy, phát ban.",
+        "specialWarnings": "Không pha với dung dịch chứa canxi. Thận trọng ở trẻ sơ sinh.",
+        "tags": "Nhiễm khuẩn nặng;Viêm phổi;Viêm màng não"
+    },
+    {
+        "activeIngredient": "Levofloxacin",
+        "therapeuticClass": "Kháng sinh – Fluoroquinolone",
+        "indicationsSummary": "Điều trị viêm phổi, viêm xoang, nhiễm khuẩn da, đường tiết niệu.",
+        "safetySummary": "Thuốc kê đơn. Uống nhiều nước. Tránh ánh nắng mạnh.",
+        "commonSideEffects": "Buồn nôn, tiêu chảy, chóng mặt, đau đầu.",
+        "specialWarnings": "Nguy cơ viêm gân/đứt gân Achilles, đặc biệt ở người cao tuổi, dùng corticoid.",
+        "tags": "Viêm phổi;Nhiễm khuẩn;Viêm xoang"
+    },
+    {
+        "activeIngredient": "Moxifloxacin",
+        "therapeuticClass": "Kháng sinh – Fluoroquinolone",
+        "indicationsSummary": "Điều trị viêm phổi cộng đồng, viêm xoang, viêm phế quản cấp.",
+        "safetySummary": "Thuốc kê đơn. Uống ngày 1 lần. Không cần điều chỉnh theo bữa ăn.",
+        "commonSideEffects": "Buồn nôn, tiêu chảy, chóng mặt.",
+        "specialWarnings": "Kéo dài khoảng QT. Thận trọng với bệnh tim. Tránh ánh nắng.",
+        "tags": "Viêm phổi;Viêm xoang"
+    },
+    {
+        "activeIngredient": "Doxycycline",
+        "therapeuticClass": "Kháng sinh – Tetracycline",
+        "indicationsSummary": "Điều trị nhiễm khuẩn hô hấp, da, mụn trứng cá, sốt rét dự phòng, Chlamydia.",
+        "safetySummary": "Thuốc kê đơn. Uống nhiều nước, ngồi thẳng 30 phút sau uống.",
+        "commonSideEffects": "Buồn nôn, nhạy cảm ánh sáng, viêm thực quản.",
+        "specialWarnings": "Không dùng cho phụ nữ có thai, trẻ dưới 8 tuổi. Không uống với sữa.",
+        "tags": "Mụn trứng cá;Nhiễm khuẩn;Chlamydia"
+    },
+    {
+        "activeIngredient": "Clarithromycin",
+        "therapeuticClass": "Kháng sinh – Macrolid",
+        "indicationsSummary": "Điều trị viêm họng, viêm phổi, viêm xoang, phác đồ diệt HP.",
+        "safetySummary": "Thuốc kê đơn. Có thể uống cùng hoặc không cùng thức ăn.",
+        "commonSideEffects": "Vị kim loại, buồn nôn, tiêu chảy, đau bụng.",
+        "specialWarnings": "Tương tác nhiều thuốc. Không dùng với simvastatin, ergotamine.",
+        "tags": "Viêm họng;Viêm phổi;Diệt HP"
+    },
+    {
+        "activeIngredient": "Metronidazole",
+        "therapeuticClass": "Kháng sinh – Kháng kỵ khí & đơn bào",
+        "indicationsSummary": "Điều trị nhiễm khuẩn kỵ khí, viêm âm đạo do Trichomonas, amip, Giardia, HP.",
+        "safetySummary": "Thuốc kê đơn. Không uống rượu trong và 3 ngày sau điều trị.",
+        "commonSideEffects": "Buồn nôn, vị kim loại, nước tiểu sẫm màu.",
+        "specialWarnings": "Phản ứng disulfiram nếu dùng với rượu. Không dùng 3 tháng đầu thai kỳ.",
+        "tags": "Nhiễm khuẩn;Viêm âm đạo;Diệt HP"
+    },
+    {
+        "activeIngredient": "Albendazole",
+        "therapeuticClass": "Thuốc tẩy giun sán",
+        "indicationsSummary": "Điều trị nhiễm giun đũa, giun kim, giun móc, giun tóc, sán.",
+        "safetySummary": "Uống sau ăn. Liều đơn hoặc nhiều ngày tùy loại giun sán.",
+        "commonSideEffects": "Đau bụng, buồn nôn, chóng mặt.",
+        "specialWarnings": "Không dùng cho phụ nữ có thai. Tẩy giun định kỳ 6 tháng/lần.",
+        "tags": "Giun sán;Tẩy giun"
+    },
+    {
+        "activeIngredient": "Mebendazole",
+        "therapeuticClass": "Thuốc tẩy giun",
+        "indicationsSummary": "Điều trị nhiễm giun đũa, giun kim, giun móc.",
+        "safetySummary": "Uống liều đơn hoặc 3 ngày tùy loại giun. An toàn cho trẻ trên 2 tuổi.",
+        "commonSideEffects": "Đau bụng, tiêu chảy nhẹ.",
+        "specialWarnings": "Không dùng cho phụ nữ có thai 3 tháng đầu.",
+        "tags": "Giun;Tẩy giun;Giun kim"
+    },
+    {
+        "activeIngredient": "Gliclazide",
+        "therapeuticClass": "Thuốc tiểu đường – Sulfonylurea",
+        "indicationsSummary": "Điều trị đái tháo đường type 2 khi metformin không đủ kiểm soát.",
+        "safetySummary": "Thuốc kê đơn. Uống trước ăn sáng. Theo dõi đường huyết.",
+        "commonSideEffects": "Hạ đường huyết, tăng cân, rối loạn tiêu hóa.",
+        "specialWarnings": "Nguy cơ hạ đường huyết đặc biệt nếu bỏ bữa, uống rượu, vận động nhiều.",
+        "tags": "Tiểu đường;Đường huyết"
+    },
+    {
+        "activeIngredient": "Glimepiride",
+        "therapeuticClass": "Thuốc tiểu đường – Sulfonylurea",
+        "indicationsSummary": "Điều trị đái tháo đường type 2.",
+        "safetySummary": "Thuốc kê đơn. Uống trước hoặc trong bữa ăn chính.",
+        "commonSideEffects": "Hạ đường huyết, chóng mặt, buồn nôn.",
+        "specialWarnings": "Luôn mang theo đường/kẹo để xử lý hạ đường huyết. Không bỏ bữa.",
+        "tags": "Tiểu đường;Đường huyết"
+    },
+    {
+        "activeIngredient": "Sitagliptin",
+        "therapeuticClass": "Thuốc tiểu đường – Ức chế DPP-4",
+        "indicationsSummary": "Điều trị đái tháo đường type 2, thường kết hợp với metformin.",
+        "safetySummary": "Thuốc kê đơn. Uống ngày 1 lần, không phụ thuộc bữa ăn.",
+        "commonSideEffects": "Đau đầu, nhiễm khuẩn hô hấp trên, đau khớp.",
+        "specialWarnings": "Ít gây hạ đường huyết hơn sulfonylurea. Điều chỉnh liều ở suy thận.",
+        "tags": "Tiểu đường"
+    },
+    {
+        "activeIngredient": "Insulin (các loại)",
+        "therapeuticClass": "Thuốc tiểu đường – Insulin",
+        "indicationsSummary": "Điều trị đái tháo đường type 1 và type 2 khi thuốc uống không đủ.",
+        "safetySummary": "Thuốc kê đơn. Tiêm dưới da. Bảo quản tủ lạnh (chưa dùng) hoặc nhiệt độ phòng (đang dùng).",
+        "commonSideEffects": "Hạ đường huyết, tăng cân, phản ứng tại chỗ tiêm.",
+        "specialWarnings": "Nhận biết và xử lý hạ đường huyết. Xoay vị trí tiêm. Theo dõi đường huyết thường xuyên.",
+        "tags": "Tiểu đường;Insulin"
+    },
+    {
+        "activeIngredient": "Perindopril",
+        "therapeuticClass": "Thuốc hạ huyết áp – Ức chế men chuyển (ACE)",
+        "indicationsSummary": "Điều trị tăng huyết áp, suy tim, bệnh mạch vành.",
+        "safetySummary": "Thuốc kê đơn. Uống buổi sáng trước ăn.",
+        "commonSideEffects": "Ho khan (thường gặp), chóng mặt, tăng kali máu.",
+        "specialWarnings": "Không dùng cho phụ nữ có thai. Ho khan có thể cần đổi sang ARB.",
+        "tags": "Tăng huyết áp;Suy tim"
+    },
+    {
+        "activeIngredient": "Valsartan",
+        "therapeuticClass": "Thuốc hạ huyết áp – Ức chế thụ thể angiotensin (ARB)",
+        "indicationsSummary": "Điều trị tăng huyết áp, suy tim, sau nhồi máu cơ tim.",
+        "safetySummary": "Thuốc kê đơn. Thay thế ACE inhibitor nếu ho khan.",
+        "commonSideEffects": "Chóng mặt, mệt mỏi, tăng kali máu.",
+        "specialWarnings": "Không dùng cho phụ nữ có thai. Theo dõi chức năng thận.",
+        "tags": "Tăng huyết áp;Suy tim"
+    },
+    {
+        "activeIngredient": "Carvedilol",
+        "therapeuticClass": "Thuốc tim mạch – Alpha/Beta blocker",
+        "indicationsSummary": "Điều trị suy tim, tăng huyết áp.",
+        "safetySummary": "Thuốc kê đơn. Uống trong hoặc sau bữa ăn.",
+        "commonSideEffects": "Chóng mặt, mệt mỏi, nhịp tim chậm, hạ huyết áp tư thế.",
+        "specialWarnings": "Bắt đầu liều thấp, tăng dần. Không ngưng đột ngột.",
+        "tags": "Suy tim;Tăng huyết áp"
+    },
+    {
+        "activeIngredient": "Digoxin",
+        "therapeuticClass": "Thuốc tim mạch – Glycoside tim",
+        "indicationsSummary": "Điều trị suy tim, kiểm soát rung nhĩ.",
+        "safetySummary": "Thuốc kê đơn. Khoảng trị liệu hẹp, cần theo dõi nồng độ thuốc.",
+        "commonSideEffects": "Buồn nôn, chán ăn, nhìn vàng (dấu hiệu ngộ độc).",
+        "specialWarnings": "Nhiễm độc digitalis nghiêm trọng. Tránh hạ kali máu. Tương tác nhiều thuốc.",
+        "tags": "Suy tim;Rung nhĩ"
+    },
+    {
+        "activeIngredient": "Spironolactone",
+        "therapeuticClass": "Thuốc lợi tiểu giữ kali",
+        "indicationsSummary": "Điều trị phù do xơ gan, suy tim; tăng huyết áp kháng trị.",
+        "safetySummary": "Thuốc kê đơn. Theo dõi kali máu.",
+        "commonSideEffects": "Tăng kali máu, to vú ở nam, rối loạn kinh nguyệt.",
+        "specialWarnings": "Không phối hợp với bổ sung kali, ACE inhibitor/ARB mà không theo dõi.",
+        "tags": "Phù;Xơ gan;Suy tim"
+    },
+    {
+        "activeIngredient": "Trimetazidine",
+        "therapeuticClass": "Thuốc chống thiếu máu cục bộ tim",
+        "indicationsSummary": "Điều trị hỗ trợ đau thắt ngực ổn định.",
+        "safetySummary": "Thuốc kê đơn. Dùng kết hợp với thuốc chống thiếu máu cục bộ khác.",
+        "commonSideEffects": "Rối loạn tiêu hóa, chóng mặt.",
+        "specialWarnings": "Không dùng ở bệnh nhân Parkinson hoặc rối loạn vận động.",
+        "tags": "Đau thắt ngực;Tim mạch"
+    },
+    {
+        "activeIngredient": "Nitroglycerin (dạng xịt/ngậm)",
+        "therapeuticClass": "Thuốc giãn mạch – Nitrat",
+        "indicationsSummary": "Cắt cơn đau thắt ngực cấp.",
+        "safetySummary": "Dùng khi có cơn đau. Ngồi hoặc nằm khi dùng do có thể gây hạ huyết áp.",
+        "commonSideEffects": "Đau đầu, chóng mặt, hạ huyết áp.",
+        "specialWarnings": "Không dùng với thuốc cường dương (sildenafil). Gọi cấp cứu nếu đau không giảm sau 3 liều.",
+        "tags": "Đau thắt ngực;Cấp cứu"
+    },
+    {
+        "activeIngredient": "Salbutamol (xịt/hít)",
+        "therapeuticClass": "Thuốc giãn phế quản – Beta2 agonist",
+        "indicationsSummary": "Cắt cơn hen phế quản, co thắt phế quản trong COPD.",
+        "safetySummary": "Hít đúng kỹ thuật. Dùng khi cần, tối đa 4-6 lần/ngày.",
+        "commonSideEffects": "Run tay, tim nhanh, hồi hộp.",
+        "specialWarnings": "Nếu cần dùng thường xuyên, cần điều trị dự phòng. Không lạm dụng.",
+        "tags": "Hen;COPD;Khó thở"
+    },
+    {
+        "activeIngredient": "Budesonide (hít)",
+        "therapeuticClass": "Corticoid hít – Dự phòng hen",
+        "indicationsSummary": "Dự phòng hen phế quản, COPD.",
+        "safetySummary": "Thuốc kê đơn. Dùng đều hàng ngày, không dùng cắt cơn.",
+        "commonSideEffects": "Khàn tiếng, nấm miệng họng (súc miệng sau hít).",
+        "specialWarnings": "Không ngưng đột ngột. Hiệu quả sau vài ngày đến vài tuần.",
+        "tags": "Hen;COPD;Dự phòng"
+    },
+    {
+        "activeIngredient": "Montelukast",
+        "therapeuticClass": "Đối kháng thụ thể leukotriene",
+        "indicationsSummary": "Dự phòng hen, viêm mũi dị ứng.",
+        "safetySummary": "Thuốc kê đơn. Uống buổi tối cho hen, buổi sáng cho viêm mũi dị ứng.",
+        "commonSideEffects": "Đau đầu, đau bụng, thay đổi hành vi (hiếm).",
+        "specialWarnings": "Theo dõi thay đổi tâm trạng, hành vi, đặc biệt ở trẻ em.",
+        "tags": "Hen;Viêm mũi dị ứng"
+    },
+    {
+        "activeIngredient": "Prednisolone",
+        "therapeuticClass": "Corticoid – Chống viêm toàn thân",
+        "indicationsSummary": "Điều trị bệnh tự miễn, dị ứng nặng, hen cấp, viêm khớp.",
+        "safetySummary": "Thuốc kê đơn. Uống buổi sáng sau ăn. Không ngưng đột ngột nếu dùng dài ngày.",
+        "commonSideEffects": "Tăng cân, loãng xương, tăng đường huyết, suy thượng thận.",
+        "specialWarnings": "Giảm liều từ từ nếu dùng trên 2 tuần. Nhiều tác dụng phụ nếu dùng lâu.",
+        "tags": "Viêm;Dị ứng nặng;Tự miễn"
+    },
+    {
+        "activeIngredient": "Methylprednisolone",
+        "therapeuticClass": "Corticoid – Chống viêm toàn thân",
+        "indicationsSummary": "Điều trị viêm nặng, dị ứng cấp, bệnh tự miễn.",
+        "safetySummary": "Thuốc kê đơn. Dạng tiêm dùng tại cơ sở y tế. Dạng uống theo chỉ định.",
+        "commonSideEffects": "Tương tự prednisolone.",
+        "specialWarnings": "Không tiêm tĩnh mạch nhanh. Giảm liều từ từ.",
+        "tags": "Viêm nặng;Dị ứng cấp"
+    },
+    {
+        "activeIngredient": "Diazepam",
+        "therapeuticClass": "An thần – Benzodiazepine",
+        "indicationsSummary": "Điều trị lo âu, co giật, co cứng cơ, tiền mê.",
+        "safetySummary": "Thuốc kê đơn kiểm soát đặc biệt. Chỉ dùng ngắn ngày.",
+        "commonSideEffects": "Buồn ngủ, chóng mặt, suy giảm phản xạ.",
+        "specialWarnings": "Nguy cơ lệ thuộc nếu dùng kéo dài. Không uống rượu. Không lái xe.",
+        "tags": "Lo âu;Co giật;An thần"
+    },
+    {
+        "activeIngredient": "Alprazolam",
+        "therapeuticClass": "An thần – Benzodiazepine",
+        "indicationsSummary": "Điều trị rối loạn lo âu, hoảng sợ.",
+        "safetySummary": "Thuốc kê đơn kiểm soát đặc biệt. Dùng ngắn ngày (2-4 tuần).",
+        "commonSideEffects": "Buồn ngủ, suy giảm nhận thức, chóng mặt.",
+        "specialWarnings": "Lệ thuộc nhanh. Không ngưng đột ngột. Theo dõi chặt chẽ.",
+        "tags": "Lo âu;Hoảng sợ"
+    },
+    {
+        "activeIngredient": "Sertraline",
+        "therapeuticClass": "Chống trầm cảm – SSRI",
+        "indicationsSummary": "Điều trị trầm cảm, rối loạn lo âu, OCD, PTSD.",
+        "safetySummary": "Thuốc kê đơn. Hiệu quả sau 2-4 tuần. Uống buổi sáng.",
+        "commonSideEffects": "Buồn nôn, tiêu chảy, mất ngủ, rối loạn tình dục.",
+        "specialWarnings": "Theo dõi ý định tự tử, đặc biệt đầu điều trị. Không ngưng đột ngột.",
+        "tags": "Trầm cảm;Lo âu;OCD"
+    },
+    {
+        "activeIngredient": "Amitriptyline",
+        "therapeuticClass": "Chống trầm cảm ba vòng",
+        "indicationsSummary": "Điều trị trầm cảm, đau thần kinh, đau đầu mạn, mất ngủ.",
+        "safetySummary": "Thuốc kê đơn. Uống buổi tối do gây buồn ngủ.",
+        "commonSideEffects": "Buồn ngủ, khô miệng, táo bón, tăng cân.",
+        "specialWarnings": "Thận trọng tim mạch, glaucoma, bí tiểu. Liều cao có thể gây độc tim.",
+        "tags": "Trầm cảm;Đau thần kinh;Mất ngủ"
     }
 ]
