@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import java.time.LocalDate
 
 // ============ STATUS COLORS ============
@@ -123,7 +125,7 @@ fun SummaryCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${summary.totalMedicines} thuốc",
+                    text = stringResource(R.string.cabinet_medicines_count, summary.totalMedicines),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = if (isDarkTheme) Color.White else Color.Black
@@ -138,7 +140,7 @@ fun SummaryCard(
                             StatusDot(ExpiryStatus.SOON)
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "${summary.expiringSoonCount} sắp hết",
+                                text = stringResource(R.string.cabinet_expiring_soon, summary.expiringSoonCount),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (isDarkTheme) Color.White.copy(alpha = 0.7f) 
                                        else Color.Black.copy(alpha = 0.6f)
@@ -150,7 +152,7 @@ fun SummaryCard(
                             StatusDot(ExpiryStatus.EXPIRED)
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "${summary.expiredCount} hết hạn",
+                                text = stringResource(R.string.cabinet_expired, summary.expiredCount),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (isDarkTheme) Color.White.copy(alpha = 0.7f) 
                                        else Color.Black.copy(alpha = 0.6f)
@@ -161,7 +163,7 @@ fun SummaryCard(
             }
             
             TextButton(onClick = onDetailClick) {
-                Text("Xem chi tiết")
+                Text(stringResource(R.string.cabinet_view_detail))
                 Icon(
                     Icons.Rounded.ChevronRight,
                     contentDescription = null,
@@ -291,7 +293,7 @@ fun GroupCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${group.totalCount} thuốc",
+                    text = stringResource(R.string.cabinet_medicines_count, group.totalCount),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (isDarkTheme) Color.White.copy(alpha = 0.8f) 
                            else Color.Black.copy(alpha = 0.7f)
@@ -498,7 +500,7 @@ fun ShelfSection(
             )
             
             Text(
-                text = "${shelf.medicines.size} thuốc",
+                text = stringResource(R.string.cabinet_medicines_count, shelf.medicines.size),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f) 
                        else Color.Black.copy(alpha = 0.5f)
@@ -508,7 +510,7 @@ fun ShelfSection(
             
             Icon(
                 imageVector = Icons.Rounded.ExpandMore,
-                contentDescription = if (shelf.isExpanded) "Thu gọn" else "Mở rộng",
+                contentDescription = if (shelf.isExpanded) stringResource(R.string.cabinet_collapse) else stringResource(R.string.cabinet_expand),
                 tint = if (isDarkTheme) Color.White.copy(alpha = 0.6f) 
                       else Color.Black.copy(alpha = 0.5f),
                 modifier = Modifier
@@ -571,13 +573,13 @@ private fun AddMedicineCard(
         ) {
             Icon(
                 imageVector = Icons.Rounded.Add,
-                contentDescription = "Thêm thuốc",
+                contentDescription = stringResource(R.string.add_medicine),
                 tint = color,
                 modifier = Modifier.size(32.dp)
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Thêm",
+                text = stringResource(R.string.cabinet_add),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f) 
                        else Color.Black.copy(alpha = 0.5f)
@@ -718,7 +720,7 @@ fun MedicineRowCard(
                     )
                     medicine.activeIngredient?.let {
                         Text(
-                            text = "Hoạt chất: $it",
+                            text = stringResource(R.string.cabinet_active_ingredient, it),
                             style = MaterialTheme.typography.bodySmall,
                             color = if (isDarkTheme) Color.White.copy(alpha = 0.6f) 
                                    else Color.Black.copy(alpha = 0.5f)

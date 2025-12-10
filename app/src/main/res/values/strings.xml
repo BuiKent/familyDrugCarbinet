@@ -447,6 +447,33 @@
     <string name="add_medicine">Add medicine</string>
     <string name="already_have">Already have: %1$s</string>
     
+    <!-- CabinetComponents -->
+    <string name="cabinet_medicines_count">%1$d medicines</string>
+    <string name="cabinet_expiring_soon">%1$d expiring soon</string>
+    <string name="cabinet_expired">%1$d expired</string>
+    <string name="cabinet_view_detail">View detail</string>
+    <string name="cabinet_collapse">Collapse</string>
+    <string name="cabinet_expand">Expand</string>
+    <string name="cabinet_add">Add</string>
+    <string name="cabinet_active_ingredient">Active ingredient: %1$s</string>
+    
+    <!-- SearchDialog -->
+    <string name="search_title">Search medicine</string>
+    <string name="search_close">Close</string>
+    <string name="search_placeholder">Enter medicine name or active ingredient…</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_hint">Enter keyword to search</string>
+    <string name="search_no_results">No results found</string>
+    
+    <!-- HistoryScreen / ViewModel -->
+    <string name="history_filter_week">7 days</string>
+    <string name="history_filter_month">30 days</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_action_took_dose">Took dose</string>
+    <string name="history_action_added_stock">Added stock</string>
+    <string name="history_action_removed_expired">Removed expired</string>
+    <string name="history_action_edited_info">Adjusted</string>
+    
 </resources>
 
 

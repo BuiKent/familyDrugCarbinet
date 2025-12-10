@@ -91,7 +91,7 @@ fun HistoryScreen(
                         FilterChip(
                             selected = uiState.dateRangeFilter == filter,
                             onClick = { viewModel.onDateRangeFilterChange(filter) },
-                            label = { Text(filter.label) },
+                            label = { Text(stringResource(filter.labelResId)) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
                                 selectedLabelColor = MaterialTheme.colorScheme.primary
@@ -357,7 +357,7 @@ private fun ActionTimelineItem(
         
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = action.actionLabel,
+                text = stringResource(action.actionLabelResId),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Medium,
                 color = if (isDarkTheme) Color.White else Color.Black

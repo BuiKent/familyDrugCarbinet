@@ -438,6 +438,33 @@
     <string name="add_medicine">Thêm thuốc</string>
     <string name="already_have">Đã có: %1$s</string>
     
+    <!-- CabinetComponents -->
+    <string name="cabinet_medicines_count">%1$d thuốc</string>
+    <string name="cabinet_expiring_soon">%1$d sắp hết</string>
+    <string name="cabinet_expired">%1$d hết hạn</string>
+    <string name="cabinet_view_detail">Xem chi tiết</string>
+    <string name="cabinet_collapse">Thu gọn</string>
+    <string name="cabinet_expand">Mở rộng</string>
+    <string name="cabinet_add">Thêm</string>
+    <string name="cabinet_active_ingredient">Hoạt chất: %1$s</string>
+    
+    <!-- SearchDialog -->
+    <string name="search_title">Tìm kiếm thuốc</string>
+    <string name="search_close">Đóng</string>
+    <string name="search_placeholder">Nhập tên thuốc hoặc hoạt chất…</string>
+    <string name="search_clear">Xóa</string>
+    <string name="search_hint">Nhập từ khóa để tìm kiếm</string>
+    <string name="search_no_results">Không tìm thấy kết quả</string>
+    
+    <!-- HistoryScreen / ViewModel -->
+    <string name="history_filter_week">7 ngày</string>
+    <string name="history_filter_month">30 ngày</string>
+    <string name="history_filter_all">Tất cả</string>
+    <string name="history_action_took_dose">Dùng thuốc</string>
+    <string name="history_action_added_stock">Thêm vào</string>
+    <string name="history_action_removed_expired">Bỏ đi</string>
+    <string name="history_action_edited_info">Điều chỉnh</string>
+    
 </resources>
 
 

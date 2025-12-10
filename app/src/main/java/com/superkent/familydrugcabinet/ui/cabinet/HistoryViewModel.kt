@@ -17,14 +17,16 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import com.superkent.familydrugcabinet.R
+import androidx.annotation.StringRes
 
 /**
  * Date range filter options
  */
-enum class DateRangeFilter(val days: Int, val label: String) {
-    WEEK(7, "7 ngày"),
-    MONTH(30, "30 ngày"),
-    ALL(365, "Tất cả")
+enum class DateRangeFilter(val days: Int, @StringRes val labelResId: Int) {
+    WEEK(7, R.string.history_filter_week),
+    MONTH(30, R.string.history_filter_month),
+    ALL(365, R.string.history_filter_all)
 }
 
 /**
@@ -33,7 +35,7 @@ enum class DateRangeFilter(val days: Int, val label: String) {
 data class UsageLogUi(
     val id: Long,
     val medicineName: String,
-    val actionLabel: String,
+    @StringRes val actionLabelResId: Int,
     val actionIcon: String,
     val amount: String?,
     val note: String?,
@@ -122,12 +124,12 @@ class HistoryViewModel(
             // Recent actions
             database.usageLogDao().getRecentLogs(30).collect { logs ->
                 val logsUi = logs.map { log ->
-                    val actionLabel = when (log.actionType.name) {
-                        "TOOK_DOSE" -> "Dùng thuốc"
-                        "ADDED_STOCK" -> "Thêm vào"
-                        "REMOVED_EXPIRED" -> "Bỏ đi"
-                        "EDITED_INFO" -> "Điều chỉnh"
-                        else -> log.actionType.name
+                    val actionLabelResId = when (log.actionType.name) {
+                        "TOOK_DOSE" -> R.string.history_action_took_dose
+                        "ADDED_STOCK" -> R.string.history_action_added_stock
+                        "REMOVED_EXPIRED" -> R.string.history_action_removed_expired
+                        "EDITED_INFO" -> R.string.history_action_edited_info
+                        else -> R.string.history_action_edited_info
                     }
                     val actionIcon = when (log.actionType.name) {
                         "TOOK_DOSE" -> "remove"
@@ -139,7 +141,7 @@ class HistoryViewModel(
                     UsageLogUi(
                         id = log.id,
                         medicineName = "", // Will be joined later if needed
-                        actionLabel = actionLabel,
+                        actionLabelResId = actionLabelResId,
                         actionIcon = actionIcon,
                         amount = log.amount?.let { "${it.toInt()} ${log.unit ?: ""}" },
                         note = log.notes,

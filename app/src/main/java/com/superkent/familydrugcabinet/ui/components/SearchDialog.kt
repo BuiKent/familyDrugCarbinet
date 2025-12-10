@@ -21,6 +21,8 @@ import com.superkent.familydrugcabinet.ui.theme.ElectricCyan
 import com.superkent.familydrugcabinet.ui.theme.LightTextPrimary
 import com.superkent.familydrugcabinet.ui.theme.LightTextSecondary
 import com.superkent.familydrugcabinet.ui.theme.TextDark
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 
 /**
  * Search result item data class
@@ -81,7 +83,7 @@ fun SearchDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Tìm kiếm thuốc",
+                        text = stringResource(R.string.search_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = textColor
@@ -89,7 +91,7 @@ fun SearchDialog(
                     IconButton(onClick = onDismiss) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Đóng",
+                            contentDescription = stringResource(R.string.search_close),
                             tint = textColor
                         )
                     }
@@ -107,7 +109,7 @@ fun SearchDialog(
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = { 
                         Text(
-                            "Nhập tên thuốc hoặc hoạt chất...",
+                            stringResource(R.string.search_placeholder),
                             color = cardSubTextColor
                         ) 
                     },
@@ -126,7 +128,7 @@ fun SearchDialog(
                             }) {
                                 Icon(
                                     imageVector = Icons.Default.Clear,
-                                    contentDescription = "Xóa",
+                                    contentDescription = stringResource(R.string.search_clear),
                                     tint = textColor
                                 )
                             }
@@ -167,7 +169,7 @@ fun SearchDialog(
                                 tint = cardSubTextColor
                             )
                             Text(
-                                text = "Nhập từ khóa để tìm kiếm",
+                                text = stringResource(R.string.search_hint),
                                 color = cardSubTextColor
                             )
                         }
@@ -188,7 +190,7 @@ fun SearchDialog(
                                 tint = cardSubTextColor
                             )
                             Text(
-                                text = "Không tìm thấy kết quả",
+                                text = stringResource(R.string.search_no_results),
                                 color = cardSubTextColor
                             )
                         }
