@@ -55,6 +55,50 @@ fun AddMedicineScreen(
         }
     }
     
+    // Duplicate warning dialog
+    if (uiState.showDuplicateWarning) {
+        AlertDialog(
+            onDismissRequest = { viewModel.dismissDuplicateWarning() },
+            icon = {
+                Icon(
+                    imageVector = Icons.Rounded.Warning,
+                    contentDescription = null,
+                    tint = Color(0xFFF59E0B)
+                )
+            },
+            title = {
+                Text("Thuốc cùng hoạt chất đã có")
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Trong tủ thuốc đã có thuốc cùng hoạt chất:")
+                    uiState.duplicateMedicines.forEach { medicine ->
+                        Text(
+                            text = "• $medicine",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    Text(
+                        text = "Bạn vẫn muốn tiếp tục thêm thuốc này?",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.Gray
+                    )
+                }
+            },
+            confirmButton = {
+                Button(onClick = { viewModel.dismissDuplicateWarning() }) {
+                    Text("Tiếp tục thêm")
+                }
+            },
+            dismissButton = {
+                OutlinedButton(onClick = { viewModel.clearMonographSelection() }) {
+                    Text("Chọn thuốc khác")
+                }
+            }
+        )
+    }
+    
     GlassScaffold(
         topBar = {
             TopAppBar(

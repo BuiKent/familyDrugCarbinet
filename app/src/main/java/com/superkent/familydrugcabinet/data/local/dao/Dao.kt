@@ -114,6 +114,9 @@ interface MedicineDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(medicine: MedicineEntity): Long
 
+    @Query("SELECT * FROM medicines WHERE monographId = :monographId")
+    suspend fun getMedicinesByMonograph(monographId: Long): List<MedicineEntity>
+
     @Delete
     suspend fun delete(medicine: MedicineEntity)
 }

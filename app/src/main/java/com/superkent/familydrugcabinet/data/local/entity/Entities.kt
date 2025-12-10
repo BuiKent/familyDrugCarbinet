@@ -72,9 +72,14 @@ data class MemberEntity(
     val name: String,                // "Bố", "Mẹ", "Bé Na"
     val yearOfBirth: Int? = null,
     val weightKg: Float? = null,
-    val notes: String? = null,       // Bệnh nền, dị ứng...
+    val notes: String? = null,       // Ghi chú chung
     val hasLiverIssue: Boolean = false,
-    val hasKidneyIssue: Boolean = false
+    val hasKidneyIssue: Boolean = false,
+    // Health profile
+    val allergies: String? = null,           // "Penicillin,Aspirin" (comma-separated)
+    val chronicConditions: String? = null,   // "Cao huyết áp,Tiểu đường" (comma-separated)
+    val isPregnant: Boolean = false,
+    val isBreastfeeding: Boolean = false
 )
 
 // ============ GROUP & DRUG REFERENCE ============

@@ -19,7 +19,7 @@ import com.superkent.familydrugcabinet.data.local.entity.*
         UsageLogEntity::class,
         MedicationScheduleEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 @TypeConverters(Converters::class)

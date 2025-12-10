@@ -59,7 +59,11 @@ data class AddMedicineUiState(
     val quantity: String = "",
     val unit: String = "viên",
     val expiryDate: LocalDate? = null,
-    val locationNote: String = ""
+    val locationNote: String = "",
+    
+    // Duplicate warning
+    val showDuplicateWarning: Boolean = false,
+    val duplicateMedicines: List<String> = emptyList()
 ) {
     val canGoNext: Boolean
         get() = when (currentStep) {
@@ -161,12 +165,55 @@ class AddMedicineViewModel(
 
     // Step 2: Monograph selection
     fun selectMonograph(monograph: DrugMonographEntity) {
+        viewModelScope.launch {
+            // Check for existing medicines with same monograph
+            val existingMedicines = database.medicineDao()
+                .getMedicinesByMonograph(monograph.id)
+            
+            if (existingMedicines.isNotEmpty()) {
+                // Show duplicate warning
+                val duplicateNames = existingMedicines.map { med ->
+                    buildString {
+                        append(med.name)
+                        med.brandName?.let { append(" ($it)") }
+                    }
+                }
+                _uiState.update { state ->
+                    state.copy(
+                        selectedMonograph = monograph,
+                        isManualEntry = false,
+                        medicineName = monograph.activeIngredient,
+                        form = "Viên nén",
+                        showDuplicateWarning = true,
+                        duplicateMedicines = duplicateNames
+                    )
+                }
+            } else {
+                // No duplicates, proceed normally
+                _uiState.update { state ->
+                    state.copy(
+                        selectedMonograph = monograph,
+                        isManualEntry = false,
+                        medicineName = monograph.activeIngredient,
+                        form = "Viên nén",
+                        showDuplicateWarning = false,
+                        duplicateMedicines = emptyList()
+                    )
+                }
+            }
+        }
+    }
+
+    fun dismissDuplicateWarning() {
+        _uiState.update { it.copy(showDuplicateWarning = false) }
+    }
+
+    fun clearMonographSelection() {
         _uiState.update { state ->
             state.copy(
-                selectedMonograph = monograph,
-                isManualEntry = false,
-                medicineName = monograph.activeIngredient,
-                form = "Viên nén" // Default, user can change
+                selectedMonograph = null,
+                showDuplicateWarning = false,
+                duplicateMedicines = emptyList()
             )
         }
     }
