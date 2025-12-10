@@ -86,6 +86,9 @@ fun NavGraph(
                 },
                 onAddMedicineClick = {
                     navController.navigate("add_medicine")
+                },
+                onCabinetScanClick = {
+                    navController.navigate(Screen.CabinetScan.route)
                 }
             )
         }

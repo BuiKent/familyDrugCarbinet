@@ -158,15 +158,23 @@ fun MainApp() {
                             onNavigate = { screen ->
                                 // Navigate with proper back stack handling
                                 if (screen.route != currentRoute) {
-                                    navController.navigate(screen.route) {
-                                        // Pop up to Home, keeping only Home in back stack
-                                        popUpTo(Screen.Home.route) {
-                                            saveState = true
-                                            // If navigating TO Home, make it inclusive to clear stack
-                                            inclusive = (screen == Screen.Home)
+                                    if (screen == Screen.Home) {
+                                        // Navigate to Home - clear all back stack above Home
+                                        navController.navigate(screen.route) {
+                                            popUpTo(Screen.Home.route) {
+                                                inclusive = true
+                                            }
+                                            launchSingleTop = true
                                         }
-                                        launchSingleTop = true
-                                        restoreState = true
+                                    } else {
+                                        // Navigate to other screens - keep Home in back stack
+                                        navController.navigate(screen.route) {
+                                            popUpTo(Screen.Home.route) {
+                                                saveState = true
+                                            }
+                                            launchSingleTop = true
+                                            restoreState = true
+                                        }
                                     }
                                 }
                             }

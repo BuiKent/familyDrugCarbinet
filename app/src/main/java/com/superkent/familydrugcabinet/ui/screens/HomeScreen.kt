@@ -4,6 +4,8 @@ import android.app.Activity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,7 +35,8 @@ fun HomeScreen(
     onGroupClick: (String) -> Unit = {},
     onSearchClick: () -> Unit = {},
     onAlertClick: () -> Unit = {},
-    onAddMedicineClick: () -> Unit = {}
+    onAddMedicineClick: () -> Unit = {},
+    onCabinetScanClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val viewModel: CabinetViewModel = viewModel(
@@ -60,17 +63,59 @@ fun HomeScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
-                onClick = onAddMedicineClick,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = Color.White,
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.padding(bottom = 140.dp) // Above bottom bar + banner
+            var expanded by remember { mutableStateOf(false) }
+            
+            Column(
+                modifier = Modifier.padding(bottom = 140.dp),
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = "Thêm thuốc"
-                )
+                // Expandable options
+                AnimatedVisibility(
+                    visible = expanded,
+                    enter = fadeIn() + slideInVertically { it / 2 },
+                    exit = fadeOut() + slideOutVertically { it / 2 }
+                ) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalAlignment = Alignment.End
+                    ) {
+                        // Scan cabinet option
+                        SmallFloatingActionButton(
+                            onClick = { 
+                                expanded = false
+                                onCabinetScanClick()
+                            },
+                            containerColor = MaterialTheme.colorScheme.secondary
+                        ) {
+                            Icon(Icons.Rounded.CameraAlt, contentDescription = "Quét tủ thuốc")
+                        }
+                        
+                        // Add medicine option
+                        SmallFloatingActionButton(
+                            onClick = { 
+                                expanded = false
+                                onAddMedicineClick()
+                            },
+                            containerColor = MaterialTheme.colorScheme.primary
+                        ) {
+                            Icon(Icons.Rounded.Add, contentDescription = "Thêm thủ công")
+                        }
+                    }
+                }
+                
+                // Main FAB
+                FloatingActionButton(
+                    onClick = { expanded = !expanded },
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = Color.White,
+                    shape = RoundedCornerShape(16.dp)
+                ) {
+                    Icon(
+                        imageVector = if (expanded) Icons.Rounded.Close else Icons.Rounded.Add,
+                        contentDescription = if (expanded) "Đóng" else "Thêm thuốc"
+                    )
+                }
             }
         }
     ) { paddingValues ->
