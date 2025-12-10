@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.ui.cabinet.MedicineDetailViewModel
 import com.superkent.familydrugcabinet.ui.components.*
 
@@ -58,7 +60,7 @@ fun MedicineDetailScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.detail_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -67,7 +69,7 @@ fun MedicineDetailScreen(
                     IconButton(onClick = onEditClick) {
                         Icon(
                             imageVector = Icons.Rounded.Edit,
-                            contentDescription = "Chỉnh sửa",
+                            contentDescription = stringResource(R.string.detail_edit),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -100,7 +102,7 @@ fun MedicineDetailScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Không tìm thấy thuốc",
+                        text = stringResource(R.string.detail_not_found),
                         style = MaterialTheme.typography.bodyLarge,
                         color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                                else Color.Black.copy(alpha = 0.5f)
@@ -137,7 +139,7 @@ fun MedicineDetailScreen(
                     
                     // Inventory Section
                     SectionCard(
-                        title = "Tồn kho",
+                        title = stringResource(R.string.detail_inventory),
                         icon = Icons.Rounded.Inventory,
                         isDarkTheme = isDarkTheme
                     ) {
@@ -170,7 +172,7 @@ fun MedicineDetailScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Dùng thuốc")
+                                Text(stringResource(R.string.detail_take_dose))
                             }
                             
                             OutlinedButton(
@@ -184,7 +186,7 @@ fun MedicineDetailScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Thêm")
+                                Text(stringResource(R.string.detail_add_stock))
                             }
                         }
                     }
@@ -194,7 +196,7 @@ fun MedicineDetailScreen(
                         Spacer(modifier = Modifier.height(12.dp))
                         
                         SectionCard(
-                            title = "Thông tin thuốc",
+                            title = stringResource(R.string.detail_drug_info),
                             icon = Icons.Rounded.Info,
                             isDarkTheme = isDarkTheme
                         ) {
@@ -211,7 +213,7 @@ fun MedicineDetailScreen(
                                 onClick = onDrugReferenceClick,
                                 modifier = Modifier.align(Alignment.End)
                             ) {
-                                Text("Xem chi tiết dược thư")
+                                Text(stringResource(R.string.detail_view_monograph))
                                 Icon(
                                     Icons.Rounded.ChevronRight,
                                     contentDescription = null,
@@ -226,7 +228,7 @@ fun MedicineDetailScreen(
                         Spacer(modifier = Modifier.height(12.dp))
                         
                         SectionCard(
-                            title = "Cảnh báo cho gia đình",
+                            title = stringResource(R.string.detail_family_warnings),
                             icon = Icons.Filled.Warning,
                             iconColor = if (uiState.hasHighSeverityWarning) Color(0xFFEF4444) else Color(0xFFF59E0B),
                             isDarkTheme = isDarkTheme
@@ -281,7 +283,7 @@ fun MedicineDetailScreen(
                         val headerColor = if (hasHigh) Color(0xFFEF4444) else Color(0xFFF59E0B)
                         
                         SectionCard(
-                            title = "Tương tác thuốc tiềm ẩn",
+                            title = stringResource(R.string.detail_drug_interactions),
                             icon = Icons.Rounded.Warning,
                             iconColor = headerColor,
                             isDarkTheme = isDarkTheme
@@ -359,7 +361,7 @@ fun MedicineDetailScreen(
                         Spacer(modifier = Modifier.height(12.dp))
                         
                         SectionCard(
-                            title = "Lưu ý an toàn",
+                            title = stringResource(R.string.detail_safety_notes),
                             icon = Icons.Rounded.Warning,
                             iconColor = Color(0xFFF59E0B),
                             isDarkTheme = isDarkTheme
@@ -378,7 +380,7 @@ fun MedicineDetailScreen(
                         Spacer(modifier = Modifier.height(12.dp))
                         
                         SectionCard(
-                            title = "Ghi chú",
+                            title = stringResource(R.string.detail_notes),
                             icon = Icons.Rounded.Notes,
                             isDarkTheme = isDarkTheme
                         ) {
@@ -499,10 +501,10 @@ private fun MedicineHeader(
             TagChip(text = form, color = groupColor)
             strength?.let { TagChip(text = it, color = groupColor) }
             if (isPrescription) {
-                TagChip(text = "Kê đơn", color = Color(0xFFEF4444))
+                TagChip(text = stringResource(R.string.detail_tag_prescription), color = Color(0xFFEF4444))
             }
             if (isForChildren) {
-                TagChip(text = "Trẻ em", color = Color(0xFF06B6D4))
+                TagChip(text = stringResource(R.string.detail_tag_children), color = Color(0xFF06B6D4))
             }
         }
         
@@ -590,7 +592,7 @@ private fun InventoryInfo(
     ) {
         Column {
             Text(
-                text = "Số lượng",
+                text = stringResource(R.string.detail_quantity),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                        else Color.Black.copy(alpha = 0.5f)
@@ -605,7 +607,7 @@ private fun InventoryInfo(
         
         Column(horizontalAlignment = Alignment.End) {
             Text(
-                text = "Hạn sử dụng",
+                text = stringResource(R.string.detail_expiry_date),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                        else Color.Black.copy(alpha = 0.5f)
@@ -653,13 +655,13 @@ private fun DrugInfo(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         activeIngredient?.let {
-            InfoRow(label = "Hoạt chất", value = it, isDarkTheme = isDarkTheme)
+            InfoRow(label = stringResource(R.string.detail_active_ingredient), value = it, isDarkTheme = isDarkTheme)
         }
         therapeuticClass?.let {
-            InfoRow(label = "Nhóm dược lý", value = it, isDarkTheme = isDarkTheme)
+            InfoRow(label = stringResource(R.string.detail_therapeutic_class), value = it, isDarkTheme = isDarkTheme)
         }
         indicationsSummary?.let {
-            InfoRow(label = "Chỉ định", value = it, isDarkTheme = isDarkTheme)
+            InfoRow(label = stringResource(R.string.detail_indications), value = it, isDarkTheme = isDarkTheme)
         }
     }
 }
@@ -681,7 +683,7 @@ private fun SafetyInfo(
             )
         }
         commonSideEffects?.let {
-            InfoRow(label = "Tác dụng phụ", value = it, isDarkTheme = isDarkTheme)
+            InfoRow(label = stringResource(R.string.detail_side_effects), value = it, isDarkTheme = isDarkTheme)
         }
         specialWarnings?.let {
             Surface(
@@ -766,10 +768,10 @@ private fun TakeDoseDialog(
     
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Dùng $medicineName") },
+        title = { Text(stringResource(R.string.dialog_take_title, medicineName)) },
         text = {
             Column {
-                Text("Số lượng hiện tại: ${currentQuantity.toInt()} $unit")
+                Text(stringResource(R.string.dialog_current_quantity, currentQuantity.toInt(), unit))
                 Spacer(modifier = Modifier.height(16.dp))
                 
                 // Member Selection using ExposedDropdownMenuBox style customized
@@ -782,10 +784,10 @@ private fun TakeDoseDialog(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         OutlinedTextField(
-                            value = selectedMember?.name ?: "Khách (Không lưu hồ sơ)",
+                            value = selectedMember?.name ?: stringResource(R.string.dialog_guest),
                             onValueChange = {},
                             readOnly = true,
-                            label = { Text("Người dùng") },
+                            label = { Text(stringResource(R.string.dialog_user)) },
                             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = memberExpanded) },
                             colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
                             modifier = Modifier.menuAnchor().fillMaxWidth()
@@ -805,7 +807,7 @@ private fun TakeDoseDialog(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text("Khách (Không lưu hồ sơ)") },
+                                text = { Text(stringResource(R.string.dialog_guest)) },
                                 onClick = {
                                     selectedMemberId = null
                                     memberExpanded = false
@@ -819,7 +821,7 @@ private fun TakeDoseDialog(
                 OutlinedTextField(
                     value = amountStr,
                     onValueChange = { amountStr = it.filter { c -> c.isDigit() || c == '.' } },
-                    label = { Text("Số lượng dùng ($unit)") },
+                    label = { Text(stringResource(R.string.dialog_dose_amount, unit)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -852,8 +854,8 @@ private fun TakeDoseDialog(
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
-                    label = { Text("Ghi chú (tùy chọn)") },
-                    placeholder = { Text("VD: Sau ăn...") },
+                    label = { Text(stringResource(R.string.dialog_notes_optional)) },
+                    placeholder = { Text(stringResource(R.string.dialog_notes_placeholder)) },
                     minLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -870,12 +872,12 @@ private fun TakeDoseDialog(
                 },
                 enabled = !hasErrors // Block if dangerous
             ) {
-                Text(if (hasErrors) "Không an toàn" else "Xác nhận")
+                Text(if (hasErrors) stringResource(R.string.dialog_unsafe) else stringResource(R.string.dialog_confirm))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Hủy")
+                Text(stringResource(R.string.dialog_cancel))
             }
         }
     )
@@ -893,17 +895,17 @@ private fun AddStockDialog(
     
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Thêm $medicineName") },
+        title = { Text(stringResource(R.string.dialog_add_title, medicineName)) },
         text = {
             Column {
-                Text("Số lượng hiện tại: ${currentQuantity.toInt()} $unit")
+                Text(stringResource(R.string.dialog_current_quantity, currentQuantity.toInt(), unit))
                 Spacer(modifier = Modifier.height(16.dp))
                 OutlinedTextField(
                     value = amount,
                     onValueChange = { amount = it.filter { c -> c.isDigit() || c == '.' } },
-                    label = { Text("Số lượng thêm ($unit)") },
+                    label = { Text(stringResource(R.string.dialog_add_amount, unit)) },
                     singleLine = true,
-                    placeholder = { Text("Nhập số lượng") }
+                    placeholder = { Text(stringResource(R.string.dialog_add_placeholder)) }
                 )
             }
         },
@@ -916,12 +918,12 @@ private fun AddStockDialog(
                     }
                 }
             ) {
-                Text("Thêm")
+                Text(stringResource(R.string.dialog_add_confirm))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Hủy")
+                Text(stringResource(R.string.dialog_cancel))
             }
         }
     )

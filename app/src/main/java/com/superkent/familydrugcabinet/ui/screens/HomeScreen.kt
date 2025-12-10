@@ -26,6 +26,8 @@ import com.superkent.familydrugcabinet.ui.cabinet.GroupFilter
 import com.superkent.familydrugcabinet.ui.components.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 
 /**
  * Home Screen - Family Drug Cabinet with Glass UI
@@ -114,7 +116,7 @@ fun HomeScreen(
                             },
                             containerColor = MaterialTheme.colorScheme.tertiary
                         ) {
-                            Icon(Icons.Rounded.Favorite, contentDescription = "Health Twin")
+                            Icon(Icons.Rounded.Favorite, contentDescription = stringResource(R.string.home_fab_health_twin))
                         }
 
                         // Scan cabinet option
@@ -125,7 +127,7 @@ fun HomeScreen(
                             },
                             containerColor = MaterialTheme.colorScheme.secondary
                         ) {
-                            Icon(Icons.Rounded.CameraAlt, contentDescription = "Quét tủ thuốc")
+                            Icon(Icons.Rounded.CameraAlt, contentDescription = stringResource(R.string.home_fab_scan_cabinet))
                         }
                         
                         // Add medicine option
@@ -136,7 +138,7 @@ fun HomeScreen(
                             },
                             containerColor = MaterialTheme.colorScheme.primary
                         ) {
-                            Icon(Icons.Rounded.Add, contentDescription = "Thêm thủ công")
+                            Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.home_fab_add_manual))
                         }
                     }
                 }
@@ -150,7 +152,7 @@ fun HomeScreen(
                 ) {
                     Icon(
                         imageVector = if (expanded) Icons.Rounded.Close else Icons.Rounded.Add,
-                        contentDescription = if (expanded) "Đóng" else "Thêm thuốc"
+                        contentDescription = if (expanded) stringResource(R.string.home_fab_close) else stringResource(R.string.home_fab_add_medicine)
                     )
                 }
             }
@@ -211,9 +213,9 @@ fun HomeScreen(
                 // Empty state
                 EmptyStateCard(
                     message = if (uiState.groups.isEmpty()) {
-                        "Tủ thuốc đang trống.\nBắt đầu bằng việc thêm thuốc đầu tiên!"
+                        stringResource(R.string.home_empty_cabinet)
                     } else {
-                        "Không tìm thấy nhóm thuốc phù hợp."
+                        stringResource(R.string.home_empty_filter)
                     },
                     onAddClick = onAddMedicineClick
                 )
@@ -242,7 +244,7 @@ private fun CabinetTopAppBar(
     TopAppBar(
         title = {
             Text(
-                text = "Tủ thuốc gia đình",
+                text = stringResource(R.string.home_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = if (isDarkTheme) Color.White else Color.Black
@@ -253,7 +255,7 @@ private fun CabinetTopAppBar(
             IconButton(onClick = onSearchClick) {
                 Icon(
                     imageVector = Icons.Rounded.Search,
-                    contentDescription = "Tìm thuốc",
+                    contentDescription = stringResource(R.string.home_search),
                     tint = if (isDarkTheme) Color.White else Color.Black
                 )
             }
@@ -272,7 +274,7 @@ private fun CabinetTopAppBar(
                 IconButton(onClick = onAlertClick) {
                     Icon(
                         imageVector = Icons.Rounded.Notifications,
-                        contentDescription = "Cảnh báo",
+                        contentDescription = stringResource(R.string.home_alerts),
                         tint = if (isDarkTheme) Color.White else Color.Black
                     )
                 }
@@ -304,7 +306,7 @@ private fun FilterChipsRow(
         FilterChip(
             selected = selectedFilter == GroupFilter.ALL,
             onClick = { onFilterChange(GroupFilter.ALL) },
-            label = { Text("Tất cả") },
+            label = { Text(stringResource(R.string.home_filter_all)) },
             colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
                 selectedLabelColor = MaterialTheme.colorScheme.primary
@@ -314,7 +316,7 @@ private fun FilterChipsRow(
         FilterChip(
             selected = selectedFilter == GroupFilter.EXPIRING_SOON,
             onClick = { onFilterChange(GroupFilter.EXPIRING_SOON) },
-            label = { Text("⚠ Sắp hết hạn") },
+            label = { Text(stringResource(R.string.home_filter_expiring_soon)) },
             colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.2f),
                 selectedLabelColor = MaterialTheme.colorScheme.error
@@ -324,7 +326,7 @@ private fun FilterChipsRow(
         FilterChip(
             selected = selectedFilter == GroupFilter.ADULTS,
             onClick = { onFilterChange(GroupFilter.ADULTS) },
-            label = { Text("Người lớn") },
+            label = { Text(stringResource(R.string.home_filter_adults)) },
             colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
                 selectedLabelColor = MaterialTheme.colorScheme.primary
@@ -334,7 +336,7 @@ private fun FilterChipsRow(
         FilterChip(
             selected = selectedFilter == GroupFilter.CHILDREN,
             onClick = { onFilterChange(GroupFilter.CHILDREN) },
-            label = { Text("Trẻ em") },
+            label = { Text(stringResource(R.string.home_filter_children)) },
             colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
                 selectedLabelColor = MaterialTheme.colorScheme.primary
@@ -354,7 +356,7 @@ private fun FilterChipsRow(
         FilterChip(
             selected = selectedFilter == GroupFilter.PRESCRIPTION,
             onClick = { onFilterChange(GroupFilter.PRESCRIPTION) },
-            label = { Text("Kê đơn") },
+            label = { Text(stringResource(R.string.home_filter_prescription)) },
             colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.2f),
                 selectedLabelColor = MaterialTheme.colorScheme.tertiary
@@ -383,7 +385,7 @@ private fun CabinetSelectorRow(
         FilterChip(
             selected = selectedCabinetId == null,
             onClick = { onCabinetChange(null) },
-            label = { Text("🏠 Tất cả tủ") },
+            label = { Text(stringResource(R.string.home_cabinet_all)) },
             colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                 selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -445,7 +447,7 @@ private fun EmptyStateCard(
             
             GlassButton(
                 onClick = onAddClick,
-                text = "Thêm thuốc đầu tiên",
+                text = stringResource(R.string.home_add_first_medicine),
                 icon = Icons.Rounded.Add
             )
         }

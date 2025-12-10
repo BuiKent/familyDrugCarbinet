@@ -113,5 +113,104 @@
     <string name="drug_interaction_warning">Cảnh báo tương tác thuốc</string>
     <string name="interaction_high">Mức độ cao - Tránh phối hợp</string>
     <string name="interaction_moderate">Cần thận trọng - Theo dõi</string>
-    <string name="interaction_low">Tương tác nhẹ</string>
+    <string name="interaction_low">Minor interaction</string>
+    
+    <!-- HomeScreen -->
+    <string name="home_title">Family Medicine Cabinet</string>
+    <string name="home_search">Search medicine</string>
+    <string name="home_alerts">Alerts</string>
+    <string name="home_fab_health_twin">Health Twin</string>
+    <string name="home_fab_scan_cabinet">Scan cabinet</string>
+    <string name="home_fab_add_manual">Add manually</string>
+    <string name="home_fab_close">Close</string>
+    <string name="home_fab_add_medicine">Add medicine</string>
+    <string name="home_filter_all">All</string>
+    <string name="home_filter_expiring_soon">⚠ Expiring soon</string>
+    <string name="home_filter_adults">Adults</string>
+    <string name="home_filter_children">Children</string>
+    <string name="home_filter_otc">OTC</string>
+    <string name="home_filter_prescription">Prescription</string>
+    <string name="home_cabinet_all">🏠 All cabinets</string>
+    <string name="home_empty_cabinet">Your cabinet is empty.\nStart by adding your first medicine!</string>
+    <string name="home_empty_filter">No matching medicine groups found.</string>
+    <string name="home_add_first_medicine">Add first medicine</string>
+    
+    <!-- MedicineDetailScreen -->
+    <string name="detail_back">Back</string>
+    <string name="detail_edit">Edit</string>
+    <string name="detail_not_found">Medicine not found</string>
+    <string name="detail_inventory">Inventory</string>
+    <string name="detail_take_dose">Take dose</string>
+    <string name="detail_add_stock">Add</string>
+    <string name="detail_drug_info">Drug Information</string>
+    <string name="detail_view_monograph">View drug monograph</string>
+    <string name="detail_family_warnings">Family Warnings</string>
+    <string name="detail_drug_interactions">Potential Drug Interactions</string>
+    <string name="detail_interaction_with">Interaction with: %1$s</string>
+    <string name="detail_safety_notes">Safety Notes</string>
+    <string name="detail_notes">Notes</string>
+    <string name="detail_quantity">Quantity</string>
+    <string name="detail_expiry_date">Expiry date</string>
+    <string name="detail_active_ingredient">Active ingredient</string>
+    <string name="detail_therapeutic_class">Therapeutic class</string>
+    <string name="detail_indications">Indications</string>
+    <string name="detail_side_effects">Side effects</string>
+    <string name="detail_tag_prescription">Prescription</string>
+    <string name="detail_tag_children">Children</string>
+    
+    <!-- TakeDoseDialog -->
+    <string name="dialog_take_title">Take %1$s</string>
+    <string name="dialog_current_quantity">Current quantity: %1$d %2$s</string>
+    <string name="dialog_user">User</string>
+    <string name="dialog_guest">Guest (No profile saved)</string>
+    <string name="dialog_dose_amount">Dose amount (%1$s)</string>
+    <string name="dialog_notes_optional">Notes (optional)</string>
+    <string name="dialog_notes_placeholder">E.g., After meal...</string>
+    <string name="dialog_unsafe">Unsafe</string>
+    <string name="dialog_confirm">Confirm</string>
+    <string name="dialog_cancel">Cancel</string>
+    
+    <!-- AddStockDialog -->
+    <string name="dialog_add_title">Add %1$s</string>
+    <string name="dialog_add_amount">Amount to add (%1$s)</string>
+    <string name="dialog_add_placeholder">Enter quantity</string>
+    <string name="dialog_add_confirm">Add</string>
+    
+    <!-- AddMedicineScreen -->
+    <string name="add_step_group">Select medicine group</string>
+    <string name="add_step_monograph">Select active ingredient</string>
+    <string name="add_step_info">Medicine information</string>
+    <string name="add_step_inventory">Inventory information</string>
+    <string name="add_back">Back</string>
+    <string name="add_scan">Scan medicine</string>
+    <string name="add_step_indicator">Step %1$d/4</string>
+    <string name="add_save">Save medicine</string>
+    <string name="add_continue">Continue</string>
+    <string name="add_duplicate_title">Duplicate active ingredient</string>
+    <string name="add_duplicate_message">Your cabinet already has medicine with the same active ingredient:</string>
+    <string name="add_duplicate_confirm_question">Do you still want to add this medicine?</string>
+    <string name="add_duplicate_continue">Continue adding</string>
+    <string name="add_duplicate_choose_other">Choose another</string>
+    <string name="add_search_ingredient">Search active ingredient...</string>
+    <string name="add_manual_entry">Manual entry</string>
+    <string name="add_manual_entry_desc">Not selecting from drug reference</string>
+    <string name="add_scan_box">📷 Scan medicine box</string>
+    <string name="add_name_label">Medicine name *</string>
+    <string name="add_brand_label">Brand name</string>
+    <string name="add_form_label">Dosage form *</string>
+    <string name="add_strength_label">Strength (e.g., 500mg)</string>
+    <string name="add_prescription">Prescription medicine</string>
+    <string name="add_for_children">For children</string>
+    <string name="add_notes">Notes</string>
+    <string name="add_cabinet_label">Cabinet *</string>
+    <string name="add_quantity_label">Quantity *</string>
+    <string name="add_unit_label">Unit</string>
+    <string name="add_expiry_label">Expiry date</string>
+    <string name="add_select_date">Select date</string>
+    <string name="add_location_label">Location (e.g., Top shelf, Left drawer)</string>
+    <string name="add_owner_label">Medicine for whom? (optional)</string>
+    <string name="add_owner_family">Family</string>
+    <string name="dialog_ok">OK</string>
 </resources>
+
+

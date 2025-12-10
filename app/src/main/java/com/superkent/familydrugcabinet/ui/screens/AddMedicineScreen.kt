@@ -28,6 +28,8 @@ import com.superkent.familydrugcabinet.data.local.entity.*
 import com.superkent.familydrugcabinet.ui.cabinet.AddMedicineStep
 import com.superkent.familydrugcabinet.ui.cabinet.AddMedicineViewModel
 import com.superkent.familydrugcabinet.ui.components.*
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -67,11 +69,11 @@ fun AddMedicineScreen(
                 )
             },
             title = {
-                Text("Thuốc cùng hoạt chất đã có")
+                Text(stringResource(R.string.add_duplicate_title))
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Trong tủ thuốc đã có thuốc cùng hoạt chất:")
+                    Text(stringResource(R.string.add_duplicate_message))
                     uiState.duplicateMedicines.forEach { medicine ->
                         Text(
                             text = "• $medicine",
@@ -80,7 +82,7 @@ fun AddMedicineScreen(
                         )
                     }
                     Text(
-                        text = "Bạn vẫn muốn tiếp tục thêm thuốc này?",
+                        text = stringResource(R.string.add_duplicate_confirm_question),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.Gray
                     )
@@ -88,12 +90,12 @@ fun AddMedicineScreen(
             },
             confirmButton = {
                 Button(onClick = { viewModel.dismissDuplicateWarning() }) {
-                    Text("Tiếp tục thêm")
+                    Text(stringResource(R.string.add_duplicate_continue))
                 }
             },
             dismissButton = {
                 OutlinedButton(onClick = { viewModel.clearMonographSelection() }) {
-                    Text("Chọn thuốc khác")
+                    Text(stringResource(R.string.add_duplicate_choose_other))
                 }
             }
         )
@@ -103,8 +105,14 @@ fun AddMedicineScreen(
         topBar = {
             TopAppBar(
                 title = {
+                    val stepTitle = when (uiState.currentStep) {
+                        AddMedicineStep.SELECT_GROUP -> stringResource(R.string.add_step_group)
+                        AddMedicineStep.SELECT_MONOGRAPH -> stringResource(R.string.add_step_monograph)
+                        AddMedicineStep.MEDICINE_INFO -> stringResource(R.string.add_step_info)
+                        AddMedicineStep.INVENTORY_INFO -> stringResource(R.string.add_step_inventory)
+                    }
                     Text(
-                        text = getStepTitle(uiState.currentStep),
+                        text = stepTitle,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -122,7 +130,7 @@ fun AddMedicineScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.add_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -131,7 +139,7 @@ fun AddMedicineScreen(
                     IconButton(onClick = onScanClick) {
                         Icon(
                             imageVector = Icons.Rounded.CameraAlt,
-                            contentDescription = "Quét mã/tên thuốc",
+                            contentDescription = stringResource(R.string.add_scan),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -169,7 +177,7 @@ fun AddMedicineScreen(
             
             // Step indicator text
             Text(
-                text = "Bước ${uiState.currentStep.ordinal + 1}/4",
+                text = stringResource(R.string.add_step_indicator, uiState.currentStep.ordinal + 1),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                        else Color.Black.copy(alpha = 0.5f)
@@ -263,14 +271,7 @@ fun AddMedicineScreen(
     }
 }
 
-private fun getStepTitle(step: AddMedicineStep): String {
-    return when (step) {
-        AddMedicineStep.SELECT_GROUP -> "Chọn nhóm thuốc"
-        AddMedicineStep.SELECT_MONOGRAPH -> "Chọn hoạt chất"
-        AddMedicineStep.MEDICINE_INFO -> "Thông tin thuốc"
-        AddMedicineStep.INVENTORY_INFO -> "Thông tin tồn kho"
-    }
-}
+
 
 @Composable
 private fun Step1SelectGroup(
@@ -351,7 +352,7 @@ private fun Step2SelectMonograph(
             value = searchQuery,
             onValueChange = onSearchChange,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Tìm hoạt chất...") },
+            placeholder = { Text(stringResource(R.string.add_search_ingredient)) },
             leadingIcon = { Icon(Icons.Rounded.Search, null) },
             singleLine = true,
             shape = RoundedCornerShape(12.dp)
@@ -380,13 +381,13 @@ private fun Step2SelectMonograph(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Nhập thủ công",
+                        text = stringResource(R.string.add_manual_entry),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Medium,
                         color = if (isDarkTheme) Color.White else Color.Black
                     )
                     Text(
-                        text = "Không chọn từ dược thư",
+                        text = stringResource(R.string.add_manual_entry_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                                else Color.Black.copy(alpha = 0.5f)
@@ -470,7 +471,7 @@ private fun Step3MedicineInfo(
                 modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text("📷 Quét hộp thuốc")
+            Text(stringResource(R.string.add_scan_box))
         }
         
         HorizontalDivider(
@@ -481,7 +482,7 @@ private fun Step3MedicineInfo(
         OutlinedTextField(
             value = uiState.medicineName,
             onValueChange = { viewModel.updateMedicineName(it) },
-            label = { Text("Tên thuốc *") },
+            label = { Text(stringResource(R.string.add_name_label)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             shape = RoundedCornerShape(12.dp)
@@ -490,7 +491,7 @@ private fun Step3MedicineInfo(
         OutlinedTextField(
             value = uiState.brandName,
             onValueChange = { viewModel.updateBrandName(it) },
-            label = { Text("Tên thương mại") },
+            label = { Text(stringResource(R.string.add_brand_label)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             shape = RoundedCornerShape(12.dp)
@@ -506,7 +507,7 @@ private fun Step3MedicineInfo(
                 value = uiState.form,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Dạng bào chế *") },
+                label = { Text(stringResource(R.string.add_form_label)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = formExpanded) },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -532,7 +533,7 @@ private fun Step3MedicineInfo(
         OutlinedTextField(
             value = uiState.strength,
             onValueChange = { viewModel.updateStrength(it) },
-            label = { Text("Hàm lượng (vd: 500mg)") },
+            label = { Text(stringResource(R.string.add_strength_label)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             shape = RoundedCornerShape(12.dp)
@@ -550,7 +551,7 @@ private fun Step3MedicineInfo(
                     checked = uiState.isPrescription,
                     onCheckedChange = { viewModel.updateIsPrescription(it) }
                 )
-                Text("Thuốc kê đơn", color = if (isDarkTheme) Color.White else Color.Black)
+                Text(stringResource(R.string.add_prescription), color = if (isDarkTheme) Color.White else Color.Black)
             }
             
             Row(
@@ -561,14 +562,14 @@ private fun Step3MedicineInfo(
                     checked = uiState.isForChildren,
                     onCheckedChange = { viewModel.updateIsForChildren(it) }
                 )
-                Text("Cho trẻ em", color = if (isDarkTheme) Color.White else Color.Black)
+                Text(stringResource(R.string.add_for_children), color = if (isDarkTheme) Color.White else Color.Black)
             }
         }
         
         OutlinedTextField(
             value = uiState.notes,
             onValueChange = { viewModel.updateNotes(it) },
-            label = { Text("Ghi chú") },
+            label = { Text(stringResource(R.string.add_notes)) },
             modifier = Modifier.fillMaxWidth(),
             minLines = 2,
             shape = RoundedCornerShape(12.dp)
@@ -591,7 +592,7 @@ private fun Step4InventoryInfo(
     ) {
         // Cabinet selection
         Text(
-            text = "Tủ thuốc *",
+            text = stringResource(R.string.add_cabinet_label),
             style = MaterialTheme.typography.labelLarge,
             color = if (isDarkTheme) Color.White else Color.Black
         )
@@ -612,7 +613,7 @@ private fun Step4InventoryInfo(
             OutlinedTextField(
                 value = uiState.quantity,
                 onValueChange = { viewModel.updateQuantity(it) },
-                label = { Text("Số lượng *") },
+                label = { Text(stringResource(R.string.add_quantity_label)) },
                 modifier = Modifier.weight(1f),
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
@@ -629,7 +630,7 @@ private fun Step4InventoryInfo(
                     value = uiState.unit,
                     onValueChange = {},
                     readOnly = true,
-                    label = { Text("Đơn vị") },
+                    label = { Text(stringResource(R.string.add_unit_label)) },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitExpanded) },
                     modifier = Modifier.menuAnchor(),
                     shape = RoundedCornerShape(12.dp)
@@ -656,11 +657,11 @@ private fun Step4InventoryInfo(
             value = uiState.expiryDate?.format(dateFormatter) ?: "",
             onValueChange = {},
             readOnly = true,
-            label = { Text("Hạn sử dụng") },
-            placeholder = { Text("Chọn ngày") },
+            label = { Text(stringResource(R.string.add_expiry_label)) },
+            placeholder = { Text(stringResource(R.string.add_select_date)) },
             trailingIcon = {
                 IconButton(onClick = { showDatePicker = true }) {
-                    Icon(Icons.Rounded.CalendarToday, contentDescription = "Chọn ngày")
+                    Icon(Icons.Rounded.CalendarToday, contentDescription = stringResource(R.string.add_select_date))
                 }
             },
             modifier = Modifier.fillMaxWidth(),
@@ -670,7 +671,7 @@ private fun Step4InventoryInfo(
         OutlinedTextField(
             value = uiState.locationNote,
             onValueChange = { viewModel.updateLocationNote(it) },
-            label = { Text("Vị trí (vd: Ngăn trên, Hộc trái)") },
+            label = { Text(stringResource(R.string.add_location_label)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             shape = RoundedCornerShape(12.dp)
@@ -679,7 +680,7 @@ private fun Step4InventoryInfo(
         // Owner selection
         if (uiState.members.isNotEmpty()) {
             Text(
-                text = "Thuốc của ai? (không bắt buộc)",
+                text = stringResource(R.string.add_owner_label),
                 style = MaterialTheme.typography.labelLarge,
                 color = if (isDarkTheme) Color.White else Color.Black
             )
@@ -687,7 +688,7 @@ private fun Step4InventoryInfo(
                 FilterChip(
                     selected = uiState.selectedMember == null,
                     onClick = { viewModel.selectMember(null) },
-                    label = { Text("Cả nhà") }
+                    label = { Text(stringResource(R.string.add_owner_family)) }
                 )
                 uiState.members.forEach { member ->
                     FilterChip(
@@ -725,7 +726,7 @@ private fun Step4InventoryInfo(
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Hủy")
+                    Text(stringResource(R.string.dialog_cancel))
                 }
             }
         ) {

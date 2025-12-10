@@ -99,4 +99,109 @@
     <string name="share_subject">Tủ thuốc tại gia – Sức khoẻ cả nhà</string>
     <string name="share_text">Xem thử Tủ thuốc tại gia – Sức khoẻ cả nhà!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_via">Chia sẻ qua</string>
+    
+    <!-- Drug Interaction -->
+    <string name="drug_interaction_warning">Cảnh báo tương tác thuốc</string>
+    <string name="interaction_high">Mức độ cao - Tránh phối hợp</string>
+    <string name="interaction_moderate">Cần thận trọng - Theo dõi</string>
+    <string name="interaction_low">Tương tác nhẹ</string>
+    
+    <!-- HomeScreen -->
+    <string name="home_title">Tủ thuốc gia đình</string>
+    <string name="home_search">Tìm thuốc</string>
+    <string name="home_alerts">Cảnh báo</string>
+    <string name="home_fab_health_twin">Health Twin</string>
+    <string name="home_fab_scan_cabinet">Quét tủ thuốc</string>
+    <string name="home_fab_add_manual">Thêm thủ công</string>
+    <string name="home_fab_close">Đóng</string>
+    <string name="home_fab_add_medicine">Thêm thuốc</string>
+    <string name="home_filter_all">Tất cả</string>
+    <string name="home_filter_expiring_soon">⚠ Sắp hết hạn</string>
+    <string name="home_filter_adults">Người lớn</string>
+    <string name="home_filter_children">Trẻ em</string>
+    <string name="home_filter_otc">OTC</string>
+    <string name="home_filter_prescription">Kê đơn</string>
+    <string name="home_cabinet_all">🏠 Tất cả tủ</string>
+    <string name="home_empty_cabinet">Tủ thuốc đang trống.\nBắt đầu bằng việc thêm thuốc đầu tiên!</string>
+    <string name="home_empty_filter">Không tìm thấy nhóm thuốc phù hợp.</string>
+    <string name="home_add_first_medicine">Thêm thuốc đầu tiên</string>
+    
+    <!-- MedicineDetailScreen -->
+    <string name="detail_back">Quay lại</string>
+    <string name="detail_edit">Chỉnh sửa</string>
+    <string name="detail_not_found">Không tìm thấy thuốc</string>
+    <string name="detail_inventory">Tồn kho</string>
+    <string name="detail_take_dose">Dùng thuốc</string>
+    <string name="detail_add_stock">Thêm</string>
+    <string name="detail_drug_info">Thông tin thuốc</string>
+    <string name="detail_view_monograph">Xem chi tiết dược thư</string>
+    <string name="detail_family_warnings">Cảnh báo cho gia đình</string>
+    <string name="detail_drug_interactions">Tương tác thuốc tiềm ẩn</string>
+    <string name="detail_interaction_with">Tương tác với: %1$s</string>
+    <string name="detail_safety_notes">Lưu ý an toàn</string>
+    <string name="detail_notes">Ghi chú</string>
+    <string name="detail_quantity">Số lượng</string>
+    <string name="detail_expiry_date">Hạn sử dụng</string>
+    <string name="detail_active_ingredient">Hoạt chất</string>
+    <string name="detail_therapeutic_class">Nhóm dược lý</string>
+    <string name="detail_indications">Chỉ định</string>
+    <string name="detail_side_effects">Tác dụng phụ</string>
+    <string name="detail_tag_prescription">Kê đơn</string>
+    <string name="detail_tag_children">Trẻ em</string>
+    
+    <!-- TakeDoseDialog -->
+    <string name="dialog_take_title">Dùng %1$s</string>
+    <string name="dialog_current_quantity">Số lượng hiện tại: %1$d %2$s</string>
+    <string name="dialog_user">Người dùng</string>
+    <string name="dialog_guest">Khách (Không lưu hồ sơ)</string>
+    <string name="dialog_dose_amount">Số lượng dùng (%1$s)</string>
+    <string name="dialog_notes_optional">Ghi chú (tùy chọn)</string>
+    <string name="dialog_notes_placeholder">VD: Sau ăn...</string>
+    <string name="dialog_unsafe">Không an toàn</string>
+    <string name="dialog_confirm">Xác nhận</string>
+    <string name="dialog_cancel">Hủy</string>
+    
+    <!-- AddStockDialog -->
+    <string name="dialog_add_title">Thêm %1$s</string>
+    <string name="dialog_add_amount">Số lượng thêm (%1$s)</string>
+    <string name="dialog_add_placeholder">Nhập số lượng</string>
+    <string name="dialog_add_confirm">Thêm</string>
+    
+    <!-- AddMedicineScreen -->
+    <string name="add_step_group">Chọn nhóm thuốc</string>
+    <string name="add_step_monograph">Chọn hoạt chất</string>
+    <string name="add_step_info">Thông tin thuốc</string>
+    <string name="add_step_inventory">Thông tin tồn kho</string>
+    <string name="add_back">Quay lại</string>
+    <string name="add_scan">Quét mã/tên thuốc</string>
+    <string name="add_step_indicator">Bước %1$d/4</string>
+    <string name="add_save">Lưu thuốc</string>
+    <string name="add_continue">Tiếp tục</string>
+    <string name="add_duplicate_title">Thuốc cùng hoạt chất đã có</string>
+    <string name="add_duplicate_message">Trong tủ thuốc đã có thuốc cùng hoạt chất:</string>
+    <string name="add_duplicate_confirm_question">Bạn vẫn muốn tiếp tục thêm thuốc này?</string>
+    <string name="add_duplicate_continue">Tiếp tục thêm</string>
+    <string name="add_duplicate_choose_other">Chọn thuốc khác</string>
+    <string name="add_search_ingredient">Tìm hoạt chất...</string>
+    <string name="add_manual_entry">Nhập thủ công</string>
+    <string name="add_manual_entry_desc">Không chọn từ dược thư</string>
+    <string name="add_scan_box">📷 Quét hộp thuốc</string>
+    <string name="add_name_label">Tên thuốc *</string>
+    <string name="add_brand_label">Tên thương mại</string>
+    <string name="add_form_label">Dạng bào chế *</string>
+    <string name="add_strength_label">Hàm lượng (vd: 500mg)</string>
+    <string name="add_prescription">Thuốc kê đơn</string>
+    <string name="add_for_children">Cho trẻ em</string>
+    <string name="add_notes">Ghi chú</string>
+    <string name="add_cabinet_label">Tủ thuốc *</string>
+    <string name="add_quantity_label">Số lượng *</string>
+    <string name="add_unit_label">Đơn vị</string>
+    <string name="add_expiry_label">Hạn sử dụng</string>
+    <string name="add_select_date">Chọn ngày</string>
+    <string name="add_location_label">Vị trí (vd: Ngăn trên, Hộc trái)</string>
+    <string name="add_owner_label">Thuốc của ai? (không bắt buộc)</string>
+    <string name="add_owner_family">Cả nhà</string>
+    <string name="dialog_ok">OK</string>
 </resources>
+
+
