@@ -16,15 +16,18 @@ object CabinetDestinations {
     const val HOME = "home"
     const val GROUP_CABINET = "group_cabinet/{groupId}"
     const val MEDICINE_DETAIL = "medicine_detail/{inventoryId}"
+    const val EDIT_MEDICINE = "edit_medicine/{inventoryId}"
     const val DRUG_REFERENCE = "drug_reference"
     const val DRUG_MONOGRAPH_DETAIL = "drug_monograph/{monographId}"
     const val ADD_MEDICINE = "add_medicine"
     const val HISTORY = "history"
     const val SETTINGS = "settings"
+    const val PREMIUM = "premium"
     const val ABOUT = "about"
     
     fun groupCabinet(groupId: String) = "group_cabinet/$groupId"
     fun medicineDetail(inventoryId: Long) = "medicine_detail/$inventoryId"
+    fun editMedicine(inventoryId: Long) = "edit_medicine/$inventoryId"
     fun drugMonographDetail(monographId: Long) = "drug_monograph/$monographId"
 }
 
@@ -48,10 +51,15 @@ fun CabinetNavGraph(
                 onGroupClick = { groupId ->
                     navController.navigate(CabinetDestinations.groupCabinet(groupId))
                 },
-                onSearchClick = { /* TODO: Search dialog/screen */ },
-                onAlertClick = { /* TODO: Alerts screen */ },
+                onSearchClick = { /* Handled inside HomeScreen with SearchDialog */ },
+                onAlertClick = { 
+                    navController.navigate(CabinetDestinations.HISTORY)
+                },
                 onAddMedicineClick = {
                     navController.navigate(CabinetDestinations.ADD_MEDICINE)
+                },
+                onMedicineClick = { inventoryId ->
+                    navController.navigate(CabinetDestinations.medicineDetail(inventoryId))
                 }
             )
         }
@@ -83,7 +91,9 @@ fun CabinetNavGraph(
             MedicineDetailScreen(
                 inventoryId = inventoryId,
                 onBackClick = { navController.popBackStack() },
-                onEditClick = { /* TODO: Edit medicine screen */ },
+                onEditClick = {
+                    navController.navigate(CabinetDestinations.editMedicine(inventoryId))
+                },
                 onDrugReferenceClick = {
                     navController.navigate(CabinetDestinations.DRUG_REFERENCE)
                 }
@@ -131,13 +141,44 @@ fun CabinetNavGraph(
             )
         }
         
+        // Edit Medicine Screen
+        composable(
+            route = CabinetDestinations.EDIT_MEDICINE,
+            arguments = listOf(navArgument("inventoryId") { type = NavType.LongType })
+        ) { backStackEntry ->
+            val inventoryId = backStackEntry.arguments?.getLong("inventoryId") ?: 0L
+            EditMedicineScreen(
+                inventoryId = inventoryId,
+                onBackClick = { navController.popBackStack() },
+                onSuccess = { navController.popBackStack() }
+            )
+        }
+        
+        // Premium Screen
+        composable(CabinetDestinations.PREMIUM) {
+            PremiumScreen(
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+        
         // Settings Screen
         composable(CabinetDestinations.SETTINGS) {
             SettingsScreen(
-                onNavigateToPremium = { /* TODO: Premium screen */ },
-                onNavigateToAbout = { /* TODO: About screen */ },
+                onNavigateToPremium = {
+                    navController.navigate(CabinetDestinations.PREMIUM)
+                },
+                onNavigateToAbout = {
+                    navController.navigate(CabinetDestinations.ABOUT)
+                },
                 onNavigateToPrivacyPolicy = { },
                 onNavigateToTermsOfService = { }
+            )
+        }
+        
+        // About Screen
+        composable(CabinetDestinations.ABOUT) {
+            AboutScreen(
+                onBackClick = { navController.popBackStack() }
             )
         }
     }

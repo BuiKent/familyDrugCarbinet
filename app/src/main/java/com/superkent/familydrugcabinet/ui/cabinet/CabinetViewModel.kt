@@ -11,6 +11,7 @@ import com.superkent.familydrugcabinet.data.repository.MedicineRepository
 import com.superkent.familydrugcabinet.data.repository.MedicineRepositoryImpl
 import com.superkent.familydrugcabinet.ui.components.CabinetSummary
 import com.superkent.familydrugcabinet.ui.components.MedicineGroupUi
+import com.superkent.familydrugcabinet.ui.components.SearchResult
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -46,6 +47,10 @@ class CabinetViewModel(
 
     private val _uiState = MutableStateFlow(CabinetUiState())
     val uiState: StateFlow<CabinetUiState> = _uiState.asStateFlow()
+    
+    // Search results for SearchDialog
+    private val _searchResults = MutableStateFlow<List<SearchResult>>(emptyList())
+    val searchResults: StateFlow<List<SearchResult>> = _searchResults.asStateFlow()
 
     init {
         loadData()
@@ -96,6 +101,30 @@ class CabinetViewModel(
                 searchQuery = query,
                 filteredGroups = applyFilter(state.groups, state.selectedFilter, query)
             )
+        }
+        
+        // Search in inventory when query is provided
+        if (query.isBlank()) {
+            _searchResults.value = emptyList()
+        } else {
+            viewModelScope.launch {
+                repository.getAllInventory().collect { items ->
+                    val filtered = items.filter { item ->
+                        item.medicineName.contains(query, ignoreCase = true) ||
+                        item.groupLabel?.contains(query, ignoreCase = true) == true
+                    }
+                    _searchResults.value = filtered.map { item ->
+                        SearchResult(
+                            inventoryId = item.inventory.id,
+                            name = item.medicineName,
+                            activeIngredient = null, // Not available in InventoryWithMedicine
+                            groupName = item.groupLabel ?: "Khác",
+                            quantity = item.inventory.quantity,
+                            unit = item.inventory.unit
+                        )
+                    }
+                }
+            }
         }
     }
 

@@ -36,7 +36,8 @@ fun HomeScreen(
     onSearchClick: () -> Unit = {},
     onAlertClick: () -> Unit = {},
     onAddMedicineClick: () -> Unit = {},
-    onCabinetScanClick: () -> Unit = {}
+    onCabinetScanClick: () -> Unit = {},
+    onMedicineClick: (Long) -> Unit = {}
 ) {
     val context = LocalContext.current
     val viewModel: CabinetViewModel = viewModel(
@@ -44,6 +45,10 @@ fun HomeScreen(
     )
     val uiState by viewModel.uiState.collectAsState()
     val isDarkTheme = isSystemInDarkTheme()
+    
+    // Search dialog state
+    var showSearchDialog by remember { mutableStateOf(false) }
+    val searchResults by viewModel.searchResults.collectAsState()
     
     // Trigger App Open Ad when HomeScreen is first displayed
     LaunchedEffect(Unit) {
@@ -53,11 +58,29 @@ fun HomeScreen(
         }
     }
     
+    // Search Dialog
+    if (showSearchDialog) {
+        SearchDialog(
+            onDismiss = { 
+                showSearchDialog = false
+                viewModel.onSearchQueryChange("")
+            },
+            onSearch = { query -> viewModel.onSearchQueryChange(query) },
+            searchResults = searchResults,
+            onResultClick = { inventoryId ->
+                showSearchDialog = false
+                viewModel.onSearchQueryChange("")
+                onMedicineClick(inventoryId)
+            },
+            isSearching = false
+        )
+    }
+    
     GlassScaffold(
         topBar = {
             CabinetTopAppBar(
                 hasAlerts = uiState.hasExpiredMedicines || uiState.hasExpiringSoonMedicines,
-                onSearchClick = onSearchClick,
+                onSearchClick = { showSearchDialog = true },
                 onAlertClick = onAlertClick,
                 isDarkTheme = isDarkTheme
             )
