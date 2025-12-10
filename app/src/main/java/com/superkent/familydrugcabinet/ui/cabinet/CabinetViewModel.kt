@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.superkent.familydrugcabinet.data.local.AppDatabase
 import com.superkent.familydrugcabinet.data.local.DatabaseSeeder
 import com.superkent.familydrugcabinet.data.local.dao.GroupSummary
+import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity
 import com.superkent.familydrugcabinet.data.repository.MedicineRepository
 import com.superkent.familydrugcabinet.data.repository.MedicineRepositoryImpl
 import com.superkent.familydrugcabinet.ui.components.CabinetSummary
@@ -21,7 +22,10 @@ import kotlinx.coroutines.launch
 enum class GroupFilter {
     ALL,
     ADULTS,
-    CHILDREN
+    CHILDREN,
+    EXPIRING_SOON,
+    OTC,
+    PRESCRIPTION
 }
 
 /**
@@ -35,7 +39,10 @@ data class CabinetUiState(
     val selectedFilter: GroupFilter = GroupFilter.ALL,
     val searchQuery: String = "",
     val hasExpiredMedicines: Boolean = false,
-    val hasExpiringSoonMedicines: Boolean = false
+    val hasExpiringSoonMedicines: Boolean = false,
+    // Cabinet selector
+    val cabinets: List<CabinetEntity> = emptyList(),
+    val selectedCabinetId: Long? = null // null = Tất cả tủ
 )
 
 /**
@@ -57,6 +64,13 @@ class CabinetViewModel(
     }
 
     private fun loadData() {
+        // Load cabinets
+        viewModelScope.launch {
+            repository.getAllCabinets().collect { cabinets ->
+                _uiState.update { it.copy(cabinets = cabinets) }
+            }
+        }
+        
         viewModelScope.launch {
             // Combine group summaries with inventory counts
             combine(
@@ -84,6 +98,13 @@ class CabinetViewModel(
                 }
             }.collect()
         }
+    }
+
+    fun onCabinetChange(cabinetId: Long?) {
+        _uiState.update { state ->
+            state.copy(selectedCabinetId = cabinetId)
+        }
+        // TODO: Reload inventory filtered by cabinet when we have cabinet-specific queries
     }
 
     fun onFilterChange(filter: GroupFilter) {
@@ -141,6 +162,9 @@ class CabinetViewModel(
             GroupFilter.ALL -> filtered
             GroupFilter.CHILDREN -> filtered.filter { it.id == "kids" }
             GroupFilter.ADULTS -> filtered.filter { it.id != "kids" }
+            GroupFilter.EXPIRING_SOON -> filtered.filter { it.expiringSoonCount > 0 || it.expiredCount > 0 }
+            GroupFilter.OTC -> filtered // OTC filter - show all non-prescription groups
+            GroupFilter.PRESCRIPTION -> filtered.filter { it.id == "antibiotic" || it.id == "blood_pressure" }
         }
         
         // Apply search filter

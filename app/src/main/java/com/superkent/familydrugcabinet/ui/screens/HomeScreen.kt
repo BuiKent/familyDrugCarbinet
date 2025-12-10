@@ -24,6 +24,8 @@ import com.superkent.familydrugcabinet.ads.AdManager
 import com.superkent.familydrugcabinet.ui.cabinet.CabinetViewModel
 import com.superkent.familydrugcabinet.ui.cabinet.GroupFilter
 import com.superkent.familydrugcabinet.ui.components.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 
 /**
  * Home Screen - Family Drug Cabinet with Glass UI
@@ -169,7 +171,19 @@ fun HomeScreen(
                 onDetailClick = onAlertClick
             )
             
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            // Cabinet Selector Row
+            if (uiState.cabinets.isNotEmpty()) {
+                CabinetSelectorRow(
+                    cabinets = uiState.cabinets,
+                    selectedCabinetId = uiState.selectedCabinetId,
+                    onCabinetChange = { viewModel.onCabinetChange(it) },
+                    isDarkTheme = isDarkTheme
+                )
+                
+                Spacer(modifier = Modifier.height(8.dp))
+            }
             
             // Filter Chips
             FilterChipsRow(
@@ -269,8 +283,11 @@ private fun FilterChipsRow(
     onFilterChange: (GroupFilter) -> Unit,
     isDarkTheme: Boolean
 ) {
+    val scrollState = rememberScrollState()
+    
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.horizontalScroll(scrollState)
     ) {
         FilterChip(
             selected = selectedFilter == GroupFilter.ALL,
@@ -279,6 +296,16 @@ private fun FilterChipsRow(
             colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
                 selectedLabelColor = MaterialTheme.colorScheme.primary
+            )
+        )
+        
+        FilterChip(
+            selected = selectedFilter == GroupFilter.EXPIRING_SOON,
+            onClick = { onFilterChange(GroupFilter.EXPIRING_SOON) },
+            label = { Text("⚠ Sắp hết hạn") },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.2f),
+                selectedLabelColor = MaterialTheme.colorScheme.error
             )
         )
         
@@ -301,6 +328,67 @@ private fun FilterChipsRow(
                 selectedLabelColor = MaterialTheme.colorScheme.primary
             )
         )
+        
+        FilterChip(
+            selected = selectedFilter == GroupFilter.OTC,
+            onClick = { onFilterChange(GroupFilter.OTC) },
+            label = { Text("OTC") },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.2f),
+                selectedLabelColor = MaterialTheme.colorScheme.secondary
+            )
+        )
+        
+        FilterChip(
+            selected = selectedFilter == GroupFilter.PRESCRIPTION,
+            onClick = { onFilterChange(GroupFilter.PRESCRIPTION) },
+            label = { Text("Kê đơn") },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.2f),
+                selectedLabelColor = MaterialTheme.colorScheme.tertiary
+            )
+        )
+    }
+}
+
+/**
+ * Cabinet Selector Row
+ */
+@Composable
+private fun CabinetSelectorRow(
+    cabinets: List<com.superkent.familydrugcabinet.data.local.entity.CabinetEntity>,
+    selectedCabinetId: Long?,
+    onCabinetChange: (Long?) -> Unit,
+    isDarkTheme: Boolean
+) {
+    val scrollState = rememberScrollState()
+    
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.horizontalScroll(scrollState)
+    ) {
+        // "All cabinets" chip
+        FilterChip(
+            selected = selectedCabinetId == null,
+            onClick = { onCabinetChange(null) },
+            label = { Text("🏠 Tất cả tủ") },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        )
+        
+        cabinets.forEach { cabinet ->
+            FilterChip(
+                selected = selectedCabinetId == cabinet.id,
+                onClick = { onCabinetChange(cabinet.id) },
+                label = { Text(cabinet.name) },
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            )
+        }
     }
 }
 

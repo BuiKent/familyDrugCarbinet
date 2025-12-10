@@ -30,6 +30,8 @@ import com.superkent.familydrugcabinet.data.AppUsageTracker
 import com.superkent.familydrugcabinet.data.SettingsStore
 import com.superkent.familydrugcabinet.notification.ReminderNotificationHelper
 import com.superkent.familydrugcabinet.notification.ReminderWorker
+import com.superkent.familydrugcabinet.notification.ExpiryCheckWorker
+import com.superkent.familydrugcabinet.notification.ExpiryNotificationHelper
 import com.superkent.familydrugcabinet.navigation.NavGraph
 import com.superkent.familydrugcabinet.navigation.Screen
 import com.superkent.familydrugcabinet.ui.components.BottomNavigationBar
@@ -70,11 +72,15 @@ class MainActivity : AppCompatActivity() {
             AppUsageTracker.getInstance(applicationContext).incrementAppLaunchCount()
         }
         
-        // Initialize notification channel
+        // Initialize notification channels
         ReminderNotificationHelper.createNotificationChannel(this)
+        ExpiryNotificationHelper.createNotificationChannel(this)
         
         // Schedule reminder worker
         ReminderWorker.schedule(this)
+        
+        // Schedule daily expiry check worker
+        ExpiryCheckWorker.schedule(this)
         
         enableEdgeToEdge()
         setContent {
