@@ -44,6 +44,7 @@ fun MedicineDetailScreen(
     val scrollState = rememberScrollState()
     
     var showTakeDoseDialog by remember { mutableStateOf(false) }
+    var showAddStockDialog by remember { mutableStateOf(false) }
     
     val groupColor = getGroupColor(uiState.groupColorKey)
     
@@ -171,7 +172,7 @@ fun MedicineDetailScreen(
                             }
                             
                             OutlinedButton(
-                                onClick = { /* TODO: Add stock */ },
+                                onClick = { showAddStockDialog = true },
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
@@ -272,6 +273,20 @@ fun MedicineDetailScreen(
                 showTakeDoseDialog = false
             },
             onDismiss = { showTakeDoseDialog = false }
+        )
+    }
+    
+    // Add Stock Dialog
+    if (showAddStockDialog) {
+        AddStockDialog(
+            medicineName = uiState.name,
+            currentQuantity = uiState.quantity,
+            unit = uiState.unit,
+            onConfirm = { amount ->
+                viewModel.addStock(amount)
+                showAddStockDialog = false
+            },
+            onDismiss = { showAddStockDialog = false }
         )
     }
 }
@@ -612,6 +627,52 @@ private fun TakeDoseDialog(
                 }
             ) {
                 Text("Xác nhận")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Hủy")
+            }
+        }
+    )
+}
+
+@Composable
+private fun AddStockDialog(
+    medicineName: String,
+    currentQuantity: Float,
+    unit: String,
+    onConfirm: (Float) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var amount by remember { mutableStateOf("") }
+    
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Thêm $medicineName") },
+        text = {
+            Column {
+                Text("Số lượng hiện tại: ${currentQuantity.toInt()} $unit")
+                Spacer(modifier = Modifier.height(16.dp))
+                OutlinedTextField(
+                    value = amount,
+                    onValueChange = { amount = it.filter { c -> c.isDigit() || c == '.' } },
+                    label = { Text("Số lượng thêm ($unit)") },
+                    singleLine = true,
+                    placeholder = { Text("Nhập số lượng") }
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    val qty = amount.toFloatOrNull() ?: 0f
+                    if (qty > 0) {
+                        onConfirm(qty)
+                    }
+                }
+            ) {
+                Text("Thêm")
             }
         },
         dismissButton = {

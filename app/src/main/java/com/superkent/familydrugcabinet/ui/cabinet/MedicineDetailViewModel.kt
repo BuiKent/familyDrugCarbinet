@@ -145,6 +145,23 @@ class MedicineDetailViewModel(
             _uiState.update { it.copy(quantity = newQuantity) }
         }
     }
+    
+    fun addStock(amount: Float) {
+        viewModelScope.launch {
+            repository.logUsage(
+                medicineId = inventoryId,
+                memberId = null,
+                action = UsageActionType.ADDED_STOCK,
+                amount = amount,
+                unit = _uiState.value.unit,
+                note = "Thêm hàng"
+            )
+            // Update quantity
+            val newQuantity = _uiState.value.quantity + amount
+            repository.updateQuantity(inventoryId, newQuantity)
+            _uiState.update { it.copy(quantity = newQuantity) }
+        }
+    }
 
     companion object {
         fun provideFactory(context: Context): ViewModelProvider.Factory {
