@@ -265,6 +265,9 @@ interface UsageLogDao {
         LIMIT :limit
     """)
     fun getRecentLogs(limit: Int): Flow<List<UsageLogEntity>>
+
+    @Query("SELECT * FROM usage_logs WHERE medicineId = :medicineId AND memberId = :memberId AND at >= :since")
+    suspend fun getMemberLogsForMedicine(medicineId: Long, memberId: Long, since: String): List<UsageLogEntity>
 }
 
 /**
@@ -457,5 +460,25 @@ interface DrugInteractionDao {
     suspend fun upsertAll(interactions: List<DrugInteractionEntity>)
 
     @Query("SELECT COUNT(*) FROM drug_interactions")
+    suspend fun getCount(): Int
+}
+
+// ============ ESSENTIAL MEDICINE RULE DAO ============
+
+@Dao
+interface EssentialMedicineRuleDao {
+    @Query("SELECT * FROM essential_medicine_rules ORDER BY priority")
+    fun getAllRules(): Flow<List<EssentialMedicineRuleEntity>>
+
+    @Query("SELECT * FROM essential_medicine_rules WHERE targetCondition = :condition")
+    fun getRulesForCondition(condition: String): Flow<List<EssentialMedicineRuleEntity>>
+
+    @Query("SELECT * FROM essential_medicine_rules WHERE targetCondition LIKE :pattern")
+    fun getRulesMatchingCondition(pattern: String): Flow<List<EssentialMedicineRuleEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(rules: List<EssentialMedicineRuleEntity>)
+
+    @Query("SELECT COUNT(*) FROM essential_medicine_rules")
     suspend fun getCount(): Int
 }

@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -272,6 +273,87 @@ fun MedicineDetailScreen(
                         }
                     }
                     
+                    // Drug Interactions Warning
+                    if (uiState.drugInteractions.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        
+                        val hasHigh = com.superkent.familydrugcabinet.util.DrugInteractionHelper.hasHighSeverityInteraction(uiState.drugInteractions)
+                        val headerColor = if (hasHigh) Color(0xFFEF4444) else Color(0xFFF59E0B)
+                        
+                        SectionCard(
+                            title = "Tương tác thuốc tiềm ẩn",
+                            icon = Icons.Rounded.Warning,
+                            iconColor = headerColor,
+                            isDarkTheme = isDarkTheme
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                uiState.drugInteractions.forEach { interaction ->
+                                    val severityColor = Color(com.superkent.familydrugcabinet.util.DrugInteractionHelper.getSeverityColor(interaction.severity))
+                                    val severityText = com.superkent.familydrugcabinet.util.DrugInteractionHelper.getSeverityText(interaction.severity)
+                                    val otherDrug = if (interaction.drugA.equals(uiState.activeIngredient, ignoreCase = true)) interaction.drugB else interaction.drugA
+                                    
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = severityColor.copy(alpha = 0.1f)
+                                    ) {
+                                        Column(modifier = Modifier.padding(12.dp)) {
+                                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Warning,
+                                                    contentDescription = null,
+                                                    tint = severityColor,
+                                                    modifier = Modifier.size(16.dp)
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text(
+                                                    text = severityText.uppercase(),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = severityColor
+                                                )
+                                            }
+                                            
+                                            Spacer(modifier = Modifier.height(4.dp))
+                                            
+                                            Text(
+                                                text = "Tương tác với: $otherDrug",
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (isDarkTheme) Color.White else Color.Black
+                                            )
+                                            
+                                            Spacer(modifier = Modifier.height(2.dp))
+                                            
+                                            Text(
+                                                text = interaction.description,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = if (isDarkTheme) Color.White.copy(alpha = 0.9f) else Color.Black.copy(alpha = 0.8f)
+                                            )
+                                            
+                                            Spacer(modifier = Modifier.height(6.dp))
+                                            
+                                            Row(verticalAlignment = Alignment.Top) {
+                                                 Icon(
+                                                     imageVector = Icons.Rounded.Info,
+                                                     contentDescription = null,
+                                                     tint = if (isDarkTheme) Color.White.copy(alpha = 0.6f) else Color.Black.copy(alpha = 0.6f),
+                                                     modifier = Modifier.size(14.dp)
+                                                 )
+                                                 Spacer(modifier = Modifier.width(4.dp))
+                                                 Text(
+                                                    text = interaction.recommendation,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+                                                    color = if (isDarkTheme) Color.White.copy(alpha = 0.7f) else Color.Black.copy(alpha = 0.6f)
+                                                 )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     // Safety Section
                     if (uiState.safetySummary != null || uiState.specialWarnings != null) {
                         Spacer(modifier = Modifier.height(12.dp))
@@ -321,8 +403,10 @@ fun MedicineDetailScreen(
             medicineName = uiState.name,
             currentQuantity = uiState.quantity,
             unit = uiState.unit,
-            onConfirm = { amount, notes ->
-                viewModel.logUsageDose(amount, notes)
+            members = uiState.members,
+            checkSafety = viewModel::checkDoseSafety,
+            onConfirm = { amount, memberId, notes ->
+                viewModel.logUsageDose(amount, memberId, notes)
                 showTakeDoseDialog = false
             },
             onDismiss = { showTakeDoseDialog = false }
@@ -645,16 +729,40 @@ private fun InfoRow(label: String, value: String, isDarkTheme: Boolean) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TakeDoseDialog(
     medicineName: String,
     currentQuantity: Float,
     unit: String,
-    onConfirm: (Float, String?) -> Unit,
+    members: List<com.superkent.familydrugcabinet.data.local.entity.MemberEntity>,
+    checkSafety: suspend (Long?, Float) -> com.superkent.familydrugcabinet.util.DoseSafetyChecker.SafetyCheckResult,
+    onConfirm: (Float, Long?, String?) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var amount by remember { mutableStateOf("1") }
+    var amountStr by remember { mutableStateOf("1") }
     var notes by remember { mutableStateOf("") }
+    
+    // Default to first member if available (should be Owner or Head of household usually)
+    var selectedMemberId by remember { mutableStateOf<Long?>(members.firstOrNull()?.id) }
+    var memberExpanded by remember { mutableStateOf(false) }
+    
+    // Safety check
+    var safetyResult by remember { mutableStateOf<com.superkent.familydrugcabinet.util.DoseSafetyChecker.SafetyCheckResult?>(null) }
+    var isChecking by remember { mutableStateOf(false) }
+    
+    LaunchedEffect(amountStr, selectedMemberId) {
+        val qty = amountStr.toFloatOrNull() ?: 0f
+        if (qty > 0) {
+            isChecking = true
+            safetyResult = null // Reset while checking? Or keep old? Better clear to avoid confusion.
+            kotlinx.coroutines.delay(300) // Debounce
+            safetyResult = checkSafety(selectedMemberId, qty)
+            isChecking = false
+        } else {
+            safetyResult = null
+        }
+    }
     
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -663,34 +771,106 @@ private fun TakeDoseDialog(
             Column {
                 Text("Số lượng hiện tại: ${currentQuantity.toInt()} $unit")
                 Spacer(modifier = Modifier.height(16.dp))
+                
+                // Member Selection using ExposedDropdownMenuBox style customized
+                if (members.isNotEmpty()) {
+                    val selectedMember = members.find { it.id == selectedMemberId }
+                    
+                    ExposedDropdownMenuBox(
+                        expanded = memberExpanded,
+                        onExpandedChange = { memberExpanded = !memberExpanded },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        OutlinedTextField(
+                            value = selectedMember?.name ?: "Khách (Không lưu hồ sơ)",
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text("Người dùng") },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = memberExpanded) },
+                            colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+                            modifier = Modifier.menuAnchor().fillMaxWidth()
+                        )
+                        
+                        ExposedDropdownMenu(
+                            expanded = memberExpanded,
+                            onDismissRequest = { memberExpanded = false }
+                        ) {
+                            members.forEach { member ->
+                                DropdownMenuItem(
+                                    text = { Text(member.name) },
+                                    onClick = {
+                                        selectedMemberId = member.id
+                                        memberExpanded = false
+                                    }
+                                )
+                            }
+                            DropdownMenuItem(
+                                text = { Text("Khách (Không lưu hồ sơ)") },
+                                onClick = {
+                                    selectedMemberId = null
+                                    memberExpanded = false
+                                }
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
+                
                 OutlinedTextField(
-                    value = amount,
-                    onValueChange = { amount = it.filter { c -> c.isDigit() || c == '.' } },
+                    value = amountStr,
+                    onValueChange = { amountStr = it.filter { c -> c.isDigit() || c == '.' } },
                     label = { Text("Số lượng dùng ($unit)") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+                
+                // Safety Warnings
+                AnimatedVisibility(visible = safetyResult != null) {
+                    safetyResult?.let { result ->
+                        Column(modifier = Modifier.padding(top = 8.dp)) {
+                            // Errors
+                            result.errors.forEach { error ->
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Rounded.Cancel, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(error.message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                            // Warnings
+                            result.warnings.forEach { warning ->
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Rounded.Warning, null, tint = Color(0xFFF59E0B), modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(warning.message, color = Color(0xFFF59E0B), style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                        }
+                    }
+                }
+                
                 Spacer(modifier = Modifier.height(12.dp))
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
                     label = { Text("Ghi chú (tùy chọn)") },
-                    placeholder = { Text("VD: Sau ăn, cảm thấy tốt hơn...") },
+                    placeholder = { Text("VD: Sau ăn...") },
                     minLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
         },
         confirmButton = {
+            val hasErrors = safetyResult?.errors?.isNotEmpty() == true
             Button(
                 onClick = {
-                    val qty = amount.toFloatOrNull() ?: 0f
+                    val qty = amountStr.toFloatOrNull() ?: 0f
                     if (qty > 0 && qty <= currentQuantity) {
-                        onConfirm(qty, notes.ifBlank { null })
+                        onConfirm(qty, selectedMemberId, notes.ifBlank { null })
                     }
-                }
+                },
+                enabled = !hasErrors // Block if dangerous
             ) {
-                Text("Xác nhận")
+                Text(if (hasErrors) "Không an toàn" else "Xác nhận")
             }
         },
         dismissButton = {

@@ -121,8 +121,31 @@ data class DrugMonographEntity(
     val safetySummary: String,           // Lưu ý chung
     val commonSideEffects: String?,      // Tác dụng phụ
     val specialWarnings: String?,        // Thai kỳ, gan, thận...
-    val tags: String? = null             // "Sốt;Đau đầu;Đau cơ"
+    val tags: String? = null,            // "Sốt;Đau đầu;Đau cơ"
+    
+    // Safety dosing rules (for Rule-based Safety Check)
+    val maxSingleDoseMg: Float? = null,      // Max mg per single dose (adults)
+    val maxDailyDoseMg: Float? = null,       // Max mg per day (adults)
+    val minIntervalHours: Float? = null,     // Min hours between doses
+    val childMaxMgPerKg: Float? = null,      // Max mg/kg for children (<12y)
+    val childMaxDailyMgPerKg: Float? = null, // Max daily mg/kg for children
+    val elderlyMaxDailyMg: Float? = null     // Reduced max for elderly (>65y)
 )
+
+/**
+ * Essential medicine rules for Health Twin feature
+ * Recommends medicines based on family member profiles
+ */
+@Entity(tableName = "essential_medicine_rules")
+data class EssentialMedicineRuleEntity(
+    @PrimaryKey val ruleId: String,              // "child_fever", "elderly_bp"
+    val targetCondition: String,                  // "HAS_CHILD_UNDER_12", "HAS_CHRONIC:Cao huyết áp"
+    val recommendedIngredients: String,           // Comma-separated: "Paracetamol,Ibuprofen"
+    val priority: String,                         // "HIGH", "MEDIUM", "LOW"
+    val reason: String,                           // Explanation for the recommendation
+    val categoryHint: String? = null              // Optional group hint: "pain_fever"
+)
+
 
 // ============ MEDICINE & INVENTORY ============
 

@@ -20,9 +20,10 @@ import com.superkent.familydrugcabinet.data.local.entity.*
         MedicationScheduleEntity::class,
         EmergencyKitEntity::class,
         KitItemEntity::class,
-        DrugInteractionEntity::class
+        DrugInteractionEntity::class,
+        EssentialMedicineRuleEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -39,6 +40,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun medicationScheduleDao(): MedicationScheduleDao
     abstract fun emergencyKitDao(): EmergencyKitDao
     abstract fun drugInteractionDao(): DrugInteractionDao
+    abstract fun essentialMedicineRuleDao(): EssentialMedicineRuleDao
 
     companion object {
         @Volatile

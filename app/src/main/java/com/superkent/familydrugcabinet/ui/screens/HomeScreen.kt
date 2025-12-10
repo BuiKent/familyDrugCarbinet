@@ -39,6 +39,7 @@ fun HomeScreen(
     onAlertClick: () -> Unit = {},
     onAddMedicineClick: () -> Unit = {},
     onCabinetScanClick: () -> Unit = {},
+    onHealthTwinClick: () -> Unit = {},
     onMedicineClick: (Long) -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -105,6 +106,17 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         horizontalAlignment = Alignment.End
                     ) {
+                        // Health Twin (Smart Check)
+                        SmallFloatingActionButton(
+                            onClick = {
+                                expanded = false
+                                onHealthTwinClick()
+                            },
+                            containerColor = MaterialTheme.colorScheme.tertiary
+                        ) {
+                            Icon(Icons.Rounded.Favorite, contentDescription = "Health Twin")
+                        }
+
                         // Scan cabinet option
                         SmallFloatingActionButton(
                             onClick = { 

@@ -752,9 +752,13 @@ fun SettingsScreen(
                 BlurredGlassCard(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        // TODO: Replace with actual privacy policy URL before release
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com"))
-                        context.startActivity(intent)
+                        val url = context.getString(R.string.privacy_policy_url)
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        try {
+                            context.startActivity(intent)
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
                     }
                 ) {
                     Row(
@@ -797,9 +801,13 @@ fun SettingsScreen(
                 BlurredGlassCard(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        // TODO: Replace with actual terms of service URL before release
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com"))
-                        context.startActivity(intent)
+                        val url = context.getString(R.string.terms_of_service_url)
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        try {
+                            context.startActivity(intent)
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
                     }
                 ) {
                     Row(
@@ -836,6 +844,7 @@ fun SettingsScreen(
                     }
                 }
             }
+
             
             // Footer
             item {

@@ -33,12 +33,12 @@
 ### 1. Multi-Cabinet Selector trên HomeScreen ✅
 - [x] Thêm chip row để chọn tủ (Nhà chính, Túi du lịch, etc.)
 - [x] Filter medicines theo cabinet đã chọn
-- [ ] Nhớ lựa chọn cabinet trong DataStore
+- [x] Nhớ lựa chọn cabinet trong DataStore
 
 ### 2. Notification thực cho hạn dùng ✅
 - [x] Implement WorkManager để check hạn dùng hàng ngày
 - [x] Gửi notification khi thuốc sắp hết hạn (30 ngày)
-- [ ] Respect user settings cho notification preferences
+- [x] Respect user settings cho notification preferences
 
 ### 3. Cảnh báo trùng hoạt chất ✅
 - [x] Khi thêm thuốc mới, check xem có thuốc cùng monographId không
@@ -47,7 +47,7 @@
 
 ### 4. Filter Chips nâng cao trên HomeScreen ✅
 - [x] Thêm filter: "Sắp hết hạn", "OTC", "Kê đơn"
-- [ ] Persist filter state
+- [x] Persist filter state
 
 ---
 
@@ -60,13 +60,35 @@
 
 ---
 
+## ✅ Smart Features - ĐÃ HOÀN THIỆN (Mới)
+
+| Feature | Mô tả | Trạng thái |
+|---------|-------|-----------|
+| Health Twin | Gợi ý thuốc thiếu dựa trên hồ sơ gia đình | ✅ Hoàn thành |
+| Rule-based Safety Check | Kiểm tra liều an toàn real-time | ✅ Hoàn thành |
+| Cảnh báo tương tác thuốc | Kiểm tra thuốc A + B conflict | ✅ Hoàn thành (30+ tương tác) |
+| Hồ sơ dị ứng/bệnh nền | Cảnh báo trong chi tiết thuốc | ✅ Hoàn thành |
+
+### Chi tiết Health Twin:
+- Phân tích thành viên gia đình (tuổi, bệnh nền, dị ứng)
+- So sánh với inventory hiện tại
+- Đề xuất thuốc cần mua theo priority (HIGH/MEDIUM/LOW)
+- Điểm sức khỏe tủ thuốc (0-100)
+
+### Chi tiết Safety Check:
+- Kiểm tra liều đơn tối đa (mg/lần)
+- Kiểm tra tổng liều 24h (mg/ngày)
+- Kiểm tra khoảng cách tối thiểu giữa các lần
+- Tính liều theo cân nặng cho trẻ em (mg/kg)
+- Giảm liều cho người cao tuổi
+
+---
+
 ## 🔶 Advanced Features (v1.5-v2)
 
-| Feature | Mô tả | Độ khó |
-|---------|-------|--------|
-| Cảnh báo tương tác thuốc | Kiểm tra thuốc A + B conflict | 🔴 Cao (cần data) |
-| Hồ sơ dị ứng/bệnh nền hiển thị | Member có field nhưng UI chưa show warning | 🟡 Trung bình |
-| Log sức khỏe + timeline | Thêm notes rich cho UsageLog | 🟡 Trung bình |
+| Feature | Mô tả | Trạng thái |
+|---------|-------|-----------|
+| Log sức khỏe + timeline | Thêm notes rich cho UsageLog | ✅ Hoàn thành |
 
 ---
 
@@ -77,8 +99,6 @@
 | AI scan toàn bộ tủ thuốc | Camera quét cả tủ, AI nhận dạng hộp thuốc |
 | AR overlay | Camera hướng vào tủ, hiển thị label AR cho từng hộp |
 | OCR đơn thuốc | Scan toa thuốc PDF/JPG → tự tạo schedule |
-| Health Twin | Gợi ý thuốc thiếu dựa trên thành viên gia đình |
-| Rule-based safety check | Kiểm tra an toàn dùng thuốc (liều, khoảng cách, mg/kg) |
 
 ---
 
@@ -99,4 +119,10 @@
 ### Phase 3 - Advanced ✅
 - [x] Notification preferences respect
 - [x] Health timeline with rich notes
-- [ ] Drug interaction database
+- [x] Drug interaction database
+
+### Phase 4 - Smart Features ✅ (Mới)
+- [x] Health Twin Screen
+- [x] Dose Safety Checker
+- [x] Real-time safety warnings in TakeDoseDialog
+- [x] Member selection in dose logging

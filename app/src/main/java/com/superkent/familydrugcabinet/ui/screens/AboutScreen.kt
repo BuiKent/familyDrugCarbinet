@@ -126,6 +126,44 @@ fun AboutScreen(
                 }
             }
             
+            // Medical Disclaimer
+            BlurredGlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                borderColor = MaterialTheme.colorScheme.error.copy(alpha = 0.5f)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.Warning,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Tuyên bố miễn trừ trách nhiệm",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                    Text(
+                        text = "Thông tin trong ứng dụng chỉ mang tính chất tham khảo. Không thay thế chẩn đoán, điều trị của bác sĩ hoặc dược sĩ. Luôn tham vấn chuyên gia y tế trước khi sử dụng thuốc.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = cardTextColor
+                    )
+                    Text(
+                        text = "Nguồn dữ liệu tham khảo: DrugBank, FDA, MIMS Vietnam.",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+                        color = cardSubTextColor
+                    )
+                }
+            }
+            
             // Features
             BlurredGlassCard(
                 modifier = Modifier.fillMaxWidth()

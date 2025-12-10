@@ -7,6 +7,7 @@ import com.google.gson.reflect.TypeToken
 import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity
 import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity
 import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
+import com.superkent.familydrugcabinet.data.local.entity.EssentialMedicineRuleEntity
 import com.superkent.familydrugcabinet.data.local.entity.MedicineGroupEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
@@ -33,6 +34,7 @@ class DatabaseSeeder(
                 Log.d(tag, "Database already seeded, skipping")
                 // Still check if drug interactions need seeding (added in update)
                 seedDrugInteractionsIfEmpty()
+                seedEssentialMedicineRulesIfEmpty()
                 return@withContext
             }
 
@@ -49,6 +51,9 @@ class DatabaseSeeder(
             
             // Seed drug interactions
             seedDrugInteractions()
+            
+            // Seed essential medicine rules (Health Twin)
+            seedEssentialMedicineRules()
             
             Log.d(tag, "Database seeding complete")
         } catch (e: Exception) {
@@ -126,7 +131,34 @@ class DatabaseSeeder(
             database.cabinetDao().upsert(defaultCabinet)
             Log.d(tag, "Seeded default cabinet")
         } catch (e: Exception) {
-            Log.e(tag, "Error seeding default cabinet", e)
+            Log.d(tag, "Error seeding default cabinet", e)
+        }
+    }
+    
+    private suspend fun seedEssentialMedicineRules() {
+        try {
+            val json = context.assets.open("seed/essential_medicine_rules.json")
+                .bufferedReader()
+                .use { it.readText() }
+
+            val type = object : TypeToken<List<EssentialMedicineRuleEntity>>() {}.type
+            val rules: List<EssentialMedicineRuleEntity> = gson.fromJson(json, type)
+            
+            database.essentialMedicineRuleDao().upsertAll(rules)
+            Log.d(tag, "Seeded ${rules.size} essential medicine rules")
+        } catch (e: Exception) {
+            Log.e(tag, "Error seeding essential medicine rules", e)
+        }
+    }
+    
+    private suspend fun seedEssentialMedicineRulesIfEmpty() {
+        try {
+            val count = database.essentialMedicineRuleDao().getCount()
+            if (count == 0) {
+                seedEssentialMedicineRules()
+            }
+        } catch (e: Exception) {
+            Log.e(tag, "Error checking essential medicine rules", e)
         }
     }
 

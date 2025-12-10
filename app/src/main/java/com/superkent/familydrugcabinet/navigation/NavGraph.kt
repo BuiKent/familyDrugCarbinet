@@ -89,6 +89,9 @@ fun NavGraph(
                 },
                 onCabinetScanClick = {
                     navController.navigate(Screen.CabinetScan.route)
+                },
+                onHealthTwinClick = {
+                    navController.navigate("health_twin")
                 }
             )
         }
@@ -142,6 +145,17 @@ fun NavGraph(
             )
         }
         
+        // Health Twin Screen
+        composable("health_twin") {
+            HealthTwinScreen(
+                onBackClick = { navController.popBackStack() },
+                onAddMedicineClick = {
+                    // Navigate to add medicine
+                    navController.navigate("add_medicine")
+                }
+            )
+        }
+
         // Drug Reference Screen
         composable("drug_reference") {
             DrugReferenceScreen(

@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.superkent.familydrugcabinet.data.local.AppDatabase
 import com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine
 import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
+import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity
 import com.superkent.familydrugcabinet.data.local.entity.MedicineEntity
 import com.superkent.familydrugcabinet.data.local.entity.UsageActionType
 import com.superkent.familydrugcabinet.data.repository.MedicineRepository
@@ -27,6 +28,7 @@ import java.time.format.DateTimeFormatter
 data class MedicineDetailUiState(
     val isLoading: Boolean = true,
     val medicineId: Long = 0,
+    val realMedicineId: Long = 0,
     val name: String = "",
     val brandName: String? = null,
     val form: String = "",
@@ -56,9 +58,14 @@ data class MedicineDetailUiState(
     val specialWarnings: String? = null,
     
     // Safety warnings for family members
+    val members: List<com.superkent.familydrugcabinet.data.local.entity.MemberEntity> = emptyList(),
+    val drugMonograph: DrugMonographEntity? = null,
     val safetyWarnings: List<com.superkent.familydrugcabinet.util.SafetyWarning> = emptyList(),
     val hasHighSeverityWarning: Boolean = false,
     
+    // Drug interactions
+    val drugInteractions: List<DrugInteractionEntity> = emptyList(),
+
     val notFound: Boolean = false
 )
 
@@ -128,10 +135,20 @@ class MedicineDetailViewModel(
                         allWarnings.addAll(memberWarnings)
                     }
                 }
+
+                // Determine members list for UI
+                val uiMembers = if (item.inventory.ownerMemberId != null) {
+                    val owner = database.memberDao().getMember(item.inventory.ownerMemberId).firstOrNull()
+                    if (owner != null) listOf(owner) else emptyList()
+                } else {
+                    database.memberDao().getAllMembers().firstOrNull() ?: emptyList()
+                }
                 
                 _uiState.update { state ->
                     state.copy(
                         isLoading = false,
+                        medicineId = inventoryId, // Inventory ID
+                        realMedicineId = item.inventory.medicineId, // Medicine ID
                         name = item.medicineName,
                         brandName = medicine?.brandName,
                         form = item.form,
@@ -155,18 +172,77 @@ class MedicineDetailViewModel(
                         commonSideEffects = monograph?.commonSideEffects,
                         specialWarnings = monograph?.specialWarnings,
                         safetyWarnings = allWarnings.distinctBy { it.message },
-                        hasHighSeverityWarning = com.superkent.familydrugcabinet.util.AllergyWarningHelper.hasHighSeverityWarning(allWarnings)
+                        hasHighSeverityWarning = com.superkent.familydrugcabinet.util.AllergyWarningHelper.hasHighSeverityWarning(allWarnings),
+                        members = uiMembers,
+                        drugMonograph = monograph,
+                        drugInteractions = emptyList() // Will be updated asynchronously if needed
                     )
+                }
+
+                // Check for drug interactions if active ingredient exists
+                monograph?.activeIngredient?.let { currentIngredient ->
+                    launch {
+                        try {
+                            val allItems = database.inventoryDao().getAllInventoryWithMedicine().first()
+                            val otherIngredients = allItems
+                                .filter { it.inventory.medicineId != item.inventory.medicineId }
+                                .mapNotNull { it.activeIngredient }
+                                .distinct()
+                            
+                            if (otherIngredients.isNotEmpty()) {
+                                val allIngredientsToCheck = (otherIngredients + currentIngredient).distinct()
+                                val foundInteractions = com.superkent.familydrugcabinet.util.DrugInteractionHelper.checkInteractions(
+                                    allIngredientsToCheck,
+                                    database.drugInteractionDao()
+                                )
+                                // Filter for interactions involving CURRENT medicine
+                                val relevantInteractions = foundInteractions.filter { 
+                                    it.drugA.equals(currentIngredient, ignoreCase = true) || 
+                                    it.drugB.equals(currentIngredient, ignoreCase = true)
+                                }
+                                
+                                if (relevantInteractions.isNotEmpty()) {
+                                    _uiState.update { it.copy(drugInteractions = relevantInteractions) }
+                                }
+                            }
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
+                    }
                 }
             }
         }
     }
 
-    fun logUsageDose(amount: Float, notes: String? = null) {
+    suspend fun checkDoseSafety(memberId: Long?, amount: Float): com.superkent.familydrugcabinet.util.DoseSafetyChecker.SafetyCheckResult {
+        val member = memberId?.let { id -> uiState.value.members.find { it.id == id } }
+        val monograph = uiState.value.drugMonograph
+        // If monograph missing, returns empty result (safe)
+        
+        val logs = if (memberId != null) {
+            val since = java.time.LocalDateTime.now().minusHours(24)
+            repository.getMemberLogsForMedicine(
+                medicineId = uiState.value.realMedicineId,
+                memberId = memberId,
+                since = since
+            )
+        } else {
+            emptyList()
+        }
+        
+        return com.superkent.familydrugcabinet.util.DoseSafetyChecker.checkDoseSafety(
+            member, monograph, amount, logs
+        )
+    }
+
+    fun logUsageDose(amount: Float, memberId: Long?, notes: String? = null) {
         viewModelScope.launch {
+            val realMedicineId = uiState.value.realMedicineId
+            if (realMedicineId == 0L) return@launch
+
             repository.logUsage(
-                medicineId = inventoryId,
-                memberId = null,
+                medicineId = realMedicineId,
+                memberId = memberId,
                 action = UsageActionType.TOOK_DOSE,
                 amount = -amount,
                 unit = _uiState.value.unit,
@@ -181,8 +257,11 @@ class MedicineDetailViewModel(
     
     fun addStock(amount: Float) {
         viewModelScope.launch {
+            val realMedicineId = uiState.value.realMedicineId
+            val medIdToLog = if (realMedicineId > 0) realMedicineId else inventoryId // Fallback if 0 for some reason
+
             repository.logUsage(
-                medicineId = inventoryId,
+                medicineId = medIdToLog,
                 memberId = null,
                 action = UsageActionType.ADDED_STOCK,
                 amount = amount,

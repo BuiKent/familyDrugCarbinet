@@ -57,6 +57,7 @@ interface MedicineRepository {
         unit: String?,
         note: String?
     )
+    suspend fun getMemberLogsForMedicine(medicineId: Long, memberId: Long, since: LocalDateTime): List<UsageLogEntity>
 }
 
 /**
@@ -191,5 +192,13 @@ class MedicineRepositoryImpl(
                 notes = note
             )
         )
+    }
+
+    override suspend fun getMemberLogsForMedicine(
+        medicineId: Long, 
+        memberId: Long, 
+        since: LocalDateTime
+    ): List<UsageLogEntity> {
+        return usageLogDao.getMemberLogsForMedicine(medicineId, memberId, since.toString())
     }
 }

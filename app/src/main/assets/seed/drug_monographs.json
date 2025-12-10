@@ -6,7 +6,13 @@
         "safetySummary": "Không dùng quá liều khuyến cáo ghi trên nhãn. Thận trọng nếu có bệnh gan, uống nhiều rượu hoặc đang dùng thuốc khác cũng chứa paracetamol.",
         "commonSideEffects": "Buồn nôn, khó chịu nhẹ vùng thượng vị; hiếm gặp phát ban dị ứng.",
         "specialWarnings": "Quá liều có thể gây tổn thương gan nặng. Không tự dùng kéo dài trên 3–5 ngày liên tục nếu không có chỉ định bác sĩ.",
-        "tags": "Sốt;Đau đầu;Đau cơ"
+        "tags": "Sốt;Đau đầu;Đau cơ",
+        "maxSingleDoseMg": 1000,
+        "maxDailyDoseMg": 4000,
+        "minIntervalHours": 4,
+        "childMaxMgPerKg": 15,
+        "childMaxDailyMgPerKg": 60,
+        "elderlyMaxDailyMg": 3000
     },
     {
         "activeIngredient": "Ibuprofen",
@@ -15,7 +21,13 @@
         "safetySummary": "Nên uống sau ăn. Thận trọng ở người có tiền sử loét dạ dày – tá tràng, bệnh tim mạch, suy thận.",
         "commonSideEffects": "Đầy bụng, ợ nóng, đau thượng vị; nhức đầu, chóng mặt nhẹ.",
         "specialWarnings": "Không lạm dụng ở người cao tuổi hoặc có bệnh lý tim mạch, thận. Tránh dùng đồng thời với nhiều NSAID khác.",
-        "tags": "Đau khớp;Đau cơ;Đau răng"
+        "tags": "Đau khớp;Đau cơ;Đau răng",
+        "maxSingleDoseMg": 400,
+        "maxDailyDoseMg": 1200,
+        "minIntervalHours": 6,
+        "childMaxMgPerKg": 10,
+        "childMaxDailyMgPerKg": 40,
+        "elderlyMaxDailyMg": 800
     },
     {
         "activeIngredient": "Loperamide",
