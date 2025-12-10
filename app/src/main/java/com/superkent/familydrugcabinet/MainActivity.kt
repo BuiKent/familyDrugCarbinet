@@ -28,6 +28,8 @@ import com.superkent.familydrugcabinet.ads.AdManager
 import com.superkent.familydrugcabinet.ads.InterstitialAdManager
 import com.superkent.familydrugcabinet.data.AppUsageTracker
 import com.superkent.familydrugcabinet.data.SettingsStore
+import com.superkent.familydrugcabinet.notification.ReminderNotificationHelper
+import com.superkent.familydrugcabinet.notification.ReminderWorker
 import com.superkent.familydrugcabinet.navigation.NavGraph
 import com.superkent.familydrugcabinet.navigation.Screen
 import com.superkent.familydrugcabinet.ui.components.BottomNavigationBar
@@ -64,10 +66,15 @@ class MainActivity : AppCompatActivity() {
         // Initialize InterstitialAdManager
         InterstitialAdManager.initialize(application)
         
-        // Increment app launch count
         lifecycleScope.launch {
             AppUsageTracker.getInstance(applicationContext).incrementAppLaunchCount()
         }
+        
+        // Initialize notification channel
+        ReminderNotificationHelper.createNotificationChannel(this)
+        
+        // Schedule reminder worker
+        ReminderWorker.schedule(this)
         
         enableEdgeToEdge()
         setContent {

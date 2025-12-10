@@ -37,6 +37,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        
+        <!-- Reminder Action Receiver -->
+        <receiver
+            android:name=".notification.ReminderActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.superkent.familydrugcabinet.DOSE_TAKEN" />
+                <action android:name="com.superkent.familydrugcabinet.SKIP_DOSE" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

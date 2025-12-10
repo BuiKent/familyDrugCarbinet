@@ -116,6 +116,9 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     
+    // WorkManager
+    implementation(libs.androidx.work.runtime.ktx)
+    
     // Gson for JSON parsing
     implementation("com.google.code.gson:gson:2.10.1")
     
