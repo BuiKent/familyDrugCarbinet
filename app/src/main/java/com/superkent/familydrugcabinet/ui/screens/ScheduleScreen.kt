@@ -21,6 +21,8 @@ import com.superkent.familydrugcabinet.data.local.entity.ScheduleStatus
 import com.superkent.familydrugcabinet.ui.cabinet.ScheduleViewModel
 import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -46,7 +48,7 @@ fun ScheduleScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Lịch dùng thuốc",
+                        text = stringResource(R.string.schedule_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -65,7 +67,7 @@ fun ScheduleScreen(
                 modifier = Modifier.padding(bottom = 140.dp),
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.Filled.Add, contentDescription = "Thêm lịch uống thuốc")
+                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.schedule_add))
             }
         }
     ) { paddingValues ->
@@ -89,13 +91,13 @@ fun ScheduleScreen(
                               else Color.Black.copy(alpha = 0.2f)
                     )
                     Text(
-                        text = "Chưa có lịch dùng thuốc",
+                        text = stringResource(R.string.schedule_empty_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                                else Color.Black.copy(alpha = 0.5f)
                     )
                     Text(
-                        text = "Tạo lịch để nhận nhắc nhở uống thuốc đúng giờ",
+                        text = stringResource(R.string.schedule_empty_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (isDarkTheme) Color.White.copy(alpha = 0.4f)
                                else Color.Black.copy(alpha = 0.3f)
@@ -103,7 +105,7 @@ fun ScheduleScreen(
                     OutlinedButton(onClick = onAddScheduleClick) {
                         Icon(Icons.Filled.Add, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Tạo lịch đầu tiên")
+                        Text(stringResource(R.string.schedule_create_first))
                     }
                 }
             }
@@ -124,7 +126,7 @@ fun ScheduleScreen(
                 if (activeSchedules.isNotEmpty()) {
                     item {
                         Text(
-                            text = "Đang dùng (${activeSchedules.size})",
+                            text = stringResource(R.string.schedule_active, activeSchedules.size),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = if (isDarkTheme) Color.White else Color.Black
@@ -154,7 +156,7 @@ fun ScheduleScreen(
                     item {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Đã kết thúc (${otherSchedules.size})",
+                            text = stringResource(R.string.schedule_completed, otherSchedules.size),
                             style = MaterialTheme.typography.titleMedium,
                             color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                                    else Color.Black.copy(alpha = 0.5f)
@@ -237,7 +239,7 @@ private fun ScheduleCard(
                     )
                     if (memberName != null) {
                         Text(
-                            text = "Cho: $memberName",
+                            text = stringResource(R.string.schedule_for, memberName),
                             style = MaterialTheme.typography.bodySmall,
                             color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                                    else Color.Black.copy(alpha = 0.5f)
@@ -247,10 +249,10 @@ private fun ScheduleCard(
                 
                 // Status chip
                 val (statusColor, statusText) = when (status) {
-                    ScheduleStatus.ACTIVE -> Pair(Color(0xFF22C55E), "Đang dùng")
-                    ScheduleStatus.PAUSED -> Pair(Color(0xFFF59E0B), "Tạm dừng")
-                    ScheduleStatus.COMPLETED -> Pair(Color(0xFF3B82F6), "Hoàn thành")
-                    ScheduleStatus.CANCELLED -> Pair(Color(0xFFEF4444), "Đã hủy")
+                    ScheduleStatus.ACTIVE -> Pair(Color(0xFF22C55E), stringResource(R.string.schedule_status_active))
+                    ScheduleStatus.PAUSED -> Pair(Color(0xFFF59E0B), stringResource(R.string.schedule_status_paused))
+                    ScheduleStatus.COMPLETED -> Pair(Color(0xFF3B82F6), stringResource(R.string.schedule_status_completed))
+                    ScheduleStatus.CANCELLED -> Pair(Color(0xFFEF4444), stringResource(R.string.schedule_status_cancelled))
                 }
                 AssistChip(
                     onClick = {},
@@ -290,7 +292,7 @@ private fun ScheduleCard(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "${timesPerDay}x/ngày",
+                        text = stringResource(R.string.schedule_times_day, timesPerDay),
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (isDarkTheme) Color.White else Color.Black
                     )
@@ -323,7 +325,7 @@ private fun ScheduleCard(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Ngày ${daysPassed + 1}/$totalDays",
+                            text = stringResource(R.string.schedule_day_progress, daysPassed + 1, totalDays),
                             style = MaterialTheme.typography.labelSmall,
                             color = if (isDarkTheme) Color.White.copy(alpha = 0.5f)
                                    else Color.Black.copy(alpha = 0.4f)
@@ -361,7 +363,7 @@ private fun ScheduleCard(
                 ) {
                     Icon(Icons.Rounded.Check, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Đã uống thuốc")
+                    Text(stringResource(R.string.schedule_mark_taken))
                 }
             }
         }

@@ -211,6 +211,40 @@
     <string name="add_owner_label">Medicine for whom? (optional)</string>
     <string name="add_owner_family">Family</string>
     <string name="dialog_ok">OK</string>
+    
+    <!-- EditMedicineScreen -->
+    <string name="edit_title">Edit medicine</string>
+    <string name="edit_back">Back</string>
+    <string name="edit_delete">Delete</string>
+    <string name="edit_not_found">Medicine not found</string>
+    <string name="edit_medicine_name">Medicine name</string>
+    <string name="edit_quantity">Quantity</string>
+    <string name="edit_expiry">Expiry date</string>
+    <string name="edit_location">Storage location</string>
+    <string name="edit_location_placeholder">Example: Top cabinet shelf</string>
+    <string name="edit_save">Save changes</string>
+    <string name="edit_delete_title">Delete medicine?</string>
+    <string name="edit_delete_message">Are you sure you want to delete \"%1$s\" from your cabinet?</string>
+    <string name="edit_delete_confirm">Delete</string>
+    
+    <!-- ScheduleScreen -->
+    <string name="schedule_title">Medication schedule</string>
+    <string name="schedule_add">Add schedule</string>
+    <string name="schedule_empty_title">No medication schedules</string>
+    <string name="schedule_empty_desc">Create a schedule to receive medication reminders on time</string>
+    <string name="schedule_create_first">Create first schedule</string>
+    <string name="schedule_active">Active (%1$d)</string>
+    <string name="schedule_completed">Completed (%1$d)</string>
+    <string name="schedule_for">For: %1$s</string>
+    <string name="schedule_times_day">%1$dx/day</string>
+    <string name="schedule_day_progress">Day %1$d/%2$d</string>
+    <string name="schedule_mark_taken">Mark as taken</string>
+    <string name="schedule_status_active">Active</string>
+    <string name="schedule_status_paused">Paused</string>
+    <string name="schedule_status_completed">Completed</string>
+    <string name="schedule_status_cancelled">Cancelled</string>
 </resources>
+
+
 
 

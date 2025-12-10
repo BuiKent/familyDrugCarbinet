@@ -202,6 +202,40 @@
     <string name="add_owner_label">Thuốc của ai? (không bắt buộc)</string>
     <string name="add_owner_family">Cả nhà</string>
     <string name="dialog_ok">OK</string>
+    
+    <!-- EditMedicineScreen -->
+    <string name="edit_title">Chỉnh sửa thuốc</string>
+    <string name="edit_back">Quay lại</string>
+    <string name="edit_delete">Xóa</string>
+    <string name="edit_not_found">Không tìm thấy thuốc</string>
+    <string name="edit_medicine_name">Tên thuốc</string>
+    <string name="edit_quantity">Số lượng</string>
+    <string name="edit_expiry">Hạn sử dụng</string>
+    <string name="edit_location">Vị trí lưu trữ</string>
+    <string name="edit_location_placeholder">Ví dụ: Ngăn tủ phía trên</string>
+    <string name="edit_save">Lưu thay đổi</string>
+    <string name="edit_delete_title">Xóa thuốc?</string>
+    <string name="edit_delete_message">Bạn có chắc muốn xóa \"%1$s\" khỏi tủ thuốc?</string>
+    <string name="edit_delete_confirm">Xóa</string>
+    
+    <!-- ScheduleScreen -->
+    <string name="schedule_title">Lịch dùng thuốc</string>
+    <string name="schedule_add">Thêm lịch uống thuốc</string>
+    <string name="schedule_empty_title">Chưa có lịch dùng thuốc</string>
+    <string name="schedule_empty_desc">Tạo lịch để nhận nhắc nhở uống thuốc đúng giờ</string>
+    <string name="schedule_create_first">Tạo lịch đầu tiên</string>
+    <string name="schedule_active">Đang dùng (%1$d)</string>
+    <string name="schedule_completed">Đã kết thúc (%1$d)</string>
+    <string name="schedule_for">Cho: %1$s</string>
+    <string name="schedule_times_day">%1$dx/ngày</string>
+    <string name="schedule_day_progress">Ngày %1$d/%2$d</string>
+    <string name="schedule_mark_taken">Đã uống thuốc</string>
+    <string name="schedule_status_active">Đang dùng</string>
+    <string name="schedule_status_paused">Tạm dừng</string>
+    <string name="schedule_status_completed">Hoàn thành</string>
+    <string name="schedule_status_cancelled">Đã hủy</string>
 </resources>
+
+
 
 

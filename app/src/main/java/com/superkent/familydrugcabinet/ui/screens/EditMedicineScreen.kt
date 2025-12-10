@@ -25,6 +25,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.superkent.familydrugcabinet.data.local.AppDatabase
 import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -172,7 +174,7 @@ fun EditMedicineScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Chỉnh sửa thuốc",
+                        text = stringResource(R.string.edit_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -182,7 +184,7 @@ fun EditMedicineScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.edit_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -191,7 +193,7 @@ fun EditMedicineScreen(
                     IconButton(onClick = { showDeleteConfirm = true }) {
                         Icon(
                             imageVector = Icons.Rounded.Delete,
-                            contentDescription = "Xóa",
+                            contentDescription = stringResource(R.string.edit_delete),
                             tint = Color(0xFFEF4444)
                         )
                     }
@@ -216,7 +218,7 @@ fun EditMedicineScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Không tìm thấy thuốc", color = Color.Gray)
+                    Text(stringResource(R.string.edit_not_found), color = Color.Gray)
                 }
             }
             else -> {
@@ -232,7 +234,7 @@ fun EditMedicineScreen(
                     BlurredGlassCard(modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = "Tên thuốc",
+                                text = stringResource(R.string.edit_medicine_name),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = Color.Gray
                             )
@@ -256,7 +258,7 @@ fun EditMedicineScreen(
                     OutlinedTextField(
                         value = uiState.quantity,
                         onValueChange = { viewModel.updateQuantity(it) },
-                        label = { Text("Số lượng") },
+                        label = { Text(stringResource(R.string.edit_quantity)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth(),
                         trailingIcon = {
@@ -272,7 +274,7 @@ fun EditMedicineScreen(
                     OutlinedTextField(
                         value = uiState.expiryDate?.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) ?: "",
                         onValueChange = {},
-                        label = { Text("Hạn sử dụng") },
+                        label = { Text(stringResource(R.string.edit_expiry)) },
                         modifier = Modifier.fillMaxWidth(),
                         readOnly = true,
                         trailingIcon = {
@@ -286,9 +288,9 @@ fun EditMedicineScreen(
                     OutlinedTextField(
                         value = uiState.locationNote,
                         onValueChange = { viewModel.updateLocationNote(it) },
-                        label = { Text("Vị trí lưu trữ") },
+                        label = { Text(stringResource(R.string.edit_location)) },
                         modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("Ví dụ: Ngăn tủ phía trên") }
+                        placeholder = { Text(stringResource(R.string.edit_location_placeholder)) }
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -309,7 +311,7 @@ fun EditMedicineScreen(
                         } else {
                             Icon(Icons.Rounded.Save, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Lưu thay đổi")
+                            Text(stringResource(R.string.edit_save))
                         }
                     }
 
@@ -330,8 +332,8 @@ fun EditMedicineScreen(
                     tint = Color(0xFFEF4444)
                 )
             },
-            title = { Text("Xóa thuốc?") },
-            text = { Text("Bạn có chắc muốn xóa \"${uiState.medicineName}\" khỏi tủ thuốc?") },
+            title = { Text(stringResource(R.string.edit_delete_title)) },
+            text = { Text(stringResource(R.string.edit_delete_message, uiState.medicineName)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -340,12 +342,12 @@ fun EditMedicineScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444))
                 ) {
-                    Text("Xóa")
+                    Text(stringResource(R.string.edit_delete_confirm))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) {
-                    Text("Hủy")
+                    Text(stringResource(R.string.dialog_cancel))
                 }
             }
         )
@@ -371,7 +373,7 @@ fun EditMedicineScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Hủy")
+                    Text(stringResource(R.string.dialog_cancel))
                 }
             }
         ) {
