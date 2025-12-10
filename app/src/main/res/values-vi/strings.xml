@@ -303,7 +303,37 @@
     <string name="group_stats_total">Tổng số</string>
     <string name="group_stats_expiring">Sắp hết hạn</string>
     <string name="group_stats_expired">Đã hết hạn</string>
+    
+    <!-- AddScheduleScreen -->
+    <string name="add_schedule_step_medicine">Chọn thuốc</string>
+    <string name="add_schedule_step_dosage">Liều lượng &amp; tần suất</string>
+    <string name="add_schedule_step_duration">Thời gian dùng</string>
+    <string name="add_schedule_back">Quay lại</string>
+    <string name="add_schedule_step_indicator">Bước %1$d/3</string>
+    <string name="add_schedule_no_medicine">Chưa có thuốc trong tủ</string>
+    <string name="add_schedule_add_first">Thêm thuốc vào tủ trước khi tạo lịch</string>
+    <string name="add_schedule_remaining">%1$s • %2$d %3$s còn</string>
+    <string name="add_schedule_dosage_label">Liều mỗi lần</string>
+    <string name="add_schedule_quantity">Số lượng</string>
+    <string name="add_schedule_unit">Đơn vị</string>
+    <string name="add_schedule_times_day">Số lần mỗi ngày</string>
+    <string name="add_schedule_reminder_times">Giờ nhắc nhở</string>
+    <string name="add_schedule_time_n">Lần %1$d:</string>
+    <string name="add_schedule_member">Cho ai?</string>
+    <string name="add_schedule_family">Cả nhà</string>
+    <string name="add_schedule_duration_label">Thời gian dùng thuốc</string>
+    <string name="add_schedule_ongoing">Dùng liên tục</string>
+    <string name="add_schedule_limited">Có thời hạn</string>
+    <string name="add_schedule_days_count">Số ngày dùng</string>
+    <string name="add_schedule_n_days">%1$d ngày</string>
+    <string name="add_schedule_days_input">Hoặc nhập số ngày</string>
+    <string name="add_schedule_subtract_title">Tự động trừ số lượng trong tủ</string>
+    <string name="add_schedule_subtract_desc">Khi đánh dấu đã uống, số lượng thuốc sẽ tự động giảm</string>
+    <string name="add_schedule_notes">Ghi chú (không bắt buộc)</string>
+    <string name="add_schedule_create">Tạo lịch uống thuốc</string>
+    <string name="add_schedule_continue">Tiếp tục</string>
 </resources>
+
 
 
 

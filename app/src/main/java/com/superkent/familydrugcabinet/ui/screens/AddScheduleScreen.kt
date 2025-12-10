@@ -22,6 +22,8 @@ import com.superkent.familydrugcabinet.ui.cabinet.AddScheduleViewModel
 import com.superkent.familydrugcabinet.ui.cabinet.AddScheduleStep
 import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
+import androidx.compose.ui.res.stringResource
+import com.superkent.familydrugcabinet.R
 
 /**
  * Add Schedule Screen - 3-step wizard to create medication schedule
@@ -51,7 +53,11 @@ fun AddScheduleScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = getStepTitle(uiState.currentStep),
+                        text = when (uiState.currentStep) {
+                            AddScheduleStep.SELECT_MEDICINE -> stringResource(R.string.add_schedule_step_medicine)
+                            AddScheduleStep.DOSAGE_FREQUENCY -> stringResource(R.string.add_schedule_step_dosage)
+                            AddScheduleStep.DURATION -> stringResource(R.string.add_schedule_step_duration)
+                        },
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -69,7 +75,7 @@ fun AddScheduleScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Quay lại",
+                            contentDescription = stringResource(R.string.add_schedule_back),
                             tint = if (isDarkTheme) Color.White else Color.Black
                         )
                     }
@@ -107,7 +113,7 @@ fun AddScheduleScreen(
 
             // Step indicator text
             Text(
-                text = "Bước ${uiState.currentStep.ordinal + 1}/3",
+                text = stringResource(R.string.add_schedule_step_indicator, uiState.currentStep.ordinal + 1),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                        else Color.Black.copy(alpha = 0.5f)
@@ -174,7 +180,7 @@ fun AddScheduleScreen(
                 } else {
                     Text(
                         text = if (uiState.currentStep == AddScheduleStep.DURATION)
-                            "Tạo lịch uống thuốc" else "Tiếp tục",
+                            stringResource(R.string.add_schedule_create) else stringResource(R.string.add_schedule_continue),
                         modifier = Modifier.padding(vertical = 4.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -187,14 +193,6 @@ fun AddScheduleScreen(
                 }
             }
         }
-    }
-}
-
-private fun getStepTitle(step: AddScheduleStep): String {
-    return when (step) {
-        AddScheduleStep.SELECT_MEDICINE -> "Chọn thuốc"
-        AddScheduleStep.DOSAGE_FREQUENCY -> "Liều lượng & tần suất"
-        AddScheduleStep.DURATION -> "Thời gian dùng"
     }
 }
 

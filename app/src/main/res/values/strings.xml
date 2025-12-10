@@ -312,7 +312,37 @@
     <string name="group_stats_total">Total</string>
     <string name="group_stats_expiring">Expiring soon</string>
     <string name="group_stats_expired">Expired</string>
+    
+    <!-- AddScheduleScreen -->
+    <string name="add_schedule_step_medicine">Select medicine</string>
+    <string name="add_schedule_step_dosage">Dosage &amp; frequency</string>
+    <string name="add_schedule_step_duration">Duration</string>
+    <string name="add_schedule_back">Back</string>
+    <string name="add_schedule_step_indicator">Step %1$d/3</string>
+    <string name="add_schedule_no_medicine">No medicine in cabinet</string>
+    <string name="add_schedule_add_first">Add medicine to cabinet before creating schedule</string>
+    <string name="add_schedule_remaining">%1$s • %2$d %3$s left</string>
+    <string name="add_schedule_dosage_label">Dose per time</string>
+    <string name="add_schedule_quantity">Quantity</string>
+    <string name="add_schedule_unit">Unit</string>
+    <string name="add_schedule_times_day">Times per day</string>
+    <string name="add_schedule_reminder_times">Reminder times</string>
+    <string name="add_schedule_time_n">Time %1$d:</string>
+    <string name="add_schedule_member">For whom?</string>
+    <string name="add_schedule_family">Family</string>
+    <string name="add_schedule_duration_label">Medication duration</string>
+    <string name="add_schedule_ongoing">Continuous</string>
+    <string name="add_schedule_limited">Limited time</string>
+    <string name="add_schedule_days_count">Number of days</string>
+    <string name="add_schedule_n_days">%1$d days</string>
+    <string name="add_schedule_days_input">Or enter days</string>
+    <string name="add_schedule_subtract_title">Auto subtract from cabinet</string>
+    <string name="add_schedule_subtract_desc">When marked as taken, medicine quantity will auto decrease</string>
+    <string name="add_schedule_notes">Notes (optional)</string>
+    <string name="add_schedule_create">Create medication schedule</string>
+    <string name="add_schedule_continue">Continue</string>
 </resources>
+
 
 
 
