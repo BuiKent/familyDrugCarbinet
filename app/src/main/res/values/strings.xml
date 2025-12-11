@@ -412,6 +412,49 @@
     <string name="scanner_rescan">Rescan</string>
     <string name="scanner_use">Use</string>
     
+    <!-- Phase 9: Enhanced Scanner -->
+    <string name="scanner_title_prescription">Scan Prescription</string>
+    <string name="scanner_hint_prescription">Place entire prescription in frame, ensure good lighting</string>
+    <string name="scanner_hint_label">Position medicine label in frame</string>
+    <string name="scanner_mode_prescription">📋 Prescription</string>
+    <string name="scanner_mode_label">🏷️ Label (Beta)</string>
+    <string name="scanner_flash_off">Flash Off</string>
+    <string name="scanner_flash_on">Flash On</string>
+    <string name="scanner_flash_auto">Flash Auto</string>
+    <string name="scanner_gallery">Gallery</string>
+    <string name="scanner_capture">Capture</string>
+    <string name="scanner_add_page">+ Add another page</string>
+    <string name="scanner_continue_reading">Continue reading</string>
+    <string name="scanner_pages_count">%1$d page(s) scanned</string>
+    <string name="scanner_privacy_notice">Your prescription data is stored locally on your device only</string>
+    <string name="scanner_permission_explain">The app needs camera access to scan prescriptions. We do not record video or save images without your consent.</string>
+    <string name="scanner_no_text">No text detected in image</string>
+    <string name="scanner_blurry_image">Image appears blurry. Would you like to retake?</string>
+    <string name="scanner_low_confidence">Low confidence scan. Please review carefully.</string>
+    <string name="scanner_partial_image">Image may not contain entire prescription</string>
+    
+    <!-- Prescription Review Screen -->
+    <string name="review_title">Review Prescription</string>
+    <string name="review_prescription_info">Prescription Info</string>
+    <string name="review_doctor">Doctor: %1$s</string>
+    <string name="review_clinic">Clinic: %1$s</string>
+    <string name="review_date">Date: %1$s</string>
+    <string name="review_patient">Patient: %1$s</string>
+    <string name="review_diagnosis">Diagnosis: %1$s</string>
+    <string name="review_medications">Medications (%1$d)</string>
+    <string name="review_confidence">Confidence: %1$d%%</string>
+    <string name="review_confidence_high">High confidence</string>
+    <string name="review_confidence_medium">Medium - please verify</string>
+    <string name="review_confidence_low">Low - needs review</string>
+    <string name="review_edit">Edit</string>
+    <string name="review_delete">Delete</string>
+    <string name="review_add_medicine">+ Add missed medicine</string>
+    <string name="review_save_all">Save All to Cabinet</string>
+    <string name="review_retake">Retake Photo</string>
+    <string name="review_dosage">%1$s, %2$s</string>
+    <string name="review_duration">for %1$s</string>
+    <string name="review_instructions">Note: %1$s</string>
+    
     <!-- DrugMonographDetailScreen -->
     <string name="monograph_default_title">Drug details</string>
     <string name="monograph_back">Back</string>

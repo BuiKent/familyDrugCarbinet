@@ -403,6 +403,49 @@
     <string name="scanner_rescan">Quét lại</string>
     <string name="scanner_use">Sử dụng</string>
     
+    <!-- Phase 9: Enhanced Scanner -->
+    <string name="scanner_title_prescription">Quét Đơn Thuốc</string>
+    <string name="scanner_hint_prescription">Đặt toàn bộ đơn thuốc vào khung, đảm bảo đủ sáng</string>
+    <string name="scanner_hint_label">Đưa nhãn thuốc vào khung</string>
+    <string name="scanner_mode_prescription">📋 Đơn thuốc</string>
+    <string name="scanner_mode_label">🏷️ Nhãn thuốc (Beta)</string>
+    <string name="scanner_flash_off">Tắt đèn</string>
+    <string name="scanner_flash_on">Bật đèn</string>
+    <string name="scanner_flash_auto">Tự động</string>
+    <string name="scanner_gallery">Thư viện</string>
+    <string name="scanner_capture">Chụp</string>
+    <string name="scanner_add_page">+ Thêm trang nữa</string>
+    <string name="scanner_continue_reading">Tiếp tục đọc</string>
+    <string name="scanner_pages_count">Đã quét %1$d trang</string>
+    <string name="scanner_privacy_notice">Dữ liệu đơn thuốc chỉ lưu trên máy của bạn</string>
+    <string name="scanner_permission_explain">Ứng dụng cần quyền camera để quét đơn thuốc. Chúng tôi không quay video hay lưu hình khi chưa có sự đồng ý.</string>
+    <string name="scanner_no_text">Không phát hiện chữ trong ảnh</string>
+    <string name="scanner_blurry_image">Ảnh hơi mờ. Bạn có muốn chụp lại không?</string>
+    <string name="scanner_low_confidence">Độ tin cậy thấp. Vui lòng kiểm tra kỹ.</string>
+    <string name="scanner_partial_image">Ảnh có thể chưa chứa đủ đơn thuốc</string>
+    
+    <!-- Prescription Review Screen -->
+    <string name="review_title">Xem lại Đơn Thuốc</string>
+    <string name="review_prescription_info">Thông tin đơn thuốc</string>
+    <string name="review_doctor">Bác sĩ: %1$s</string>
+    <string name="review_clinic">Phòng khám: %1$s</string>
+    <string name="review_date">Ngày: %1$s</string>
+    <string name="review_patient">Bệnh nhân: %1$s</string>
+    <string name="review_diagnosis">Chẩn đoán: %1$s</string>
+    <string name="review_medications">Thuốc (%1$d)</string>
+    <string name="review_confidence">Độ tin cậy: %1$d%%</string>
+    <string name="review_confidence_high">Độ tin cậy cao</string>
+    <string name="review_confidence_medium">Trung bình - cần kiểm tra</string>
+    <string name="review_confidence_low">Thấp - cần xem lại</string>
+    <string name="review_edit">Sửa</string>
+    <string name="review_delete">Xóa</string>
+    <string name="review_add_medicine">+ Thêm thuốc bị sót</string>
+    <string name="review_save_all">Lưu tất cả vào tủ</string>
+    <string name="review_retake">Chụp lại</string>
+    <string name="review_dosage">%1$s, %2$s</string>
+    <string name="review_duration">trong %1$s</string>
+    <string name="review_instructions">Ghi chú: %1$s</string>
+    
     <!-- DrugMonographDetailScreen -->
     <string name="monograph_default_title">Chi tiết thuốc</string>
     <string name="monograph_back">Quay lại</string>

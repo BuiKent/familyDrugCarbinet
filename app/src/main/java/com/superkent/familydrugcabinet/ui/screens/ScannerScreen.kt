@@ -50,6 +50,21 @@ data class ScannedMedicineInfo(
 )
 
 /**
+ * Flash mode for camera
+ */
+enum class FlashMode {
+    OFF, ON, AUTO
+}
+
+/**
+ * Prescription scan mode
+ */
+enum class PrescriptionScanMode {
+    PRESCRIPTION, // For prescription papers (default)
+    LABEL         // For medicine label/box (beta)
+}
+
+/**
  * Scanner Screen - CameraX with ML Kit barcode/OCR
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -62,8 +77,10 @@ fun ScannerScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val isDarkTheme = isSystemInDarkTheme()
     
-    // Scanner mode: Barcode or OCR
+    // Scanner mode: Prescription or Label
+    var prescriptionMode by remember { mutableStateOf(PrescriptionScanMode.PRESCRIPTION) }
     var scanMode by remember { mutableStateOf(ScanMode.OCR) }
+    var flashMode by remember { mutableStateOf(FlashMode.OFF) }
     
     // Scanned data
     var scannedInfo by remember { mutableStateOf<ScannedMedicineInfo?>(null) }
@@ -92,11 +109,13 @@ fun ScannerScreen(
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
-        // TopBar
+        // TopBar with flash and gallery actions
         TopAppBar(
             title = {
                 Text(
-                    text = stringResource(R.string.scanner_title),
+                    text = if (prescriptionMode == PrescriptionScanMode.PRESCRIPTION)
+                        stringResource(R.string.scanner_title_prescription)
+                    else stringResource(R.string.scanner_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = if (isDarkTheme) Color.White else Color.Black
@@ -107,6 +126,39 @@ fun ScannerScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.scanner_back),
+                        tint = if (isDarkTheme) Color.White else Color.Black
+                    )
+                }
+            },
+            actions = {
+                // Flash toggle
+                IconButton(onClick = {
+                    flashMode = when (flashMode) {
+                        FlashMode.OFF -> FlashMode.ON
+                        FlashMode.ON -> FlashMode.AUTO
+                        FlashMode.AUTO -> FlashMode.OFF
+                    }
+                }) {
+                    Icon(
+                        imageVector = when (flashMode) {
+                            FlashMode.OFF -> Icons.Rounded.FlashOff
+                            FlashMode.ON -> Icons.Rounded.FlashOn
+                            FlashMode.AUTO -> Icons.Rounded.FlashAuto
+                        },
+                        contentDescription = when (flashMode) {
+                            FlashMode.OFF -> stringResource(R.string.scanner_flash_off)
+                            FlashMode.ON -> stringResource(R.string.scanner_flash_on)
+                            FlashMode.AUTO -> stringResource(R.string.scanner_flash_auto)
+                        },
+                        tint = if (flashMode == FlashMode.ON) MaterialTheme.colorScheme.primary
+                               else if (isDarkTheme) Color.White else Color.Black
+                    )
+                }
+                // Gallery import
+                IconButton(onClick = { /* TODO: Image picker */ }) {
+                    Icon(
+                        imageVector = Icons.Rounded.PhotoLibrary,
+                        contentDescription = stringResource(R.string.scanner_gallery),
                         tint = if (isDarkTheme) Color.White else Color.Black
                     )
                 }
@@ -172,17 +224,28 @@ fun ScannerScreen(
                     }
                 )
                 
-                // Scan overlay
+                // Scan overlay with vertical A4/A5 frame for prescriptions
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    // Scanning frame
+                    // Semi-transparent overlay outside frame
                     Box(
                         modifier = Modifier
-                            .size(280.dp, 180.dp)
+                            .fillMaxSize()
+                            .background(Color.Black.copy(alpha = 0.4f))
+                    )
+                    
+                    // Scanning frame - vertical orientation for prescriptions (A5 ratio ~1:1.414)
+                    val frameWidth = 300.dp
+                    val frameHeight = if (prescriptionMode == PrescriptionScanMode.PRESCRIPTION) 420.dp else 200.dp
+                    
+                    Box(
+                        modifier = Modifier
+                            .size(frameWidth, frameHeight)
+                            .background(Color.Transparent)
                             .border(
-                                width = 2.dp,
+                                width = 3.dp,
                                 color = MaterialTheme.colorScheme.primary,
                                 shape = RoundedCornerShape(16.dp)
                             )
@@ -215,27 +278,29 @@ fun ScannerScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Mode toggle
+                // Mode toggle - Prescription vs Label
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     FilterChip(
-                        selected = scanMode == ScanMode.OCR,
+                        selected = prescriptionMode == PrescriptionScanMode.PRESCRIPTION,
                         onClick = { 
+                            prescriptionMode = PrescriptionScanMode.PRESCRIPTION
                             scanMode = ScanMode.OCR
                             isScanning = true
                             scannedInfo = null
                         },
-                        label = { Text(stringResource(R.string.scanner_mode_text)) }
+                        label = { Text(stringResource(R.string.scanner_mode_prescription)) }
                     )
                     FilterChip(
-                        selected = scanMode == ScanMode.BARCODE,
+                        selected = prescriptionMode == PrescriptionScanMode.LABEL,
                         onClick = { 
-                            scanMode = ScanMode.BARCODE
+                            prescriptionMode = PrescriptionScanMode.LABEL
+                            scanMode = ScanMode.OCR
                             isScanning = true
                             scannedInfo = null
                         },
-                        label = { Text(stringResource(R.string.scanner_mode_barcode)) }
+                        label = { Text(stringResource(R.string.scanner_mode_label)) }
                     )
                 }
                 
