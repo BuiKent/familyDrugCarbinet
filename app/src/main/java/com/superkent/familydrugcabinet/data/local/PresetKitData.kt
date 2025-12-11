@@ -93,8 +93,8 @@ object PresetKitData {
     
     data class KitTypeInfo(
         val emoji: String,
-        @StringRes val titleResId: Int,
-        @StringRes val descriptionResId: Int
+        @param:StringRes val titleResId: Int,
+        @param:StringRes val descriptionResId: Int
     )
 }
 

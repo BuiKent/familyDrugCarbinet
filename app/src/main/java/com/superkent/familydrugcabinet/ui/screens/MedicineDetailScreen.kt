@@ -10,6 +10,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.rounded.Notes
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -386,7 +387,7 @@ fun MedicineDetailScreen(
                         
                         SectionCard(
                             title = stringResource(R.string.detail_notes),
-                            icon = Icons.Rounded.Notes,
+                            icon = Icons.AutoMirrored.Rounded.Notes,
                             isDarkTheme = isDarkTheme
                         ) {
                             Text(
@@ -795,7 +796,7 @@ private fun TakeDoseDialog(
                             label = { Text(stringResource(R.string.dialog_user)) },
                             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = memberExpanded) },
                             colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                            modifier = Modifier.menuAnchor().fillMaxWidth()
+                            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
                         )
                         
                         ExposedDropdownMenu(

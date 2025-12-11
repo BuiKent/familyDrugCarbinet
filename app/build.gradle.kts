@@ -29,6 +29,23 @@ android {
         localProperties.load(localPropertiesFile.inputStream())
     }
 
+    // Signing config for release builds (uses local.properties - gitignored)
+    signingConfigs {
+        create("release") {
+            val keystorePath = localProperties.getProperty("KEYSTORE_FILE") ?: ""
+            val keystorePass = localProperties.getProperty("KEYSTORE_PASSWORD") ?: ""
+            val keyAliasName = localProperties.getProperty("KEY_ALIAS") ?: ""
+            val keyPass = localProperties.getProperty("KEY_PASSWORD") ?: ""
+            
+            if (keystorePath.isNotBlank() && File(keystorePath).exists()) {
+                storeFile = File(keystorePath)
+                storePassword = keystorePass
+                keyAlias = keyAliasName
+                keyPassword = keyPass
+            }
+        }
+    }
+
     buildTypes {
         // AdMob Test IDs (for debug builds)
         val testBannerId = "ca-app-pub-3940256099942544/6300978111"
@@ -58,6 +75,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            
+            // Use release signing config if available
+            signingConfig = signingConfigs.getByName("release")
             
             // RELEASE: Use Production IDs or fallback to test
             buildConfigField("String", "AD_UNIT_BANNER", "\"${prodBannerId.ifBlank { testBannerId }}\"")

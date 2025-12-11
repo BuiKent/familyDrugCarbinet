@@ -29,7 +29,7 @@ data class MemberManagementUiState(
     val isPregnant: Boolean = false,
     val isBreastfeeding: Boolean = false,
     
-    @StringRes val nameErrorResId: Int? = null,
+    @param:StringRes val nameErrorResId: Int? = null,
     val isSaving: Boolean = false
 )
 

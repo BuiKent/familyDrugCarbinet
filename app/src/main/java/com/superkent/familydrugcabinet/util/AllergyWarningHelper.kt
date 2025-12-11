@@ -11,7 +11,7 @@ import com.superkent.familydrugcabinet.data.local.entity.MemberEntity
  */
 data class SafetyWarning(
     val type: WarningType,
-    @StringRes val messageResId: Int,
+    @param:StringRes val messageResId: Int,
     val messageArgs: List<String> = emptyList(),
     val severity: WarningSeverity = WarningSeverity.MEDIUM
 )

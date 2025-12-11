@@ -23,7 +23,7 @@ import androidx.annotation.StringRes
 /**
  * Date range filter options
  */
-enum class DateRangeFilter(val days: Int, @StringRes val labelResId: Int) {
+enum class DateRangeFilter(val days: Int, @param:StringRes val labelResId: Int) {
     WEEK(7, R.string.history_filter_week),
     MONTH(30, R.string.history_filter_month),
     ALL(365, R.string.history_filter_all)
@@ -35,7 +35,7 @@ enum class DateRangeFilter(val days: Int, @StringRes val labelResId: Int) {
 data class UsageLogUi(
     val id: Long,
     val medicineName: String,
-    @StringRes val actionLabelResId: Int,
+    @param:StringRes val actionLabelResId: Int,
     val actionIcon: String,
     val amount: String?,
     val note: String?,

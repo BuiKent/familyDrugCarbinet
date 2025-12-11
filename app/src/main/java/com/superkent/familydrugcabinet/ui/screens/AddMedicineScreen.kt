@@ -511,7 +511,7 @@ private fun Step3MedicineInfo(
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = formExpanded) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .menuAnchor(),
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
                 shape = RoundedCornerShape(12.dp)
             )
             ExposedDropdownMenu(
@@ -632,7 +632,7 @@ private fun Step4InventoryInfo(
                     readOnly = true,
                     label = { Text(stringResource(R.string.add_unit_label)) },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitExpanded) },
-                    modifier = Modifier.menuAnchor(),
+                    modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
                     shape = RoundedCornerShape(12.dp)
                 )
                 ExposedDropdownMenu(

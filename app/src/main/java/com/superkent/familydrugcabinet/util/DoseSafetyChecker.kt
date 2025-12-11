@@ -39,9 +39,9 @@ object DoseSafetyChecker {
      */
     data class SafetyMessage(
         val type: SafetyMessageType,
-        @StringRes val messageResId: Int,
+        @param:StringRes val messageResId: Int,
         val messageArgs: List<Any> = emptyList(),
-        @StringRes val detailResId: Int? = null,
+        @param:StringRes val detailResId: Int? = null,
         val detailArgs: List<Any> = emptyList()
     )
 

@@ -322,7 +322,7 @@ private fun Step2DosageFrequency(
                     readOnly = true,
                     label = { Text(stringResource(R.string.add_schedule_unit)) },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitExpanded) },
-                    modifier = Modifier.menuAnchor(),
+                    modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
                     shape = RoundedCornerShape(12.dp)
                 )
                 ExposedDropdownMenu(

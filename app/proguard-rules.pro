@@ -14,8 +14,31 @@
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+-keepattributes SourceFile,LineNumberTable
 
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# --- Gson Rules ---
+# Gson uses generic type information stored in a class file when working with fields. ProGuard
+# removes such information by default, so configure it to keep all of it.
+-keepattributes Signature
+
+# Utils
+-keep class com.superkent.familydrugcabinet.data.DataBackupManager** { *; }
+-keep class com.superkent.familydrugcabinet.data.local.DatabaseSeeder** { *; }
+
+# Entities - Required for Gson serialization/deserialization in Backup & Seeder
+-keep class com.superkent.familydrugcabinet.data.local.entity.** { *; }
+
+# Room
+-keep class androidx.room.support.v2.** { *; }
+-keep interface androidx.room.** { *; }
+-dontwarn androidx.room.paging.**
+
+# Compose
+-keepattributes *Annotation*
+-keepclassmembers class * {
+    @androidx.compose.runtime.Composable *;
+}
