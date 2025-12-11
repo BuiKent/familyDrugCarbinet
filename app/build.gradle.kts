@@ -20,6 +20,10 @@ android {
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        
+        ndk {
+            debugSymbolLevel = "FULL"
+        }
     }
     
     // Load local.properties for Ad IDs
@@ -135,6 +139,9 @@ dependencies {
     
     // Google Mobile Ads (AdMob)
     implementation("com.google.android.gms:play-services-ads:23.5.0")
+    
+    // Google Play Billing
+    implementation("com.android.billingclient:billing-ktx:7.1.1")
     
     // Room Database
     implementation(libs.androidx.room.runtime)
