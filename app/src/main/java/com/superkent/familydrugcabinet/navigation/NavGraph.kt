@@ -209,17 +209,67 @@ fun NavGraph(
             ScannerScreen(
                 onBackClick = { navController.popBackStack() },
                 onScanComplete = { scannedInfo ->
-                    // Save scanned info to savedStateHandle for AddMedicineScreen
-                    navController.previousBackStackEntry?.savedStateHandle?.set(
-                        "scanned_name", scannedInfo.name ?: ""
-                    )
-                    navController.previousBackStackEntry?.savedStateHandle?.set(
-                        "scanned_strength", scannedInfo.strength ?: ""
-                    )
-                    navController.previousBackStackEntry?.savedStateHandle?.set(
-                        "scanned_form", scannedInfo.form ?: ""
-                    )
+                    // Check if this is from prescription mode with rawText
+                    val rawText = scannedInfo.rawText
+                    if (rawText != null && rawText.length > 100) {
+                        // For full prescriptions, navigate to review screen
+                        // Store prescription data for review
+                        navController.currentBackStackEntry?.savedStateHandle?.set(
+                            "prescription_text", rawText
+                        )
+                        navController.navigate(Screen.PrescriptionReview.route)
+                    } else {
+                        // For simple scans, go back to AddMedicineScreen
+                        navController.previousBackStackEntry?.savedStateHandle?.set(
+                            "scanned_name", scannedInfo.name ?: ""
+                        )
+                        navController.previousBackStackEntry?.savedStateHandle?.set(
+                            "scanned_strength", scannedInfo.strength ?: ""
+                        )
+                        navController.previousBackStackEntry?.savedStateHandle?.set(
+                            "scanned_form", scannedInfo.form ?: ""
+                        )
+                        navController.popBackStack()
+                    }
+                }
+            )
+        }
+        
+        // Prescription Review Screen
+        composable(Screen.PrescriptionReview.route) {
+            val prescriptionText = navController.previousBackStackEntry
+                ?.savedStateHandle?.get<String>("prescription_text") ?: ""
+            
+            // Parse prescription using PrescriptionParser
+            val parsedPrescription = remember(prescriptionText) {
+                com.superkent.familydrugcabinet.util.PrescriptionParser.parse(prescriptionText)
+            }
+            
+            PrescriptionReviewScreen(
+                prescription = parsedPrescription,
+                onBackClick = { navController.popBackStack() },
+                onRetakeClick = {
                     navController.popBackStack()
+                    // Stay on scanner
+                },
+                onSaveAll = { medications ->
+                    // Navigate to add medicine with first medication prefilled
+                    val first = medications.firstOrNull()
+                    if (first != null) {
+                        navController.currentBackStackEntry?.savedStateHandle?.set(
+                            "scanned_name", first.name
+                        )
+                        navController.currentBackStackEntry?.savedStateHandle?.set(
+                            "scanned_strength", first.strength ?: ""
+                        )
+                    }
+                    navController.navigate("add_medicine") {
+                        popUpTo(Screen.Scanner.route) { inclusive = true }
+                    }
+                },
+                onAddMedicine = {
+                    // User wants to manually add a medicine
+                    navController.navigate("add_medicine")
                 }
             )
         }
