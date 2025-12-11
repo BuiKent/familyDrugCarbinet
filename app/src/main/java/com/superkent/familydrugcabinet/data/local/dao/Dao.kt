@@ -19,8 +19,14 @@ interface CabinetDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(cabinet: CabinetEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(cabinets: List<CabinetEntity>)
+
     @Delete
     suspend fun delete(cabinet: CabinetEntity)
+
+    @Query("DELETE FROM cabinets")
+    suspend fun deleteAll()
 }
 
 // ============ MEMBER DAO ============
@@ -36,8 +42,14 @@ interface MemberDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(member: MemberEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(members: List<MemberEntity>)
+
     @Delete
     suspend fun delete(member: MemberEntity)
+
+    @Query("DELETE FROM members")
+    suspend fun deleteAll()
 }
 
 // ============ MEDICINE GROUP DAO ============
@@ -118,8 +130,14 @@ interface MedicineDao {
     @Query("SELECT * FROM medicines WHERE monographId = :monographId")
     suspend fun getMedicinesByMonograph(monographId: Long): List<MedicineEntity>
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(medicines: List<MedicineEntity>)
+
     @Delete
     suspend fun delete(medicine: MedicineEntity)
+
+    @Query("DELETE FROM medicines")
+    suspend fun deleteAll()
 }
 
 // ============ INVENTORY DAO ============
@@ -224,6 +242,15 @@ interface InventoryDao {
 
     @Query("DELETE FROM inventory_items WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("SELECT * FROM inventory_items")
+    fun getAllInventoryItems(): Flow<List<InventoryItemEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(items: List<InventoryItemEntity>)
+
+    @Query("DELETE FROM inventory_items")
+    suspend fun deleteAll()
 }
 
 /**
@@ -268,6 +295,15 @@ interface UsageLogDao {
 
     @Query("SELECT * FROM usage_logs WHERE medicineId = :medicineId AND memberId = :memberId AND at >= :since")
     suspend fun getMemberLogsForMedicine(medicineId: Long, memberId: Long, since: String): List<UsageLogEntity>
+
+    @Query("SELECT * FROM usage_logs")
+    fun getAllLogs(): Flow<List<UsageLogEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(logs: List<UsageLogEntity>)
+
+    @Query("DELETE FROM usage_logs")
+    suspend fun deleteAll()
 }
 
 /**
@@ -363,6 +399,15 @@ interface MedicationScheduleDao {
 
     @Query("SELECT COUNT(*) FROM medication_schedules WHERE status = 'ACTIVE'")
     fun getActiveCount(): Flow<Int>
+
+    @Query("SELECT * FROM medication_schedules")
+    fun getAllSchedulesRaw(): Flow<List<MedicationScheduleEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(schedules: List<MedicationScheduleEntity>)
+
+    @Query("DELETE FROM medication_schedules")
+    suspend fun deleteAll()
 }
 
 /**
