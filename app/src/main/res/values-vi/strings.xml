@@ -596,6 +596,35 @@
     <string name="dose_elderly_lower">Người cao tuổi nên dùng liều thấp hơn</string>
     <string name="dose_elderly_max">Liều tối đa khuyến cáo cho người cao tuổi: %1$dmg/ngày</string>
     
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_search">Tìm kiếm</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_close">Đóng</string>
+    <string name="cd_add">Thêm</string>
+    <string name="cd_delete">Xóa</string>
+    <string name="cd_edit">Chỉnh sửa</string>
+    <string name="cd_refresh">Làm mới</string>
+    <string name="cd_settings">Cài đặt</string>
+    <string name="cd_filter">Bộ lọc</string>
+    <string name="cd_more_options">Thêm tùy chọn</string>
+    <string name="cd_warning">Cảnh báo</string>
+    <string name="cd_info">Thông tin</string>
+    <string name="cd_check">Hoàn thành</string>
+    <string name="cd_expand">Mở rộng</string>
+    <string name="cd_collapse">Thu gọn</string>
+    <string name="cd_navigate_home">Chuyển đến trang chủ</string>
+    <string name="cd_navigate_schedule">Chuyển đến lịch uống thuốc</string>
+    <string name="cd_navigate_history">Chuyển đến lịch sử</string>
+    <string name="cd_navigate_settings">Chuyển đến cài đặt</string>
+    <string name="cd_decrease_quantity">Giảm số lượng</string>
+    <string name="cd_increase_quantity">Tăng số lượng</string>
+    <string name="cd_camera">Máy ảnh</string>
+    <string name="cd_dropdown">Menu thả xuống</string>
+    <string name="cd_premium">Cao cấp</string>
+    <string name="cd_language">Ngôn ngữ</string>
+    <string name="cd_theme">Giao diện</string>
+    <string name="cd_notification">Thông báo</string>
+    
 </resources>
 
 

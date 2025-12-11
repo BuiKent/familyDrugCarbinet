@@ -605,6 +605,35 @@
     <string name="dose_elderly_lower">Elderly should use lower dose</string>
     <string name="dose_elderly_max">Max recommended for elderly: %1$dmg/day</string>
     
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_search">Search</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_edit">Edit</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_filter">Filter</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_warning">Warning</string>
+    <string name="cd_info">Information</string>
+    <string name="cd_check">Completed</string>
+    <string name="cd_expand">Expand</string>
+    <string name="cd_collapse">Collapse</string>
+    <string name="cd_navigate_home">Navigate to home</string>
+    <string name="cd_navigate_schedule">Navigate to schedule</string>
+    <string name="cd_navigate_history">Navigate to history</string>
+    <string name="cd_navigate_settings">Navigate to settings</string>
+    <string name="cd_decrease_quantity">Decrease quantity</string>
+    <string name="cd_increase_quantity">Increase quantity</string>
+    <string name="cd_camera">Camera</string>
+    <string name="cd_dropdown">Dropdown menu</string>
+    <string name="cd_premium">Premium</string>
+    <string name="cd_language">Language</string>
+    <string name="cd_theme">Theme</string>
+    <string name="cd_notification">Notification</string>
+    
 </resources>
 
 
