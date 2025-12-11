@@ -289,7 +289,7 @@ fun OnboardingScreen(
                             )
                             addStringAnnotation(
                                 tag = "PRIVACY",
-                                annotation = "https://www.google.com", // TODO: Replace with actual privacy policy URL
+                                annotation = context.getString(R.string.privacy_policy_url),
                                 start = privacyStart,
                                 end = privacyEnd
                             )
@@ -305,7 +305,7 @@ fun OnboardingScreen(
                             )
                             addStringAnnotation(
                                 tag = "TERMS",
-                                annotation = "https://www.google.com", // TODO: Replace with actual terms URL
+                                annotation = context.getString(R.string.terms_of_service_url),
                                 start = termsStart,
                                 end = termsEnd
                             )

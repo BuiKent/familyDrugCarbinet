@@ -13,27 +13,32 @@ AD_UNIT_INTERSTITIAL=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 AD_UNIT_APP_OPEN=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 ```
 
-**Current test IDs (development only):**
+✅ **Application ID already configured in AndroidManifest.xml:**
+- Application ID: `ca-app-pub-7030881794489733~9247795431`
+
+**Current test IDs (development only) - replace with your ad unit IDs:**
 - Banner: `ca-app-pub-3940256099942544/6300978111`
 - Interstitial: `ca-app-pub-3940256099942544/1033173712`
 - App Open: `ca-app-pub-3940256099942544/9257395921`
-- Application ID: `ca-app-pub-3940256099942544~3347511713`
 
 ---
 
 ### 2. Privacy Policy & Terms of Service URLs
 
-> [!CAUTION]
-> **Current placeholders point to Google.com - MUST replace before release!**
-> Both SettingsScreen.kt (lines 656, 701) and OnboardingScreen use placeholder URLs.
+✅ **Legal URLs configured with language-aware routing:**
 
-**TODO:**
-1. Create Privacy Policy page and get URL
-2. Create Terms of Service page and get URL
-3. Replace in `SettingsScreen.kt`:
-   - Line ~656: Privacy Policy URL
-   - Line ~701: Terms of Service URL
-4. Replace in `OnboardingScreen.kt` if applicable
+| Language | Privacy Policy | Terms of Service |
+|----------|----------------|------------------|
+| **English** | `privacy_policy_en.html` | `terms_of_use_en.html` |
+| **Vietnamese** | `privacy_policy_vi.html` | `terms_of_use_vi.html` |
+
+**Host:** `https://superkentbui-web.github.io/drugcarbinet_privacy/`
+
+**Updated files:**
+- `values/strings.xml` → English URLs
+- `values-vi/strings.xml` → Vietnamese URLs
+- `SettingsScreen.kt` → Uses `R.string.privacy_policy_url` and `R.string.terms_of_service_url`
+- `OnboardingScreen.kt` → Uses `context.getString(R.string.privacy_policy_url)`
 
 ---
 

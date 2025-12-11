@@ -114,9 +114,9 @@
     <string name="medical_disclaimer">Thông tin trong ứng dụng chỉ mang tính chất tham khảo. Không thay thế chẩn đoán, điều trị của bác sĩ hoặc dược sĩ. Luôn tham vấn chuyên gia y tế trước khi sử dụng thuốc.</string>
     <string name="disclaimer_source">Dữ liệu dược phẩm tham khảo từ DrugBank, FDA, MIMS Vietnam.</string>
     
-    <!-- Legal URLs - TODO: Replace with actual URLs before release -->
-    <string name="privacy_policy_url">https://docs.google.com/document/d/YOUR_PRIVACY_POLICY_ID/edit</string>
-    <string name="terms_of_service_url">https://docs.google.com/document/d/YOUR_TERMS_OF_SERVICE_ID/edit</string>
+    <!-- Legal URLs -->
+    <string name="privacy_policy_url">https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html</string>
+    <string name="terms_of_service_url">https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html</string>
     
     <!-- Drug Interaction -->
     <string name="drug_interaction_warning">Cảnh báo tương tác thuốc</string>
