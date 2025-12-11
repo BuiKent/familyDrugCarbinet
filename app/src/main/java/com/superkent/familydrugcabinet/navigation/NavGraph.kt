@@ -2,6 +2,13 @@ package com.superkent.familydrugcabinet.navigation
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -19,6 +26,37 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.Alignment
+
+// Smooth navigation transitions to prevent screen flash
+private const val TRANSITION_DURATION = 300
+
+private fun enterTransition(): EnterTransition = fadeIn(
+    animationSpec = tween(TRANSITION_DURATION)
+) + slideInHorizontally(
+    initialOffsetX = { it / 4 },
+    animationSpec = tween(TRANSITION_DURATION)
+)
+
+private fun exitTransition(): ExitTransition = fadeOut(
+    animationSpec = tween(TRANSITION_DURATION)
+) + slideOutHorizontally(
+    targetOffsetX = { -it / 4 },
+    animationSpec = tween(TRANSITION_DURATION)
+)
+
+private fun popEnterTransition(): EnterTransition = fadeIn(
+    animationSpec = tween(TRANSITION_DURATION)
+) + slideInHorizontally(
+    initialOffsetX = { -it / 4 },
+    animationSpec = tween(TRANSITION_DURATION)
+)
+
+private fun popExitTransition(): ExitTransition = fadeOut(
+    animationSpec = tween(TRANSITION_DURATION)
+) + slideOutHorizontally(
+    targetOffsetX = { it / 4 },
+    animationSpec = tween(TRANSITION_DURATION)
+)
 
 /**
  * Main navigation graph for the app
@@ -52,7 +90,11 @@ fun NavGraph(
     NavHost(
         navController = navController,
         startDestination = startDestination,
-        modifier = modifier
+        modifier = modifier,
+        enterTransition = { enterTransition() },
+        exitTransition = { exitTransition() },
+        popEnterTransition = { popEnterTransition() },
+        popExitTransition = { popExitTransition() }
     ) {
         composable(Screen.Onboarding.route) {
             OnboardingScreen(
