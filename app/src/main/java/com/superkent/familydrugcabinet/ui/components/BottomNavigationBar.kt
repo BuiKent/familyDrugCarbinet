@@ -71,6 +71,7 @@ data class BottomNavItem(
 
 /**
  * List of bottom navigation items with resource IDs
+ * Order: Home, Schedule, Scanner (center), History, Settings
  */
 val bottomNavItems = listOf(
     BottomNavItem(
@@ -80,16 +81,16 @@ val bottomNavItems = listOf(
         unselectedIcon = Icons.Outlined.Home
     ),
     BottomNavItem(
-        screen = Screen.Scanner,
-        labelResId = R.string.nav_scan,
-        selectedIcon = Icons.Filled.CameraAlt,
-        unselectedIcon = Icons.Outlined.CameraAlt
-    ),
-    BottomNavItem(
         screen = Screen.Schedule,
         labelResId = R.string.nav_schedule,
         selectedIcon = Icons.Filled.Alarm,
         unselectedIcon = Icons.Outlined.Alarm
+    ),
+    BottomNavItem(
+        screen = Screen.Scanner,
+        labelResId = R.string.nav_scan,
+        selectedIcon = Icons.Filled.CameraAlt,
+        unselectedIcon = Icons.Outlined.CameraAlt
     ),
     BottomNavItem(
         screen = Screen.History,
@@ -174,21 +175,21 @@ fun BottomNavigationBar(
             Row(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .padding(horizontal = 24.dp),
+                    .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(32.dp)
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 bottomNavItems.forEach { item ->
                     val isSelected = currentRoute == item.screen.route
                     
                     IconButton(
                         onClick = { onNavigate(item.screen) },
-                        modifier = Modifier.size(48.dp)
+                        modifier = Modifier.size(44.dp)
                     ) {
                         Icon(
                             imageVector = if (isSelected) item.selectedIcon else item.unselectedIcon,
                             contentDescription = stringResource(item.labelResId),
-                            modifier = Modifier.size(28.dp),
+                            modifier = Modifier.size(26.dp),
                             tint = if (isSelected) {
                                 activeIconTint
                             } else {
