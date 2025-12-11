@@ -115,35 +115,14 @@ fun MainApp() {
             modifier = Modifier.fillMaxSize()
         )
         
-        // Bottom overlay (Banner + optionally BottomMenu)
+        // Bottom overlay (Banner + optionally BottomMenu) - FLOATING style
         if (showBanner) {
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
             ) {
-                // Scrim gradient background
-                val isDarkTheme = androidx.compose.foundation.isSystemInDarkTheme()
-                val scrimColor = if (isDarkTheme) {
-                    com.superkent.familydrugcabinet.ui.theme.VoidBlack.copy(alpha = 0.95f)
-                } else {
-                    com.superkent.familydrugcabinet.ui.theme.ClinicMilk.copy(alpha = 0.95f)
-                }
-                
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(if (showBottomMenu) 200.dp else 120.dp)
-                        .align(Alignment.BottomCenter)
-                        .background(
-                            brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                                colors = listOf(
-                                    androidx.compose.ui.graphics.Color.Transparent,
-                                    scrimColor
-                                )
-                            )
-                        )
-                )
+                // No scrim background - truly floating bottom nav
 
                 // Layout column with system navigation insets
                 androidx.compose.foundation.layout.Column(
