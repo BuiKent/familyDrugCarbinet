@@ -570,6 +570,8 @@
     <string name="form_suspension">Hỗn dịch</string>
     <string name="form_solution">Dung dịch uống</string>
     <string name="form_suppository">Thuốc đặt</string>
+    <string name="form_patch">Miếng dán</string>
+    <string name="form_spray">Xịt/Hít</string>
     
     <!-- Validation Errors -->
     <string name="error_name_required">Tên không được để trống</string>

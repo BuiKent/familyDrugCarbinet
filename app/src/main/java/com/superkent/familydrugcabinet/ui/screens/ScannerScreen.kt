@@ -409,43 +409,76 @@ private fun CameraPreview(
 
 /**
  * Parse OCR text to extract medicine info
+ * Enhanced parsing with noise filtering and improved regex patterns
  */
 private fun parseOcrText(text: String): ScannedMedicineInfo {
     val lines = text.lines().filter { it.isNotBlank() }
     
-    // Try to find medicine name (usually first prominent line)
-    val name = lines.firstOrNull { 
-        it.length in 3..50 && 
-        !it.contains(Regex("\\d+\\s*(mg|ml|g|mcg)", RegexOption.IGNORE_CASE))
+    // Common noise patterns to filter out (manufacturer names, instructions, etc.)
+    val noisePatterns = listOf(
+        Regex("(công ty|cty|sản xuất|sx|nhà sản xuất|manufacturer)", RegexOption.IGNORE_CASE),
+        Regex("(bảo quản|hạn sử dụng|hsd|exp|lot|batch|số lô)", RegexOption.IGNORE_CASE),
+        Regex("(liều dùng|cách dùng|chỉ định|chống chỉ định|hướng dẫn)", RegexOption.IGNORE_CASE),
+        Regex("(made in|origin|xuất xứ)", RegexOption.IGNORE_CASE),
+        Regex("(đọc kỹ hướng dẫn|thuốc kê đơn|rx only)", RegexOption.IGNORE_CASE),
+        Regex("^\\d{10,}$"), // Barcode numbers
+        Regex("^\\d+$"), // Pure numbers
+        Regex("^(www\\.|http)"), // URLs
+    )
+    
+    // Find medicine name - first prominent line that's not noise
+    val name = lines.firstOrNull { line ->
+        val trimmed = line.trim()
+        trimmed.length in 3..60 &&
+        !trimmed.contains(Regex("\\d+\\s*(mg|ml|g|mcg|%)", RegexOption.IGNORE_CASE)) &&
+        noisePatterns.none { pattern -> pattern.containsMatchIn(trimmed) }
     }
     
-    // Try to find strength (e.g., "500mg", "250 mg", "50ml")
-    val strengthRegex = Regex("(\\d+(?:\\.\\d+)?\\s*(mg|ml|g|mcg|IU))", RegexOption.IGNORE_CASE)
-    val strength = strengthRegex.find(text)?.value
+    // Enhanced strength regex - handles many formats including compound strengths
+    val strengthPatterns = listOf(
+        // Compound: 500mg/5ml, 10mg/ml
+        Regex("(\\d+(?:[.,]\\d+)?\\s*(mg|mcg|g)\\s*/\\s*\\d*\\s*(ml|l))", RegexOption.IGNORE_CASE),
+        // Percentage: 0.9%, 5%
+        Regex("(\\d+(?:[.,]\\d+)?\\s*%)", RegexOption.IGNORE_CASE),
+        // IU: 1000IU, 500 IU
+        Regex("(\\d+(?:[.,]\\d+)?\\s*(IU|UI))", RegexOption.IGNORE_CASE),
+        // Standard: 500mg, 250 mg, 50ml, 0.5g
+        Regex("(\\d+(?:[.,]\\d+)?\\s*(mg|ml|g|mcg|μg))", RegexOption.IGNORE_CASE)
+    )
     
-    // Try to find form - use keyword detection only, display name resolved via string resources at UI layer
-    // Map: detection keywords -> form key (for i18n lookup)
+    val strength = strengthPatterns.firstNotNullOfOrNull { pattern ->
+        pattern.find(text)?.value?.replace(",", ".")
+    }
+    
+    // Form detection keywords -> form key (for i18n lookup)
     val formKeywords = listOf(
-        listOf("viên", "tablet", "viên nén", "tab") to "tablet",
-        listOf("siro", "syrup", "si-rô") to "syrup",
-        listOf("drops", "nhỏ giọt", "nhỏ mắt", "nhỏ mũi") to "drops",
-        listOf("cream", "kem", "kem bôi") to "cream",
+        listOf("viên", "tablet", "viên nén", "tab", "tabs") to "tablet",
+        listOf("siro", "syrup", "si-rô", "syrp") to "syrup",
+        listOf("drops", "nhỏ giọt", "nhỏ mắt", "nhỏ mũi", "eye drop", "ear drop") to "drops",
+        listOf("cream", "kem", "kem bôi", "oint", "ointment") to "cream",
         listOf("gel") to "gel",
-        listOf("ống", "injection", "tiêm") to "injection",
-        listOf("gói", "powder", "bột", "sachet") to "powder",
-        listOf("viên nang", "capsule", "nang mềm") to "capsule",
-        listOf("viên sủi", "effervescent", "sủi") to "effervescent",
-        listOf("hỗn dịch", "suspension") to "suspension",
-        listOf("dung dịch", "solution", "dịch uống") to "solution",
-        listOf("thuốc đặt", "suppository", "đặt hậu môn") to "suppository"
+        listOf("ống", "injection", "tiêm", "inj", "ampul", "ampoule") to "injection",
+        listOf("gói", "powder", "bột", "sachet", "granule") to "powder",
+        listOf("viên nang", "capsule", "nang mềm", "caps", "softgel") to "capsule",
+        listOf("viên sủi", "effervescent", "sủi", "eff") to "effervescent",
+        listOf("hỗn dịch", "suspension", "susp") to "suspension",
+        listOf("dung dịch", "solution", "dịch uống", "soln", "oral solution") to "solution",
+        listOf("thuốc đặt", "suppository", "đặt hậu môn", "supp") to "suppository",
+        listOf("patch", "miếng dán", "transdermal") to "patch",
+        listOf("spray", "xịt", "inhaler", "hít") to "spray"
     )
     val formKey = formKeywords.firstOrNull { (keywords, _) ->
         keywords.any { keyword -> text.contains(keyword, ignoreCase = true) }
     }?.second
     
+    // Try to extract expiry date (for future use)
+    val expiryPattern = Regex("(\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{1,2}[/.-]\\d{2,4})")
+    val expiryMatch = expiryPattern.find(text)?.value
+    
     return ScannedMedicineInfo(
-        name = name?.trim(),
-        strength = strength,
-        form = formKey // Return form key, resolve display name via string resource at UI layer
+        name = name?.trim()?.take(100), // Limit name length
+        strength = strength?.uppercase()?.replace(" ", ""),
+        form = formKey
     )
 }
+

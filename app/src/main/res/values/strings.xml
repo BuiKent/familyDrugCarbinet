@@ -579,6 +579,8 @@
     <string name="form_suspension">Suspension</string>
     <string name="form_solution">Oral solution</string>
     <string name="form_suppository">Suppository</string>
+    <string name="form_patch">Transdermal patch</string>
+    <string name="form_spray">Spray/Inhaler</string>
     
     <!-- Validation Errors -->
     <string name="error_name_required">Name is required</string>
