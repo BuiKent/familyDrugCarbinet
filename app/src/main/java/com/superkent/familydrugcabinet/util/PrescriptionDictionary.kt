@@ -428,4 +428,101 @@ object PrescriptionDictionary {
             Log.e(TAG, "Error loading database entries", e)
         }
     }
+    
+    /**
+     * Get all known drug names for fuzzy matching
+     * Combines ingredients, brands, and common aliases
+     */
+    fun getAllKnownDrugNames(): List<String> {
+        val names = mutableSetOf<String>()
+        
+        // Add common ingredients
+        names.addAll(commonIngredients)
+        
+        // Add brand names
+        names.addAll(brandToIngredient.keys)
+        
+        // Add common Vietnamese drug names with variants
+        names.addAll(listOf(
+            // Pain/Fever with Vietnamese shorthand
+            "Paracetamol", "Para", "Paracetemol", "Paracetamo",
+            "Hapacol", "Hapaco", "Efferalgan", "Effera",
+            "Panadol", "Pana", "Tylenol", "Tyle",
+            "Ibuprofen", "Ibu", "Ibupro", "Advil",
+            "Aspirin", "Aspiri", "ASA",
+            "Diclofenac", "Diclo", "Voltaren", "Volta",
+            "Meloxicam", "Melo", "Meloxi", "Mobic",
+            "Naproxen", "Napro", "Aleve",
+            
+            // Antibiotics with variants
+            "Amoxicillin", "Amoxi", "Amoxicilin", "Amox", "Amoxycillin",
+            "Augmentin", "Augmen", "Amoxiclav", "Clavulin",
+            "Azithromycin", "Azithro", "Azi", "Zithromax", "Zithro",
+            "Ciprofloxacin", "Cipro", "Ciproflox", "Ciprobay",
+            "Levofloxacin", "Levo", "Levoflox", "Tavanic",
+            "Cephalexin", "Cepha", "Cefa", "Cefalexin", "Keflex",
+            "Cefixime", "Cefix", "Cefixim", "Suprax",
+            "Cefuroxime", "Cefuro", "Zinnat", "Zinacef",
+            "Ceftriaxone", "Ceftri", "Ceftriaxon", "Rocephin",
+            "Clarithromycin", "Clari", "Clarithromy", "Klacid",
+            "Erythromycin", "Erythro", "Ery",
+            "Doxycycline", "Doxy", "Doxycy",
+            "Metronidazole", "Metro", "Metroni", "Flagyl",
+            
+            // Digestive with variants
+            "Omeprazole", "Ome", "Omepra", "Losec", "Prilosec",
+            "Esomeprazole", "Eso", "Esomepra", "Nexium",
+            "Pantoprazole", "Panto", "Pantopra", "Protonix",
+            "Lansoprazole", "Lanso", "Lansopra", "Prevacid",
+            "Domperidone", "Dompe", "Domperi", "Motilium",
+            "Loperamide", "Lope", "Lopera", "Imodium",
+            "Smecta", "Smec", "Diosmectite",
+            "Phosphalugel", "Phosphal", "Phos",
+            "Maalox", "Maa",
+            
+            // Allergy with variants
+            "Cetirizine", "Ceti", "Cetiri", "Zyrtec",
+            "Loratadine", "Lora", "Lorata", "Claritin",
+            "Fexofenadine", "Fexo", "Fexofena", "Allegra", "Telfast",
+            "Desloratadine", "Deslo", "Deslora", "Aerius",
+            "Chlorpheniramine", "Chlorphe", "Chlorpheni", "CTM",
+            
+            // Blood pressure with variants
+            "Amlodipine", "Amlo", "Amlodi", "Norvasc", "Amlor",
+            "Losartan", "Losar", "Losa", "Cozaar",
+            "Valsartan", "Valsar", "Valsa", "Diovan",
+            "Telmisartan", "Telmi", "Telmisar", "Micardis",
+            "Perindopril", "Perin", "Perindo", "Coversyl",
+            "Enalapril", "Enala", "Enalap", "Vasotec",
+            "Bisoprolol", "Biso", "Bisopro", "Concor",
+            "Metoprolol", "Meto", "Metopro", "Lopressor",
+            
+            // Respiratory with variants
+            "Salbutamol", "Salbu", "Salbutamo", "Ventolin", "Albuterol",
+            "Bromhexine", "Brom", "Bromhe", "Bisolvon",
+            "Ambroxol", "Ambro", "Ambrox", "Mucosolvan",
+            "Acetylcysteine", "Acet", "Acetylcy", "NAC", "Mucomyst",
+            "Dextromethorphan", "Dextro", "DXM", "Robitussin",
+            "Montelukast", "Monte", "Montelu", "Singulair",
+            
+            // Vitamins with variants
+            "Vitamin C", "Vit C", "VitC", "Ascorbic acid", "Redoxon",
+            "Vitamin D", "Vit D", "VitD", "Cholecalciferol", "D3",
+            "Vitamin B Complex", "B Complex", "Neurobion", "B1 B6 B12",
+            "Calcium", "Cal", "Calci", "Caltrate",
+            "Iron", "Fe", "Ferro", "Ferrous",
+            "Zinc", "Zn", "Zin"
+        ))
+        
+        return names.toList()
+    }
+    
+    /**
+     * Check if name is a known drug name (exact or normalized match)
+     */
+    fun isKnownDrugName(name: String): Boolean {
+        val normalized = name.lowercase().trim()
+        val allNames = getAllKnownDrugNames()
+        return allNames.any { it.lowercase() == normalized }
+    }
 }

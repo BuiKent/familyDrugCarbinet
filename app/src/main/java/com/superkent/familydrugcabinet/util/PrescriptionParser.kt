@@ -10,6 +10,14 @@ import android.util.Log
 object PrescriptionParser {
     private const val TAG = "PrescriptionParser"
     
+    // Known drug names for fuzzy matching (loaded from Dictionary + can be extended at runtime)
+    private val knownDrugNames: List<String> by lazy {
+        PrescriptionDictionary.getAllKnownDrugNames()
+    }
+    
+    // Track last fuzzy match result for confidence adjustment
+    private var lastFuzzyMatchResult: DrugMatcher.MatchResult? = null
+    
     /**
      * Result wrapper with prescription, warnings, and confidence
      */
@@ -567,7 +575,46 @@ object PrescriptionParser {
         name = name.replace(Regex("\\s+x\\s*\\d+.*$", RegexOption.IGNORE_CASE), "")
         name = name.replace(Regex("\\s+\\d+\\s*(viên|gói|ống|chai).*$", RegexOption.IGNORE_CASE), "")
         
-        return name.trim().takeIf { it.length >= 3 && !PrescriptionDictionary.isNoise(it) }
+        name = name.trim()
+        
+        if (name.length < 3 || PrescriptionDictionary.isNoise(name)) return null
+        
+        // 1. Check exact match in dictionary
+        if (PrescriptionDictionary.isKnownDrugName(name)) {
+            lastFuzzyMatchResult = null
+            return name
+        }
+        
+        // 2. Try fuzzy matching
+        val fuzzyResult = DrugMatcher.findBestMatch(name, knownDrugNames, minConfidence = 0.6f)
+        if (fuzzyResult != null) {
+            lastFuzzyMatchResult = fuzzyResult
+            Log.d(TAG, "Fuzzy match: '$name' → '${fuzzyResult.matchedName}' (${(fuzzyResult.confidence * 100).toInt()}% ${fuzzyResult.matchType})")
+            return fuzzyResult.matchedName
+        }
+        
+        // 3. Try to expand truncated name (Vietnamese often drop endings)
+        val expanded = DrugMatcher.expandTruncatedName(name, knownDrugNames)
+        if (expanded != null) {
+            lastFuzzyMatchResult = DrugMatcher.MatchResult(expanded, name, 0.7f, DrugMatcher.MatchType.SUFFIX_REMOVED)
+            Log.d(TAG, "Expanded truncated name: '$name' → '$expanded'")
+            return expanded
+        }
+        
+        // 4. Apply OCR corrections and try again
+        val ocrCorrected = DrugMatcher.applyOcrCorrections(name)
+        if (ocrCorrected != name) {
+            val ocrResult = DrugMatcher.findBestMatch(ocrCorrected, knownDrugNames, minConfidence = 0.6f)
+            if (ocrResult != null) {
+                lastFuzzyMatchResult = ocrResult
+                Log.d(TAG, "OCR corrected: '$name' → '$ocrCorrected' → '${ocrResult.matchedName}'")
+                return ocrResult.matchedName
+            }
+        }
+        
+        // 5. Return original name if no match (user can edit later)
+        lastFuzzyMatchResult = null
+        return name.takeIf { it.length >= 3 }
     }
     
     private fun extractStrength(text: String): String? {
