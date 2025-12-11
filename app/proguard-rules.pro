@@ -42,3 +42,8 @@
 -keepclassmembers class * {
     @androidx.compose.runtime.Composable *;
 }
+
+# --- Google Play Billing ---
+-keep class com.android.vending.billing.**
+-keep class com.android.billingclient.api.** { *; }
+-dontwarn com.android.billingclient.**
