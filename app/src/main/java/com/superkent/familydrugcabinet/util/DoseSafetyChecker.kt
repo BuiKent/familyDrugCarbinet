@@ -1,5 +1,7 @@
 package com.superkent.familydrugcabinet.util
 
+import androidx.annotation.StringRes
+import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
 import com.superkent.familydrugcabinet.data.local.entity.MemberEntity
 import com.superkent.familydrugcabinet.data.local.entity.UsageLogEntity
@@ -32,10 +34,15 @@ object DoseSafetyChecker {
         val hasWarnings: Boolean get() = warnings.isNotEmpty()
     }
 
+    /**
+     * Safety message with string resource IDs for i18n support
+     */
     data class SafetyMessage(
         val type: SafetyMessageType,
-        val message: String,
-        val details: String? = null
+        @StringRes val messageResId: Int,
+        val messageArgs: List<Any> = emptyList(),
+        @StringRes val detailResId: Int? = null,
+        val detailArgs: List<Any> = emptyList()
     )
 
     enum class SafetyMessageType {
@@ -70,8 +77,9 @@ object DoseSafetyChecker {
             // No monograph data - allow but warn
             warnings.add(SafetyMessage(
                 SafetyMessageType.GENERAL_WARNING,
-                "Không có thông tin liều lượng cho thuốc này",
-                "Vui lòng tham khảo hướng dẫn sử dụng trên bao bì"
+                R.string.dose_no_monograph,
+                emptyList(),
+                R.string.dose_refer_packaging
             ))
             return SafetyCheckResult(true, warnings, errors)
         }
@@ -123,8 +131,10 @@ object DoseSafetyChecker {
         if (maxSingleDose != null && proposedDoseMg > maxSingleDose) {
             errors.add(SafetyMessage(
                 SafetyMessageType.EXCEEDS_SINGLE_DOSE,
-                "Vượt quá liều tối đa ${maxSingleDose.toInt()}mg/lần",
-                "Liều đề xuất: ${proposedDoseMg.toInt()}mg. Giới hạn: ${maxSingleDose.toInt()}mg"
+                R.string.dose_exceeds_single,
+                listOf(maxSingleDose.toInt()),
+                R.string.dose_exceeds_single_detail,
+                listOf(proposedDoseMg.toInt(), maxSingleDose.toInt())
             ))
         }
     }
@@ -158,8 +168,10 @@ object DoseSafetyChecker {
             if (totalAfterDose > maxDailyDose) {
                 errors.add(SafetyMessage(
                     SafetyMessageType.EXCEEDS_DAILY_DOSE,
-                    "Tổng liều 24h sẽ vượt ${maxDailyDose.toInt()}mg",
-                    "Đã dùng: ${last24hTotal.toInt()}mg. Đề xuất thêm: ${proposedDoseMg.toInt()}mg. Giới hạn: ${maxDailyDose.toInt()}mg"
+                    R.string.dose_exceeds_daily,
+                    listOf(maxDailyDose.toInt()),
+                    R.string.dose_exceeds_daily_detail,
+                    listOf(last24hTotal.toInt(), proposedDoseMg.toInt(), maxDailyDose.toInt())
                 ))
             }
         }
@@ -178,10 +190,14 @@ object DoseSafetyChecker {
             if (hoursSinceLast < minInterval) {
                 val remainingHours = (minInterval - hoursSinceLast).toInt()
                 val remainingMinutes = ((minInterval - hoursSinceLast) * 60 % 60).toInt()
+                val hoursPart = hoursSinceLast.toInt()
+                val minutesPart = ((hoursSinceLast * 60) % 60).toInt()
                 warnings.add(SafetyMessage(
                     SafetyMessageType.INTERVAL_TOO_SHORT,
-                    "Mới uống cách đây ${hoursSinceLast.toInt()}h${((hoursSinceLast * 60) % 60).toInt()}p",
-                    "Nên đợi thêm ${remainingHours}h${remainingMinutes}p nữa (khoảng cách tối thiểu: ${minInterval.toInt()}h)"
+                    R.string.dose_interval_short,
+                    listOf(hoursPart, minutesPart),
+                    R.string.dose_interval_wait,
+                    listOf(remainingHours, remainingMinutes, minInterval.toInt())
                 ))
             }
         }
@@ -198,8 +214,9 @@ object DoseSafetyChecker {
         if (weightKg == null) {
             warnings.add(SafetyMessage(
                 SafetyMessageType.MISSING_WEIGHT,
-                "Chưa có thông tin cân nặng của ${member.name}",
-                "Vui lòng cập nhật cân nặng trong hồ sơ thành viên để tính liều chính xác"
+                R.string.dose_missing_weight,
+                listOf(member.name),
+                R.string.dose_update_weight
             ))
             return
         }
@@ -208,8 +225,10 @@ object DoseSafetyChecker {
         if (maxForWeight != null && proposedDoseMg > maxForWeight) {
             errors.add(SafetyMessage(
                 SafetyMessageType.EXCEEDS_CHILD_DOSE,
-                "Liều ${proposedDoseMg.toInt()}mg vượt quá ${maxForWeight.toInt()}mg cho trẻ ${weightKg.toInt()}kg",
-                "Liều tối đa cho trẻ: ${monograph.childMaxMgPerKg?.toInt()}mg/kg × ${weightKg.toInt()}kg = ${maxForWeight.toInt()}mg"
+                R.string.dose_exceeds_child,
+                listOf(proposedDoseMg.toInt(), maxForWeight.toInt(), weightKg.toInt()),
+                R.string.dose_child_limit_detail,
+                listOf(monograph.childMaxMgPerKg?.toInt() ?: 0, weightKg.toInt(), maxForWeight.toInt())
             ))
         }
     }
@@ -233,8 +252,10 @@ object DoseSafetyChecker {
             if (totalAfterDose > elderlyMax * 0.8f) {
                 warnings.add(SafetyMessage(
                     SafetyMessageType.EXCEEDS_ELDERLY_DOSE,
-                    "Người cao tuổi nên dùng liều thấp hơn",
-                    "Liều tối đa khuyến cáo cho người cao tuổi: ${elderlyMax.toInt()}mg/ngày"
+                    R.string.dose_elderly_lower,
+                    emptyList(),
+                    R.string.dose_elderly_max,
+                    listOf(elderlyMax.toInt())
                 ))
             }
         }
@@ -257,3 +278,4 @@ object DoseSafetyChecker {
         return ChronoUnit.HOURS.between(dateTime, LocalDateTime.now()) < 24
     }
 }
+

@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.util
 
+import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine
 import com.superkent.familydrugcabinet.data.local.entity.EssentialMedicineRuleEntity
 import com.superkent.familydrugcabinet.data.local.entity.MemberEntity
@@ -214,23 +215,25 @@ object HealthTwinHelper {
     }
 
     /**
-     * Get display text for condition
+     * Get string resource ID for condition display text
+     * Returns Pair of (resId, formatArg) - formatArg is null if no formatting needed
      */
-    fun getConditionDisplayText(condition: String): String {
+    fun getConditionDisplayResId(condition: String): Pair<Int, String?> {
         return when {
-            condition == "EVERYONE" -> "Tất cả gia đình"
-            condition == "HAS_CHILD_UNDER_6" -> "Có trẻ dưới 6 tuổi"
-            condition == "HAS_CHILD_UNDER_12" -> "Có trẻ dưới 12 tuổi"
-            condition == "HAS_ELDERLY_OVER_60" -> "Có người cao tuổi (>60)"
-            condition == "HAS_PREGNANT_MEMBER" -> "Có người mang thai"
-            condition == "HAS_BREASTFEEDING_MEMBER" -> "Có mẹ cho con bú"
-            condition == "HAS_LIVER_ISSUE" -> "Có người bệnh gan"
-            condition == "HAS_KIDNEY_ISSUE" -> "Có người bệnh thận"
+            condition == "EVERYONE" -> Pair(R.string.condition_everyone, null)
+            condition == "HAS_CHILD_UNDER_6" -> Pair(R.string.condition_child_under_6, null)
+            condition == "HAS_CHILD_UNDER_12" -> Pair(R.string.condition_child_under_12, null)
+            condition == "HAS_ELDERLY_OVER_60" -> Pair(R.string.condition_elderly_over_60, null)
+            condition == "HAS_PREGNANT_MEMBER" -> Pair(R.string.condition_pregnant, null)
+            condition == "HAS_BREASTFEEDING_MEMBER" -> Pair(R.string.condition_breastfeeding, null)
+            condition == "HAS_LIVER_ISSUE" -> Pair(R.string.condition_liver_issue, null)
+            condition == "HAS_KIDNEY_ISSUE" -> Pair(R.string.condition_kidney_issue, null)
             condition.startsWith("HAS_CHRONIC:") -> {
                 val disease = condition.removePrefix("HAS_CHRONIC:")
-                "Có người bị $disease"
+                Pair(R.string.condition_chronic_prefix, disease)
             }
-            else -> condition
+            else -> Pair(0, condition) // Return 0 as fallback, use condition as raw string
         }
     }
 }
+

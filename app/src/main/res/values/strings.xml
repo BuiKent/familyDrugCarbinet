@@ -542,6 +542,67 @@
     <string name="kit_item_bp_monitor">Blood pressure monitor</string>
     <string name="kit_item_sleep">Sleep aid (if prescribed)</string>
     
+    <!-- Safety Warnings (AllergyWarningHelper) -->
+    <string name="warning_allergy">⚠️ %1$s may be allergic to %2$s</string>
+    <string name="warning_pregnancy">⚠️ This medicine requires caution during pregnancy</string>
+    <string name="warning_breastfeeding">⚠️ This medicine requires caution while breastfeeding</string>
+    <string name="warning_liver">⚠️ %1$s has liver issues - use with caution</string>
+    <string name="warning_kidney">⚠️ %1$s has kidney issues - use with caution</string>
+    <string name="warning_chronic_condition">⚠️ Note: %1$s has underlying condition \"%2$s\"</string>
+    
+    <!-- Drug Interaction Severity -->
+    <string name="severity_high">High severity - Avoid combination</string>
+    <string name="severity_moderate">Use with caution - Monitor</string>
+    <string name="severity_low">Minor interaction</string>
+    
+    <!-- Health Twin Conditions -->
+    <string name="condition_everyone">Whole family</string>
+    <string name="condition_child_under_6">Has child under 6 years</string>
+    <string name="condition_child_under_12">Has child under 12 years</string>
+    <string name="condition_elderly_over_60">Has elderly member (>60)</string>
+    <string name="condition_pregnant">Has pregnant member</string>
+    <string name="condition_breastfeeding">Has breastfeeding mother</string>
+    <string name="condition_liver_issue">Has member with liver disease</string>
+    <string name="condition_kidney_issue">Has member with kidney disease</string>
+    <string name="condition_chronic_prefix">Has member with %1$s</string>
+    
+    <!-- Scanner Form Keywords -->
+    <string name="form_tablet">Tablet</string>
+    <string name="form_syrup">Syrup</string>
+    <string name="form_drops">Drops</string>
+    <string name="form_cream">Cream</string>
+    <string name="form_gel">Gel</string>
+    <string name="form_injection">Injection</string>
+    <string name="form_powder">Powder sachet</string>
+    <string name="form_capsule">Capsule</string>
+    <string name="form_effervescent">Effervescent tablet</string>
+    <string name="form_suspension">Suspension</string>
+    <string name="form_solution">Oral solution</string>
+    <string name="form_suppository">Suppository</string>
+    
+    <!-- Validation Errors -->
+    <string name="error_name_required">Name is required</string>
+    
+    <!-- Default Cabinet -->
+    <string name="default_cabinet_name">Main House</string>
+    <string name="default_cabinet_description">Family Medicine Cabinet</string>
+    
+    <!-- Dose Safety Messages -->
+    <string name="dose_no_monograph">No dosage information for this medicine</string>
+    <string name="dose_refer_packaging">Please refer to usage instructions on packaging</string>
+    <string name="dose_exceeds_single">Exceeds max single dose of %1$dmg</string>
+    <string name="dose_exceeds_single_detail">Proposed: %1$dmg. Limit: %2$dmg</string>
+    <string name="dose_exceeds_daily">24h total will exceed %1$dmg</string>
+    <string name="dose_exceeds_daily_detail">Already used: %1$dmg. Adding: %2$dmg. Limit: %3$dmg</string>
+    <string name="dose_interval_short">Taken %1$dh%2$dm ago</string>
+    <string name="dose_interval_wait">Wait %1$dh%2$dm more (min interval: %3$dh)</string>
+    <string name="dose_missing_weight">No weight info for %1$s</string>
+    <string name="dose_update_weight">Please update weight in member profile for accurate dosing</string>
+    <string name="dose_exceeds_child">Dose %1$dmg exceeds %2$dmg for %3$dkg child</string>
+    <string name="dose_child_limit_detail">Max for child: %1$dmg/kg × %2$dkg = %3$dmg</string>
+    <string name="dose_elderly_lower">Elderly should use lower dose</string>
+    <string name="dose_elderly_max">Max recommended for elderly: %1$dmg/day</string>
+    
 </resources>
 
 

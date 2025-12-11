@@ -264,7 +264,11 @@ fun MedicineDetailScreen(
                                             )
                                             Spacer(modifier = Modifier.width(12.dp))
                                             Text(
-                                                text = warning.message,
+                                                text = if (warning.messageArgs.isEmpty()) {
+                                                    stringResource(warning.messageResId)
+                                                } else {
+                                                    stringResource(warning.messageResId, *warning.messageArgs.toTypedArray())
+                                                },
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = if (isDarkTheme) Color.White else Color.Black
                                             )
@@ -291,7 +295,8 @@ fun MedicineDetailScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 uiState.drugInteractions.forEach { interaction ->
                                     val severityColor = Color(com.superkent.familydrugcabinet.util.DrugInteractionHelper.getSeverityColor(interaction.severity))
-                                    val severityText = com.superkent.familydrugcabinet.util.DrugInteractionHelper.getSeverityText(interaction.severity)
+                                    val severityTextResId = com.superkent.familydrugcabinet.util.DrugInteractionHelper.getSeverityTextResId(interaction.severity)
+                                    val severityText = stringResource(severityTextResId)
                                     val otherDrug = if (interaction.drugA.equals(uiState.activeIngredient, ignoreCase = true)) interaction.drugB else interaction.drugA
                                     
                                     Surface(
@@ -832,18 +837,28 @@ private fun TakeDoseDialog(
                         Column(modifier = Modifier.padding(top = 8.dp)) {
                             // Errors
                             result.errors.forEach { error ->
+                                val errorText = if (error.messageArgs.isEmpty()) {
+                                    stringResource(error.messageResId)
+                                } else {
+                                    stringResource(error.messageResId, *error.messageArgs.toTypedArray())
+                                }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(Icons.Rounded.Cancel, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text(error.message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                                    Text(errorText, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                             // Warnings
                             result.warnings.forEach { warning ->
+                                val warningText = if (warning.messageArgs.isEmpty()) {
+                                    stringResource(warning.messageResId)
+                                } else {
+                                    stringResource(warning.messageResId, *warning.messageArgs.toTypedArray())
+                                }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(Icons.Rounded.Warning, null, tint = Color(0xFFF59E0B), modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text(warning.message, color = Color(0xFFF59E0B), style = MaterialTheme.typography.bodySmall)
+                                    Text(warningText, color = Color(0xFFF59E0B), style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                         }

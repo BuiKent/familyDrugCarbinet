@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity
 import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity
 import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
@@ -123,8 +124,8 @@ class DatabaseSeeder(
     private suspend fun seedDefaultCabinet() {
         try {
             val defaultCabinet = CabinetEntity(
-                name = "Nhà chính",
-                description = "Tủ thuốc gia đình",
+                name = context.getString(R.string.default_cabinet_name),
+                description = context.getString(R.string.default_cabinet_description),
                 isDefault = true,
                 sortOrder = 0
             )

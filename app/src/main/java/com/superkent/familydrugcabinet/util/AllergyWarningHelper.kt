@@ -1,31 +1,35 @@
 package com.superkent.familydrugcabinet.util
 
+import androidx.annotation.StringRes
+import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
 import com.superkent.familydrugcabinet.data.local.entity.MemberEntity
 
 /**
  * Data class representing a safety warning for medicine usage
+ * Uses string resource ID for i18n support
  */
 data class SafetyWarning(
     val type: WarningType,
-    val message: String,
+    @StringRes val messageResId: Int,
+    val messageArgs: List<String> = emptyList(),
     val severity: WarningSeverity = WarningSeverity.MEDIUM
 )
 
 enum class WarningType {
-    ALLERGY,           // Dị ứng với hoạt chất
-    PREGNANCY,         // Không dùng khi mang thai
-    BREASTFEEDING,     // Không dùng khi cho con bú
-    LIVER_ISSUE,       // Vấn đề về gan
-    KIDNEY_ISSUE,      // Vấn đề về thận
-    CHRONIC_CONDITION, // Bệnh nền khác
-    GENERAL            // Cảnh báo chung
+    ALLERGY,
+    PREGNANCY,
+    BREASTFEEDING,
+    LIVER_ISSUE,
+    KIDNEY_ISSUE,
+    CHRONIC_CONDITION,
+    GENERAL
 }
 
 enum class WarningSeverity {
-    LOW,    // Cần lưu ý
-    MEDIUM, // Cảnh báo
-    HIGH    // Nguy hiểm - cần tham khảo bác sĩ
+    LOW,
+    MEDIUM,
+    HIGH
 }
 
 /**
@@ -59,7 +63,8 @@ object AllergyWarningHelper {
             }) {
                 warnings.add(SafetyWarning(
                     type = WarningType.ALLERGY,
-                    message = "⚠️ ${member.name} có thể dị ứng với ${activeIngredient}",
+                    messageResId = R.string.warning_allergy,
+                    messageArgs = listOf(member.name, activeIngredient),
                     severity = WarningSeverity.HIGH
                 ))
             }
@@ -76,7 +81,7 @@ object AllergyWarningHelper {
             if (hasPregnancyWarning) {
                 warnings.add(SafetyWarning(
                     type = WarningType.PREGNANCY,
-                    message = "⚠️ Thuốc này cần thận trọng khi mang thai",
+                    messageResId = R.string.warning_pregnancy,
                     severity = WarningSeverity.HIGH
                 ))
             }
@@ -93,7 +98,7 @@ object AllergyWarningHelper {
             if (hasBreastfeedingWarning) {
                 warnings.add(SafetyWarning(
                     type = WarningType.BREASTFEEDING,
-                    message = "⚠️ Thuốc này cần thận trọng khi cho con bú",
+                    messageResId = R.string.warning_breastfeeding,
                     severity = WarningSeverity.HIGH
                 ))
             }
@@ -109,7 +114,8 @@ object AllergyWarningHelper {
             if (hasLiverWarning) {
                 warnings.add(SafetyWarning(
                     type = WarningType.LIVER_ISSUE,
-                    message = "⚠️ ${member.name} có vấn đề về gan - cần thận trọng",
+                    messageResId = R.string.warning_liver,
+                    messageArgs = listOf(member.name),
                     severity = WarningSeverity.MEDIUM
                 ))
             }
@@ -125,7 +131,8 @@ object AllergyWarningHelper {
             if (hasKidneyWarning) {
                 warnings.add(SafetyWarning(
                     type = WarningType.KIDNEY_ISSUE,
-                    message = "⚠️ ${member.name} có vấn đề về thận - cần thận trọng",
+                    messageResId = R.string.warning_kidney,
+                    messageArgs = listOf(member.name),
                     severity = WarningSeverity.MEDIUM
                 ))
             }
@@ -140,7 +147,8 @@ object AllergyWarningHelper {
                 if (condition.length > 3 && warningsLower.contains(condition)) {
                     warnings.add(SafetyWarning(
                         type = WarningType.CHRONIC_CONDITION,
-                        message = "⚠️ Lưu ý: ${member.name} có bệnh nền \"$condition\"",
+                        messageResId = R.string.warning_chronic_condition,
+                        messageArgs = listOf(member.name, condition),
                         severity = WarningSeverity.MEDIUM
                     ))
                     break // Only show one condition warning
@@ -165,3 +173,4 @@ object AllergyWarningHelper {
         return warnings.any { it.severity == WarningSeverity.HIGH }
     }
 }
+

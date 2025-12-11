@@ -161,7 +161,7 @@ class MedicineDetailViewModel(
                         quantity = item.inventory.quantity,
                         unit = item.inventory.unit,
                         expiryDate = expiryDate,
-                        expiryDisplay = expiryDate?.format(dateFormatter) ?: "Không rõ",
+                        expiryDisplay = expiryDate?.format(dateFormatter) ?: "-",
                         expiryStatus = expiryStatus,
                         locationNote = item.inventory.locationNote,
                         ownerName = ownerName,
@@ -171,7 +171,7 @@ class MedicineDetailViewModel(
                         safetySummary = monograph?.safetySummary,
                         commonSideEffects = monograph?.commonSideEffects,
                         specialWarnings = monograph?.specialWarnings,
-                        safetyWarnings = allWarnings.distinctBy { it.message },
+                        safetyWarnings = allWarnings.distinctBy { "${it.messageResId}:${it.messageArgs}" },
                         hasHighSeverityWarning = com.superkent.familydrugcabinet.util.AllergyWarningHelper.hasHighSeverityWarning(allWarnings),
                         members = uiMembers,
                         drugMonograph = monograph,
@@ -266,7 +266,7 @@ class MedicineDetailViewModel(
                 action = UsageActionType.ADDED_STOCK,
                 amount = amount,
                 unit = _uiState.value.unit,
-                note = "Thêm hàng"
+                note = "ADDED_STOCK"
             )
             // Update quantity
             val newQuantity = _uiState.value.quantity + amount

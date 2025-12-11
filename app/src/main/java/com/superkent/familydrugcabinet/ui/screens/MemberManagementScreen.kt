@@ -153,7 +153,7 @@ fun MemberCard(
                 )
                 if (member.yearOfBirth != null || member.weightKg != null) {
                     val info = listOfNotNull(
-                        member.yearOfBirth?.let { "Sinh năm $it" },
+                        member.yearOfBirth?.let { year -> stringResource(R.string.member_born_year, year) },
                         member.weightKg?.let { "${it}kg" }
                     ).joinToString(" • ")
                     Text(
@@ -214,7 +214,7 @@ fun EditMemberDialog(
                         value = uiState.name,
                         onValueChange = viewModel::updateName,
                         label = stringResource(R.string.member_name),
-                        error = uiState.nameError
+                        error = uiState.nameErrorResId?.let { stringResource(it) }
                     )
 
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

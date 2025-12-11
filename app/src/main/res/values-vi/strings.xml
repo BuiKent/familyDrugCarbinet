@@ -533,6 +533,67 @@
     <string name="kit_item_bp_monitor">Máy đo huyết áp</string>
     <string name="kit_item_sleep">Thuốc ngủ (nếu được kê)</string>
     
+    <!-- Safety Warnings (AllergyWarningHelper) -->
+    <string name="warning_allergy">⚠️ %1$s có thể dị ứng với %2$s</string>
+    <string name="warning_pregnancy">⚠️ Thuốc này cần thận trọng khi mang thai</string>
+    <string name="warning_breastfeeding">⚠️ Thuốc này cần thận trọng khi cho con bú</string>
+    <string name="warning_liver">⚠️ %1$s có vấn đề về gan - cần thận trọng</string>
+    <string name="warning_kidney">⚠️ %1$s có vấn đề về thận - cần thận trọng</string>
+    <string name="warning_chronic_condition">⚠️ Lưu ý: %1$s có bệnh nền \"%2$s\"</string>
+    
+    <!-- Drug Interaction Severity -->
+    <string name="severity_high">Mức độ cao - Tránh phối hợp</string>
+    <string name="severity_moderate">Cần thận trọng - Theo dõi</string>
+    <string name="severity_low">Tương tác nhẹ</string>
+    
+    <!-- Health Twin Conditions -->
+    <string name="condition_everyone">Tất cả gia đình</string>
+    <string name="condition_child_under_6">Có trẻ dưới 6 tuổi</string>
+    <string name="condition_child_under_12">Có trẻ dưới 12 tuổi</string>
+    <string name="condition_elderly_over_60">Có người cao tuổi (>60)</string>
+    <string name="condition_pregnant">Có người mang thai</string>
+    <string name="condition_breastfeeding">Có mẹ cho con bú</string>
+    <string name="condition_liver_issue">Có người bệnh gan</string>
+    <string name="condition_kidney_issue">Có người bệnh thận</string>
+    <string name="condition_chronic_prefix">Có người bị %1$s</string>
+    
+    <!-- Scanner Form Keywords -->
+    <string name="form_tablet">Viên nén</string>
+    <string name="form_syrup">Siro</string>
+    <string name="form_drops">Nhỏ giọt</string>
+    <string name="form_cream">Kem bôi</string>
+    <string name="form_gel">Gel</string>
+    <string name="form_injection">Ống tiêm</string>
+    <string name="form_powder">Gói bột</string>
+    <string name="form_capsule">Viên nang</string>
+    <string name="form_effervescent">Viên sủi</string>
+    <string name="form_suspension">Hỗn dịch</string>
+    <string name="form_solution">Dung dịch uống</string>
+    <string name="form_suppository">Thuốc đặt</string>
+    
+    <!-- Validation Errors -->
+    <string name="error_name_required">Tên không được để trống</string>
+    
+    <!-- Default Cabinet -->
+    <string name="default_cabinet_name">Nhà chính</string>
+    <string name="default_cabinet_description">Tủ thuốc gia đình</string>
+    
+    <!-- Dose Safety Messages -->
+    <string name="dose_no_monograph">Không có thông tin liều lượng cho thuốc này</string>
+    <string name="dose_refer_packaging">Vui lòng tham khảo hướng dẫn sử dụng trên bao bì</string>
+    <string name="dose_exceeds_single">Vượt quá liều tối đa %1$dmg/lần</string>
+    <string name="dose_exceeds_single_detail">Liều đề xuất: %1$dmg. Giới hạn: %2$dmg</string>
+    <string name="dose_exceeds_daily">Tổng liều 24h sẽ vượt %1$dmg</string>
+    <string name="dose_exceeds_daily_detail">Đã dùng: %1$dmg. Đề xuất thêm: %2$dmg. Giới hạn: %3$dmg</string>
+    <string name="dose_interval_short">Mới uống cách đây %1$dh%2$dm</string>
+    <string name="dose_interval_wait">Nên đợi thêm %1$dh%2$dm nữa (khoảng cách tối thiểu: %3$dh)</string>
+    <string name="dose_missing_weight">Chưa có thông tin cân nặng của %1$s</string>
+    <string name="dose_update_weight">Vui lòng cập nhật cân nặng trong hồ sơ thành viên để tính liều chính xác</string>
+    <string name="dose_exceeds_child">Liều %1$dmg vượt quá %2$dmg cho trẻ %3$dkg</string>
+    <string name="dose_child_limit_detail">Liều tối đa cho trẻ: %1$dmg/kg × %2$dkg = %3$dmg</string>
+    <string name="dose_elderly_lower">Người cao tuổi nên dùng liều thấp hơn</string>
+    <string name="dose_elderly_max">Liều tối đa khuyến cáo cho người cao tuổi: %1$dmg/ngày</string>
+    
 </resources>
 
 

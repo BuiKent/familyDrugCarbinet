@@ -1,9 +1,11 @@
 package com.superkent.familydrugcabinet.ui.cabinet
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.AppDatabase
 import com.superkent.familydrugcabinet.data.local.entity.MemberEntity
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +29,7 @@ data class MemberManagementUiState(
     val isPregnant: Boolean = false,
     val isBreastfeeding: Boolean = false,
     
-    val nameError: String? = null,
+    @StringRes val nameErrorResId: Int? = null,
     val isSaving: Boolean = false
 )
 
@@ -63,7 +65,7 @@ class MemberManagementViewModel(
                 notes = "",
                 isPregnant = false,
                 isBreastfeeding = false,
-                nameError = null
+                nameErrorResId = null
             )
         }
     }
@@ -81,7 +83,7 @@ class MemberManagementViewModel(
                 notes = member.notes ?: "",
                 isPregnant = member.isPregnant,
                 isBreastfeeding = member.isBreastfeeding,
-                nameError = null
+                nameErrorResId = null
             )
         }
     }
@@ -91,7 +93,7 @@ class MemberManagementViewModel(
     }
 
     fun updateName(value: String) {
-        _uiState.update { it.copy(name = value, nameError = null) }
+        _uiState.update { it.copy(name = value, nameErrorResId = null) }
     }
 
     fun updateBirthYear(value: String) {
@@ -132,7 +134,7 @@ class MemberManagementViewModel(
         val state = uiState.value
         
         if (state.name.isBlank()) {
-            _uiState.update { it.copy(nameError = "Tên không được để trống") }
+            _uiState.update { it.copy(nameErrorResId = R.string.error_name_required) }
             return
         }
 

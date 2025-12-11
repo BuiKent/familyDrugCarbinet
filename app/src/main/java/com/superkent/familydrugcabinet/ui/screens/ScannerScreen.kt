@@ -291,7 +291,7 @@ fun ScannerScreen(
                     Button(onClick = { isScanning = true }) {
                         Icon(Icons.Rounded.Refresh, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Quét lại")
+                        Text(stringResource(R.string.scanner_rescan))
                     }
                 }
             }
@@ -423,25 +423,29 @@ private fun parseOcrText(text: String): ScannedMedicineInfo {
     val strengthRegex = Regex("(\\d+(?:\\.\\d+)?\\s*(mg|ml|g|mcg|IU))", RegexOption.IGNORE_CASE)
     val strength = strengthRegex.find(text)?.value
     
-    // Try to find form
+    // Try to find form - use keyword detection only, display name resolved via string resources at UI layer
+    // Map: detection keywords -> form key (for i18n lookup)
     val formKeywords = listOf(
-        "viên" to "Viên nén",
-        "tablet" to "Viên nén",
-        "siro" to "Siro",
-        "syrup" to "Siro",
-        "drops" to "Nhỏ giọt",
-        "cream" to "Kem bôi",
-        "gel" to "Gel",
-        "ống" to "Ống tiêm",
-        "gói" to "Gói bột"
+        listOf("viên", "tablet", "viên nén", "tab") to "tablet",
+        listOf("siro", "syrup", "si-rô") to "syrup",
+        listOf("drops", "nhỏ giọt", "nhỏ mắt", "nhỏ mũi") to "drops",
+        listOf("cream", "kem", "kem bôi") to "cream",
+        listOf("gel") to "gel",
+        listOf("ống", "injection", "tiêm") to "injection",
+        listOf("gói", "powder", "bột", "sachet") to "powder",
+        listOf("viên nang", "capsule", "nang mềm") to "capsule",
+        listOf("viên sủi", "effervescent", "sủi") to "effervescent",
+        listOf("hỗn dịch", "suspension") to "suspension",
+        listOf("dung dịch", "solution", "dịch uống") to "solution",
+        listOf("thuốc đặt", "suppository", "đặt hậu môn") to "suppository"
     )
-    val form = formKeywords.firstOrNull { (keyword, _) ->
-        text.contains(keyword, ignoreCase = true)
+    val formKey = formKeywords.firstOrNull { (keywords, _) ->
+        keywords.any { keyword -> text.contains(keyword, ignoreCase = true) }
     }?.second
     
     return ScannedMedicineInfo(
         name = name?.trim(),
         strength = strength,
-        form = form
+        form = formKey // Return form key, resolve display name via string resource at UI layer
     )
 }

@@ -1,5 +1,7 @@
 package com.superkent.familydrugcabinet.util
 
+import androidx.annotation.StringRes
+import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.dao.DrugInteractionDao
 import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity
 import com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity
@@ -55,13 +57,14 @@ object DrugInteractionHelper {
     }
 
     /**
-     * Get severity display text
+     * Get severity string resource ID for i18n support
      */
-    fun getSeverityText(severity: InteractionSeverity): String {
+    @StringRes
+    fun getSeverityTextResId(severity: InteractionSeverity): Int {
         return when (severity) {
-            InteractionSeverity.HIGH -> "Mức độ cao - Tránh phối hợp"
-            InteractionSeverity.MODERATE -> "Cần thận trọng - Theo dõi"
-            InteractionSeverity.LOW -> "Tương tác nhẹ"
+            InteractionSeverity.HIGH -> R.string.severity_high
+            InteractionSeverity.MODERATE -> R.string.severity_moderate
+            InteractionSeverity.LOW -> R.string.severity_low
         }
     }
 
@@ -76,3 +79,4 @@ object DrugInteractionHelper {
         }
     }
 }
+
