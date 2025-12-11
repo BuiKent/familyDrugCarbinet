@@ -10,6 +10,7 @@ import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity
 import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
 import com.superkent.familydrugcabinet.data.local.entity.EssentialMedicineRuleEntity
 import com.superkent.familydrugcabinet.data.local.entity.MedicineGroupEntity
+import com.superkent.familydrugcabinet.data.local.entity.MedicineNameEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withContext
@@ -55,6 +56,9 @@ class DatabaseSeeder(
             
             // Seed essential medicine rules (Health Twin)
             seedEssentialMedicineRules()
+            
+            // Seed medicine names for OCR matching
+            seedMedicineNames()
             
             Log.d(tag, "Database seeding complete")
         } catch (e: Exception) {
@@ -162,6 +166,40 @@ class DatabaseSeeder(
             Log.e(tag, "Error checking essential medicine rules", e)
         }
     }
+    
+    private suspend fun seedMedicineNames() {
+        try {
+            val count = database.medicineNameDao().count()
+            if (count > 0) {
+                Log.d(tag, "Medicine names already seeded ($count records)")
+                return
+            }
+            
+            val jsonString = context.assets.open("seed/medicine_names.json").bufferedReader().use { it.readText() }
+            val type = object : TypeToken<List<MedicineNameJson>>() {}.type
+            val items: List<MedicineNameJson> = gson.fromJson(jsonString, type)
+            
+            val entities = items.map { item ->
+                MedicineNameEntity(
+                    name = item.name,
+                    aliases = item.aliases.joinToString(","),
+                    category = item.category
+                )
+            }
+            
+            database.medicineNameDao().insertAll(entities)
+            Log.d(tag, "Seeded ${entities.size} medicine names")
+        } catch (e: Exception) {
+            Log.e(tag, "Error seeding medicine names", e)
+        }
+    }
+    
+    // Helper data class for JSON parsing
+    private data class MedicineNameJson(
+        val name: String,
+        val aliases: List<String>,
+        val category: String
+    )
 
     companion object {
         @Volatile
