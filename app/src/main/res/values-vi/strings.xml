@@ -10,6 +10,7 @@
     <string name="nav_schedule">Lịch uống</string>
     <string name="nav_history">Lịch sử</string>
     <string name="nav_settings">Cài đặt</string>
+    <string name="nav_scan">Quét</string>
     
     <!-- Home Screen -->
     <string name="home_welcome">Chào mừng bạn</string>
