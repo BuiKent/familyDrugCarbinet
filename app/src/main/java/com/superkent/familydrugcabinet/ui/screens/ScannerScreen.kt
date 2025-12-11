@@ -86,6 +86,14 @@ fun ScannerScreen(
     var scannedInfo by remember { mutableStateOf<ScannedMedicineInfo?>(null) }
     var isScanning by remember { mutableStateOf(true) }
     
+    // Multi-page support (Phase 9.3)
+    var scannedPages by remember { mutableStateOf<List<String>>(emptyList()) }
+    var showMultiPageSheet by remember { mutableStateOf(false) }
+    
+    // Error handling state (Phase 9.4)
+    var scanErrorMessage by remember { mutableStateOf<String?>(null) }
+    var lowConfidenceWarning by remember { mutableStateOf(false) }
+    
     // Camera permission
     var hasCameraPermission by remember {
         mutableStateOf(
@@ -360,6 +368,76 @@ fun ScannerScreen(
                     }
                 }
             }
+        }
+    }
+    
+    // Multi-page Bottom Sheet (Phase 9.3)
+    if (showMultiPageSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showMultiPageSheet = false }
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.scanner_pages_count, scannedPages.size),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            showMultiPageSheet = false
+                            isScanning = true
+                            scannedInfo = null
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(Icons.Rounded.Add, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.scanner_add_page))
+                    }
+                    Button(
+                        onClick = {
+                            showMultiPageSheet = false
+                            // Merge all pages and navigate to review
+                            val mergedText = scannedPages.joinToString("\n\n")
+                            val parsed = parseOcrText(mergedText)
+                            onScanComplete(parsed.copy(rawText = mergedText))
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(Icons.Rounded.Done, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.scanner_continue_reading))
+                    }
+                }
+            }
+        }
+    }
+    
+    // Error Snackbar (Phase 9.4)
+    scanErrorMessage?.let { errorMsg ->
+        Snackbar(
+            modifier = Modifier.padding(16.dp),
+            action = {
+                TextButton(onClick = { 
+                    scanErrorMessage = null
+                    isScanning = true 
+                }) {
+                    Text(stringResource(R.string.scanner_rescan))
+                }
+            }
+        ) {
+            Text(errorMsg)
         }
     }
 }
