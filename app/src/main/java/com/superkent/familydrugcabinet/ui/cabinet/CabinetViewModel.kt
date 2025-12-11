@@ -15,6 +15,7 @@ import com.superkent.familydrugcabinet.ui.components.MedicineGroupUi
 import com.superkent.familydrugcabinet.ui.components.SearchResult
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.DelicateCoroutinesApi
 
 /**
  * Filter options for medicine groups
@@ -245,6 +246,7 @@ class CabinetViewModel(
                     
                     // Seed database on first run
                     val seeder = DatabaseSeeder.getInstance(context)
+                    @OptIn(DelicateCoroutinesApi::class)
                     kotlinx.coroutines.GlobalScope.launch {
                         seeder.seedIfEmpty()
                     }
