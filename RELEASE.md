@@ -53,12 +53,13 @@ AD_UNIT_APP_OPEN=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 
 **TODO:**
 1. Set up Google Play Console with in-app product:
-   - Product ID: `premium_lifetime`
+   - Product ID: `lifetime_premium`
+   - Purchase Option ID: `lifetime-premium-option`
    - Price: Configure in Play Console
 
 2. Add Play Billing dependency to `build.gradle.kts`:
    ```kotlin
-   implementation("com.android.billingclient:billing-ktx:7.0.0")
+   implementation("com.android.billingclient:billing-ktx:7.1.1")
    ```
 
 3. Create `BillingManager.kt`:
