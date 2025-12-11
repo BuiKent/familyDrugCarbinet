@@ -136,6 +136,21 @@ fun MainApp() {
                         ),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
+                    // Banner Ad (on all screens except onboarding/premium)
+                    // Placed ABOVE bottom nav for better UX (nav always at bottom)
+                    com.superkent.familydrugcabinet.ads.BannerAd(
+                        onNavigateToPremium = {
+                            navController.navigate(Screen.Premium.route)
+                        }
+                    )
+                    
+                    // Spacing between banner and bottom nav
+                    if (showBottomMenu) {
+                        androidx.compose.foundation.layout.Spacer(
+                            modifier = Modifier.height(4.dp)
+                        )
+                    }
+                    
                     // Bottom Navigation Bar (only on main screens)
                     if (showBottomMenu) {
                         BottomNavigationBar(
@@ -164,19 +179,7 @@ fun MainApp() {
                                 }
                             }
                         )
-                        
-                        // Spacing between bottom nav and banner
-                        androidx.compose.foundation.layout.Spacer(
-                            modifier = Modifier.height(4.dp)
-                        )
                     }
-                    
-                    // Banner Ad (on all screens except onboarding/premium)
-                    com.superkent.familydrugcabinet.ads.BannerAd(
-                        onNavigateToPremium = {
-                            navController.navigate(Screen.Premium.route)
-                        }
-                    )
                 }
             }
         }
