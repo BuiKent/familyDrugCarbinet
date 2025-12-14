@@ -174,7 +174,7 @@
     <string name="dialog_guest">Guest (No profile saved)</string>
     <string name="dialog_dose_amount">Dose amount (%1$s)</string>
     <string name="dialog_notes_optional">Notes (optional)</string>
-    <string name="dialog_notes_placeholder">E.g., After meal...</string>
+    <string name="dialog_notes_placeholder">E.g., After meal…</string>
     <string name="dialog_unsafe">Unsafe</string>
     <string name="dialog_confirm">Confirm</string>
     <string name="dialog_cancel">Cancel</string>
@@ -200,7 +200,7 @@
     <string name="add_duplicate_confirm_question">Do you still want to add this medicine?</string>
     <string name="add_duplicate_continue">Continue adding</string>
     <string name="add_duplicate_choose_other">Choose another</string>
-    <string name="add_search_ingredient">Search active ingredient...</string>
+    <string name="add_search_ingredient">Search active ingredient…</string>
     <string name="add_manual_entry">Manual entry</string>
     <string name="add_manual_entry_desc">Not selecting from drug reference</string>
     <string name="add_scan_box">📷 Scan medicine box</string>
@@ -278,9 +278,9 @@
     <string name="member_birth_year">Year of birth</string>
     <string name="member_weight_kg">Weight (kg)</string>
     <string name="member_allergies">Drug allergies</string>
-    <string name="member_allergies_hint">Example: Penicillin, Aspirin...</string>
+    <string name="member_allergies_hint">Example: Penicillin, Aspirin…</string>
     <string name="member_conditions">Chronic conditions</string>
-    <string name="member_conditions_hint">Example: Hypertension, Gastric...</string>
+    <string name="member_conditions_hint">Example: Hypertension, Gastric…</string>
     <string name="member_notes">Other notes</string>
     <string name="member_pregnant">Currently pregnant</string>
     <string name="member_breastfeeding">Currently breastfeeding</string>
@@ -354,7 +354,7 @@
     <!-- DrugReferenceScreen -->
     <string name="drug_ref_title">Drug Reference</string>
     <string name="drug_ref_back">Back</string>
-    <string name="drug_ref_search_hint">Search ingredients, indications...</string>
+    <string name="drug_ref_search_hint">Search ingredients, indications…</string>
     <string name="drug_ref_clear">Clear</string>
     <string name="drug_ref_count">%1$d active ingredients</string>
     <string name="drug_ref_no_results">No results found</string>
@@ -388,7 +388,7 @@
     <string name="scan_cabinet_back">Back</string>
     <string name="scan_cabinet_permission">Camera permission required</string>
     <string name="scan_cabinet_grant">Grant permission</string>
-    <string name="scan_cabinet_scanning">Scanning cabinet...</string>
+    <string name="scan_cabinet_scanning">Scanning cabinet…</string>
     <string name="scan_cabinet_detected">Detected (%1$d)</string>
     <string name="scan_cabinet_rescan">Rescan</string>
     <string name="scan_cabinet_no_results">No medicine names detected</string>

@@ -1,4 +1,5 @@
 package com.superkent.familydrugcabinet.data
+import android.annotation.SuppressLint
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -28,7 +29,8 @@ class SettingsStore(private val context: Context) {
         
         @Volatile
         private var INSTANCE: SettingsStore? = null
-        
+
+        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context): SettingsStore {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: SettingsStore(context.applicationContext).also { INSTANCE = it }

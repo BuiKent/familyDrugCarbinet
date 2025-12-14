@@ -309,7 +309,7 @@ private fun Step1SelectGroup(
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = MedicineGroupLabel(group.id, group.label),
+                        text = medicineGroupLabel(group.id, group.label),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -601,7 +601,7 @@ private fun Step4InventoryInfo(
                 FilterChip(
                     selected = uiState.selectedCabinet?.id == cabinet.id,
                     onClick = { viewModel.selectCabinet(cabinet) },
-                    label = { Text(CabinetLabel(cabinet.name)) }
+                    label = { Text(cabinetLabel(cabinet.name)) }
                 )
             }
         }

@@ -220,7 +220,7 @@ fun getGroupColor(colorKey: String): Color {
  * Helper function to translate medicine group ID to localized label
  */
 @Composable
-fun MedicineGroupLabel(groupId: String, fallbackLabel: String): String {
+fun medicineGroupLabel(groupId: String, fallbackLabel: String): String {
     return when (groupId.lowercase()) {
         "pain_fever", "pain-fever" -> stringResource(R.string.group_pain_fever)
         "blood_pressure", "blood-pressure" -> stringResource(R.string.group_blood_pressure)
@@ -240,7 +240,7 @@ fun MedicineGroupLabel(groupId: String, fallbackLabel: String): String {
  * Helper function to translate cabinet name to localized label
  */
 @Composable
-fun CabinetLabel(name: String): String {
+fun cabinetLabel(name: String): String {
     return when (name) {
         "Nhà chính" -> stringResource(R.string.cabinet_main_house)
         "Tủ thuốc gia đình" -> stringResource(R.string.cabinet_family_cabinet)
@@ -295,7 +295,7 @@ fun GroupCard(
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = MedicineGroupLabel(group.id, group.label),
+                    text = medicineGroupLabel(group.id, group.label),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2,

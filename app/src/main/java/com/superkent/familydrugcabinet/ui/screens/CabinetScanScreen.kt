@@ -359,7 +359,7 @@ private fun CabinetCameraPreview(
     val currentIsScanning by rememberUpdatedState(isScanning)
     val previewView = remember { PreviewView(context) }
     
-    var lastScanTime by remember { mutableStateOf(0L) }
+    var lastScanTime by remember { mutableLongStateOf(0L) }
     
     DisposableEffect(Unit) {
         onDispose {

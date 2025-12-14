@@ -242,13 +242,10 @@ fun AdaptiveBannerAd(
     
     var adLoaded by remember { mutableStateOf(false) }
     
+    val configuration = LocalConfiguration.current
     val adView = remember {
         AdView(context).apply {
-            val displayMetrics = context.resources.displayMetrics
-            val adWidthPixels = displayMetrics.widthPixels.toFloat()
-            val density = displayMetrics.density
-            val adWidth = (adWidthPixels / density).toInt()
-            
+            val adWidth = configuration.screenWidthDp
             setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, adWidth))
             this.adUnitId = adUnitId
             

@@ -2,9 +2,8 @@ package com.superkent.familydrugcabinet.ads
 
 import android.app.Activity
 import android.app.Application
-import android.content.Context
-import android.os.Bundle
 import android.util.Log
+
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
@@ -27,7 +26,7 @@ import kotlinx.coroutines.launch
  * - Interstitial Ads
  * - App Open Ads
  */
-object AdManager : Application.ActivityLifecycleCallbacks {
+object AdManager {
     private const val TAG = "AdManager"
     
     // Ad Unit IDs from BuildConfig
@@ -43,7 +42,7 @@ object AdManager : Application.ActivityLifecycleCallbacks {
     private var isLoadingInterstitial = false
     private var isLoadingAppOpen = false
     private var isShowingAd = false
-    private var currentActivity: Activity? = null
+
     private var loadTime: Long = 0
     private var application: Application? = null
     private var premiumManager: PremiumManager? = null
@@ -81,7 +80,6 @@ object AdManager : Application.ActivityLifecycleCallbacks {
                 loadAppOpenAd()
             }
         }
-        application.registerActivityLifecycleCallbacks(this)
     }
     
     // ==================== Interstitial Ads ====================
@@ -93,7 +91,7 @@ object AdManager : Application.ActivityLifecycleCallbacks {
      * Load an interstitial ad
      */
     fun loadInterstitialAd() {
-        val app = application ?: return
+        val app = this.application ?: return
         if (isLoadingInterstitial || interstitialAd != null || !adsEnabled) return
         
         isLoadingInterstitial = true
@@ -320,32 +318,6 @@ object AdManager : Application.ActivityLifecycleCallbacks {
             }
             
             ad.show(activity)
-        }
-    }
-    
-    // ==================== Activity Lifecycle ====================
-    
-    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-    
-    // Note: App Open ad is NOT auto-shown here anymore
-    // It should be triggered explicitly from HomeScreen
-    override fun onActivityStarted(activity: Activity) {
-        currentActivity = activity
-    }
-    
-    override fun onActivityResumed(activity: Activity) {
-        currentActivity = activity
-    }
-    
-    override fun onActivityPaused(activity: Activity) {}
-    
-    override fun onActivityStopped(activity: Activity) {}
-    
-    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
-    
-    override fun onActivityDestroyed(activity: Activity) {
-        if (currentActivity == activity) {
-            currentActivity = null
         }
     }
     

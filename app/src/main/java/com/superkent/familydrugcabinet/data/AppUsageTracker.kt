@@ -1,4 +1,5 @@
 package com.superkent.familydrugcabinet.data
+import android.annotation.SuppressLint
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -34,6 +35,7 @@ class AppUsageTracker private constructor(private val context: Context) {
         @Volatile
         private var INSTANCE: AppUsageTracker? = null
         
+        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context): AppUsageTracker {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: AppUsageTracker(context.applicationContext).also { INSTANCE = it }

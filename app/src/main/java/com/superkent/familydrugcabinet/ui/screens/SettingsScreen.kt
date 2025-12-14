@@ -60,6 +60,7 @@ import com.superkent.familydrugcabinet.ui.theme.ElectricCyan
 import com.superkent.familydrugcabinet.ui.theme.ElectricOrange
 import com.superkent.familydrugcabinet.ui.theme.LightElectricCyan
 import com.superkent.familydrugcabinet.ui.theme.MidnightBlue
+import androidx.core.net.toUri
 
 /**
  * Settings Screen - App settings with glass morphism UI
@@ -201,6 +202,8 @@ fun SettingsScreen(
     val shareSubject = stringResource(R.string.share_subject)
     val shareText = stringResource(R.string.share_text, context.packageName)
     val shareVia = stringResource(R.string.share_via)
+    val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
+    val termsOfServiceUrl = stringResource(R.string.terms_of_service_url)
     
     GlassScaffold(
         topBar = {
@@ -634,7 +637,7 @@ fun SettingsScreen(
                     onClick = {
                         val intent = Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}")
+                            "https://play.google.com/store/apps/details?id=${context.packageName}".toUri()
                         )
                         context.startActivity(intent)
                     }
@@ -752,8 +755,7 @@ fun SettingsScreen(
                 BlurredGlassCard(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        val url = context.getString(R.string.privacy_policy_url)
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        val intent = Intent(Intent.ACTION_VIEW, privacyPolicyUrl.toUri())
                         try {
                             context.startActivity(intent)
                         } catch (e: Exception) {
@@ -801,8 +803,7 @@ fun SettingsScreen(
                 BlurredGlassCard(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        val url = context.getString(R.string.terms_of_service_url)
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        val intent = Intent(Intent.ACTION_VIEW, termsOfServiceUrl.toUri())
                         try {
                             context.startActivity(intent)
                         } catch (e: Exception) {

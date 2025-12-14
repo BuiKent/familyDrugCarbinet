@@ -110,6 +110,8 @@ android {
         }
     }
     
+
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -123,7 +125,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.activity.compose)
-    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("androidx.appcompat:appcompat:1.7.1")
     
     // Jetpack Compose
     implementation(platform(libs.androidx.compose.bom))
@@ -137,13 +139,13 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     
     // DataStore Preferences
-    implementation("androidx.datastore:datastore-preferences:1.1.2")
+    implementation("androidx.datastore:datastore-preferences:1.2.0")
     
     // Google Mobile Ads (AdMob)
-    implementation("com.google.android.gms:play-services-ads:23.5.0")
+    implementation("com.google.android.gms:play-services-ads:24.9.0")
     
     // Google Play Billing
-    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    implementation("com.android.billingclient:billing-ktx:8.2.0")
     
     // Room Database
     implementation(libs.androidx.room.runtime)
@@ -167,11 +169,11 @@ dependencies {
     implementation(libs.mlkit.text.recognition)
     
     // Guava for CameraX ListenableFuture
-    implementation("androidx.concurrent:concurrent-futures-ktx:1.2.0")
-    implementation("com.google.guava:guava:33.3.0-android")
+    implementation("androidx.concurrent:concurrent-futures-ktx:1.3.0")
+    implementation("com.google.guava:guava:33.5.0-android")
     
     // Gson for JSON parsing
-    implementation("com.google.code.gson:gson:2.10.1")
+    implementation("com.google.code.gson:gson:2.13.2")
     
     // Testing
     testImplementation(libs.junit)
@@ -183,7 +185,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     
     // Java 8+ API desugaring (for java.time on API < 26)
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.2")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }
 
 // Room schema configuration (Room plugin 2.7.0+)

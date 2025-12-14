@@ -400,7 +400,7 @@ private fun CabinetSelectorRow(
             FilterChip(
                 selected = selectedCabinetId == cabinet.id,
                 onClick = { onCabinetChange(cabinet.id) },
-                label = { Text(CabinetLabel(cabinet.name)) },
+                label = { Text(cabinetLabel(cabinet.name)) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer

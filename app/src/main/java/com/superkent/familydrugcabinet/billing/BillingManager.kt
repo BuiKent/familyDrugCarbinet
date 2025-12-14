@@ -53,7 +53,11 @@ class BillingManager private constructor(
     // Billing client
     private val billingClient: BillingClient = BillingClient.newBuilder(context)
         .setListener(this)
-        .enablePendingPurchases()
+        .enablePendingPurchases(
+            PendingPurchasesParams.newBuilder()
+                .enableOneTimeProducts()
+                .build()
+        )
         .build()
 
     // UI State
@@ -122,10 +126,17 @@ class BillingManager private constructor(
             .setProductList(productList)
             .build()
 
-        billingClient.queryProductDetailsAsync(params) { billingResult, productDetailsList ->
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                billingClient.queryProductDetails(params)
+            }
+            
+            val billingResult = result.billingResult
+            val productDetailsList = result.productDetailsList
+            
             if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                if (productDetailsList.isNotEmpty()) {
-                    productDetails = productDetailsList.first()
+                if (!productDetailsList.isNullOrEmpty()) {
+                    productDetails = productDetailsList.firstOrNull()
                     val price = productDetails?.oneTimePurchaseOfferDetails?.formattedPrice
                     _formattedPrice.value = price ?: "$9.99"
                     _billingState.value = BillingState.Ready(productDetails)

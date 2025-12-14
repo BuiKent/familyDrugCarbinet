@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.SettingsStore
 import com.superkent.familydrugcabinet.ui.components.GlassButton
@@ -275,6 +276,9 @@ fun OnboardingScreen(
                         val termsStart = fullText.indexOf(termsText)
                         val termsEnd = termsStart + termsText.length
                         
+                        val privacyUrl = stringResource(R.string.privacy_policy_url)
+                        val termsUrl = stringResource(R.string.terms_of_service_url)
+                        
                         val agreementText = buildAnnotatedString {
                             append(fullText)
                             
@@ -289,7 +293,7 @@ fun OnboardingScreen(
                             )
                             addStringAnnotation(
                                 tag = "PRIVACY",
-                                annotation = context.getString(R.string.privacy_policy_url),
+                                annotation = privacyUrl,
                                 start = privacyStart,
                                 end = privacyEnd
                             )
@@ -305,7 +309,7 @@ fun OnboardingScreen(
                             )
                             addStringAnnotation(
                                 tag = "TERMS",
-                                annotation = context.getString(R.string.terms_of_service_url),
+                                annotation = termsUrl,
                                 start = termsStart,
                                 end = termsEnd
                             )
@@ -328,7 +332,7 @@ fun OnboardingScreen(
                                     start = offset,
                                     end = offset
                                 ).firstOrNull()?.let {
-                                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(it.item))
+                                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, it.item.toUri())
                                     context.startActivity(intent)
                                     return@ClickableText
                                 }
@@ -338,7 +342,7 @@ fun OnboardingScreen(
                                     start = offset,
                                     end = offset
                                 ).firstOrNull()?.let {
-                                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(it.item))
+                                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, it.item.toUri())
                                     context.startActivity(intent)
                                 }
                             }

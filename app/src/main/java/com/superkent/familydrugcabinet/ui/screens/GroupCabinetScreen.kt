@@ -52,7 +52,7 @@ fun GroupCabinetScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = if (uiState.groupLabel.isEmpty()) stringResource(R.string.group_title_default) else MedicineGroupLabel(groupId, uiState.groupLabel),
+                        text = if (uiState.groupLabel.isEmpty()) stringResource(R.string.group_title_default) else medicineGroupLabel(groupId, uiState.groupLabel),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = if (isDarkTheme) Color.White else Color.Black
@@ -260,7 +260,7 @@ private fun EmptyGroupState(
     modifier: Modifier = Modifier
 ) {
     val isDarkTheme = isSystemInDarkTheme()
-    val translatedLabel = MedicineGroupLabel(groupId, groupLabel)
+    val translatedLabel = medicineGroupLabel(groupId, groupLabel)
     
     BlurredGlassCard(
         modifier = modifier,
