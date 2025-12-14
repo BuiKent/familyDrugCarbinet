@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.data.local
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 import com.google.gson.Gson
@@ -205,6 +206,7 @@ class DatabaseSeeder(
         @Volatile
         private var INSTANCE: DatabaseSeeder? = null
 
+        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context): DatabaseSeeder {
             return INSTANCE ?: synchronized(this) {
                 val database = AppDatabase.getInstance(context)

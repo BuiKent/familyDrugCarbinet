@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.data
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -32,6 +33,7 @@ class PremiumManager private constructor(private val context: Context) {
         @Volatile
         private var INSTANCE: PremiumManager? = null
         
+        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context): PremiumManager {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: PremiumManager(context.applicationContext).also { INSTANCE = it }

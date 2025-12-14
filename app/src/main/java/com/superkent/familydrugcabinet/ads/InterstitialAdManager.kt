@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.ads
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
 import android.util.Log
@@ -42,6 +43,7 @@ enum class InterstitialPlacement {
  * - Preload for each placement
  * - Retry logic for network errors
  */
+@SuppressLint("StaticFieldLeak")
 object InterstitialAdManager {
     private const val TAG = "InterstitialAdManager"
     

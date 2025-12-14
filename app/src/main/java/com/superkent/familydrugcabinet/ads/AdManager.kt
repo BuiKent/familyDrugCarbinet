@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.ads
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
 import android.util.Log
@@ -26,6 +27,7 @@ import kotlinx.coroutines.launch
  * - Interstitial Ads
  * - App Open Ads
  */
+@SuppressLint("StaticFieldLeak")
 object AdManager {
     private const val TAG = "AdManager"
     

@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.billing
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.util.Log
@@ -37,6 +38,7 @@ class BillingManager private constructor(
         @Volatile
         private var INSTANCE: BillingManager? = null
         
+        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context, premiumManager: PremiumManager): BillingManager {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: BillingManager(

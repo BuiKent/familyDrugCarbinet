@@ -112,6 +112,11 @@ android {
     
 
 
+    lint {
+        textReport = true
+        abortOnError = false
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true

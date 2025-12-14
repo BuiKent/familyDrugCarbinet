@@ -364,7 +364,7 @@
     <string name="kit_back">Back</string>
     <string name="kit_add_new">Create new kit</string>
     <string name="kit_empty_title">No emergency kits yet</string>
-    <string name="kit_empty_desc">Create kits for travel, car, kids...</string>
+    <string name="kit_empty_desc">Create kits for travel, car, kids…</string>
     <string name="kit_created">Created: %1$s</string>
     <string name="kit_checked">Checked: %1$s</string>
     <string name="kit_delete">Delete kit</string>
