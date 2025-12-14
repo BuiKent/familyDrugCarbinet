@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Icon warnings are design decisions, not errors -->
+    <issue id="IconLauncherShape" severity="ignore" />
+    <issue id="IconLocation" severity="ignore" />
+    <issue id="IconDuplicates" severity="ignore" />
+    
+    <!-- UseTomlInstead is a suggestion, not required -->
+    <issue id="UseTomlInstead" severity="ignore" />
+</lint>

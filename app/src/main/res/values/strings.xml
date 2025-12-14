@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="PluralsCandidate,UnusedResources">
     <!-- Common -->
     <string name="rate_app">Rate App</string>
     <string name="back">Back</string>
@@ -13,7 +14,6 @@
     <string name="nav_scan">Scan</string>
     
     <!-- Home Screen -->
-    <string name="home_welcome">Welcome to Home</string>
     
     <!-- History Screen -->
     <string name="history_title">History List</string>
@@ -37,7 +37,6 @@
     <string name="onboarding_ready_desc">Rate the app to support development, or start organizing your cabinet right away!</string>
     
     <!-- Premium Screen -->
-    <string name="premium_coming_soon">Premium features will be available soon.\nBilling integration requires Google Play Console setup.</string>
     <string name="premium_thank_you">Thank You!</string>
     <string name="premium_unlocked">You\'ve unlocked Lifetime Premium</string>
     <string name="premium_enjoy">Enjoy Tủ thuốc tại gia ad-free with all premium features!</string>

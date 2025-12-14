@@ -41,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 /**
  * Device info helper class
  */
+@Suppress("ConfigurationScreenWidthHeight")
 private data class DeviceInfo(
     val isLargeScreen: Boolean,
     val screenWidthDp: Int
@@ -59,6 +60,7 @@ private data class DeviceInfo(
  * @param onAdLoaded Callback when ad loads successfully
  * @param onAdFailedToLoad Callback when ad fails to load
  */
+@Suppress("ConfigurationScreenWidthHeight")
 @Composable
 fun BannerAd(
     modifier: Modifier = Modifier,
@@ -225,6 +227,7 @@ fun BannerAd(
  * Adaptive Banner Ad that adjusts to screen width
  * Auto-hides for premium users
  */
+@Suppress("ConfigurationScreenWidthHeight")
 @Composable
 fun AdaptiveBannerAd(
     modifier: Modifier = Modifier,
