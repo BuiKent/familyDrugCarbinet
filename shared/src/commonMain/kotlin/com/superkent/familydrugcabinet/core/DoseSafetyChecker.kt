@@ -178,10 +178,11 @@ object DoseSafetyChecker {
 
         val maxForWeight = monograph.childMaxMgPerKg?.let { it * weightKg }
         if (maxForWeight != null && proposedDoseMg > maxForWeight) {
+            val maxMgPerKg = monograph.childMaxMgPerKg ?: 0f
             errors.add(SafetyMessage(
                 SafetyMessageType.EXCEEDS_CHILD_DOSE,
                 args = listOf(proposedDoseMg.toInt().toString(), maxForWeight.toInt().toString(), weightKg.toInt().toString()),
-                detailArgs = listOf(monograph.childMaxMgPerKg?.toInt().toString(), weightKg.toInt().toString(), maxForWeight.toInt().toString())
+                detailArgs = listOf(maxMgPerKg.toInt().toString(), weightKg.toInt().toString(), maxForWeight.toInt().toString())
             ))
         }
     }

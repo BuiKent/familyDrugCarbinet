@@ -8,6 +8,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
+import kotlinx.datetime.toLocalDateTime
 
 class SharedCabinetViewModel(
     private val medicineRepository: MedicineRepository,
@@ -86,34 +92,55 @@ class SharedCabinetViewModel(
         loadDataJob?.cancel()
         loadDataJob = coroutineScope.launch {
             inventoryRepository.getAllInventory().collect { items ->
-                val total = items.sumOf { it.inventory.quantity.toDouble() }.toInt() // Simplified count
-                // Actual logic for "Total MEDICINES" (count of distinct items? or quantity?)
-                // Original code: repository.getTotalCount() -> Count of medicines (inv items)
                 val totalCount = items.size
                 
-                // Expired/Expiring Logic
-                val now = kotlinx.datetime.Clock.System.now()
-                // Need helper to check expiry.
-                // For now, let's just calculate groups.
+                // Calculate expiry counts
+                val today = Clock.System.now()
+                    .toLocalDateTime(TimeZone.currentSystemDefault()).date
+                // Add 30 days using DatePeriod
+                val soonThreshold = today.plus(DatePeriod(days = 30))
                 
-                // Grouping
+                var expiredCount = 0
+                var expiringSoonCount = 0
+                
+                items.forEach { item ->
+                    item.inventory.expiryDate?.let { expiry ->
+                        when {
+                            expiry < today -> expiredCount++
+                            expiry <= soonThreshold -> expiringSoonCount++
+                        }
+                    }
+                }
+                
+                // Grouping with expiry counts per group
                 val groupsMap = items.groupBy { it.groupLabel ?: "Khác" }
                 val groupsUi = groupsMap.map { (label, groupItems) ->
+                    var groupExpired = 0
+                    var groupExpiring = 0
+                    groupItems.forEach { item ->
+                        item.inventory.expiryDate?.let { expiry ->
+                            when {
+                                expiry < today -> groupExpired++
+                                expiry <= soonThreshold -> groupExpiring++
+                            }
+                        }
+                    }
+                    
                     MedicineGroupUi(
-                         id = label, // Ideally needs ID, creating simplified version
+                         id = label,
                          label = label,
-                         iconKey = "pill", // specific logic needed
+                         iconKey = "pill",
                          colorKey = "teal",
                          totalCount = groupItems.size,
-                         expiringSoonCount = 0, // Implement calc
-                         expiredCount = 0 // Implement calc
+                         expiringSoonCount = groupExpiring,
+                         expiredCount = groupExpired
                     )
                 }
                 
                 val summary = CabinetSummary(
                     totalMedicines = totalCount,
-                    expiringSoonCount = 0,
-                    expiredCount = 0
+                    expiringSoonCount = expiringSoonCount,
+                    expiredCount = expiredCount
                 )
 
                 _uiState.update { state ->
