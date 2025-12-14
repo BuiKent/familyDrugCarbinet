@@ -35,3 +35,39 @@ interface UsageLogRepository {
     fun getLogsForMedicine(medicineId: Long): Flow<List<UsageLog>>
     suspend fun logUsage(log: UsageLog)
 }
+
+interface ScheduleRepository {
+    fun getActiveSchedules(): Flow<List<ScheduleWithDetails>>
+    fun getAllSchedules(): Flow<List<ScheduleWithDetails>>
+    fun getScheduleById(id: Long): Flow<ScheduleWithDetails?>
+    fun getSchedulesForMember(memberId: Long): Flow<List<ScheduleWithDetails>>
+    fun getActiveCount(): Flow<Int>
+    suspend fun upsert(schedule: MedicationSchedule): Long
+    suspend fun updateStatus(id: Long, status: ScheduleStatus)
+    suspend fun delete(schedule: MedicationSchedule)
+}
+
+interface EmergencyKitRepository {
+    fun getAllKits(): Flow<List<EmergencyKit>>
+    fun getKitById(id: Long): Flow<EmergencyKit?>
+    fun getItemsForKit(kitId: Long): Flow<List<KitItem>>
+    suspend fun upsertKit(kit: EmergencyKit): Long
+    suspend fun deleteKit(kit: EmergencyKit)
+    suspend fun upsertItem(item: KitItem): Long
+    suspend fun deleteItem(item: KitItem)
+    suspend fun toggleItemChecked(itemId: Long, isChecked: Boolean)
+}
+
+interface MedicineNameRepository {
+    fun getAllMedicineNames(): Flow<List<MedicineName>>
+    fun searchMedicineNames(query: String): Flow<List<MedicineName>>
+    suspend fun upsert(medicineName: MedicineName): Long
+}
+
+interface ParsedDrugRepository {
+    fun getAllParsedDrugs(): Flow<List<ParsedDrug>>
+    fun searchByName(query: String): Flow<List<ParsedDrug>>
+    suspend fun upsert(drug: ParsedDrug): Long
+    suspend fun incrementScanCount(id: Long)
+    suspend fun incrementConfirmCount(id: Long)
+}

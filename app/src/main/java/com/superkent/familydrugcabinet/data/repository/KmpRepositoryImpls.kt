@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 
 // Java Time Imports (Aliased to avoid conflict)
 import java.time.LocalDate as JLocalDate
@@ -328,3 +329,304 @@ class AndroidUsageLogRepository(
     }
 }
 
+// ============ SCHEDULE REPOSITORY ============
+
+class AndroidScheduleRepository(
+    private val scheduleDao: MedicationScheduleDao
+) : com.superkent.familydrugcabinet.domain.repository.ScheduleRepository {
+    
+    override fun getActiveSchedules(): Flow<List<ScheduleWithDetails>> {
+        return scheduleDao.getActiveSchedules().map { list ->
+            list.map { toDomain(it) }
+        }
+    }
+    
+    override fun getAllSchedules(): Flow<List<ScheduleWithDetails>> {
+        return scheduleDao.getAllSchedules().map { list ->
+            list.map { toDomain(it) }
+        }
+    }
+    
+    override fun getScheduleById(id: Long): Flow<ScheduleWithDetails?> {
+        return scheduleDao.getScheduleById(id).map { it?.let { toDomain(it) } }
+    }
+    
+    override fun getSchedulesForMember(memberId: Long): Flow<List<ScheduleWithDetails>> {
+        return scheduleDao.getSchedulesForMember(memberId).map { list ->
+            list.map { toDomain(it) }
+        }
+    }
+    
+    override fun getActiveCount(): Flow<Int> = scheduleDao.getActiveCount()
+    
+    override suspend fun upsert(schedule: MedicationSchedule): Long {
+        val entity = com.superkent.familydrugcabinet.data.local.entity.MedicationScheduleEntity(
+            id = schedule.id,
+            medicineId = schedule.medicineId,
+            memberId = schedule.memberId,
+            dosage = schedule.dosage,
+            dosageUnit = schedule.dosageUnit,
+            timesPerDay = schedule.timesPerDay,
+            reminderTimes = schedule.reminderTimes,
+            startDate = java.time.LocalDate.of(schedule.startDate.year, schedule.startDate.monthNumber, schedule.startDate.dayOfMonth),
+            endDate = schedule.endDate?.let { java.time.LocalDate.of(it.year, it.monthNumber, it.dayOfMonth) },
+            status = com.superkent.familydrugcabinet.data.local.entity.ScheduleStatus.valueOf(schedule.status.name),
+            notes = schedule.notes,
+            createdAt = JLocalDateTime.of(schedule.createdAt.year, schedule.createdAt.monthNumber, schedule.createdAt.dayOfMonth, schedule.createdAt.hour, schedule.createdAt.minute, schedule.createdAt.second),
+            subtractFromInventory = schedule.subtractFromInventory
+        )
+        return scheduleDao.upsert(entity)
+    }
+    
+    override suspend fun updateStatus(id: Long, status: ScheduleStatus) {
+        scheduleDao.updateStatus(id, com.superkent.familydrugcabinet.data.local.entity.ScheduleStatus.valueOf(status.name))
+    }
+    
+    override suspend fun delete(schedule: MedicationSchedule) {
+        scheduleDao.delete(com.superkent.familydrugcabinet.data.local.entity.MedicationScheduleEntity(
+            id = schedule.id,
+            medicineId = schedule.medicineId,
+            memberId = schedule.memberId,
+            dosage = schedule.dosage,
+            dosageUnit = schedule.dosageUnit,
+            timesPerDay = schedule.timesPerDay,
+            reminderTimes = schedule.reminderTimes,
+            startDate = java.time.LocalDate.of(schedule.startDate.year, schedule.startDate.monthNumber, schedule.startDate.dayOfMonth),
+            endDate = schedule.endDate?.let { java.time.LocalDate.of(it.year, it.monthNumber, it.dayOfMonth) },
+            status = com.superkent.familydrugcabinet.data.local.entity.ScheduleStatus.valueOf(schedule.status.name),
+            notes = schedule.notes,
+            createdAt = JLocalDateTime.of(schedule.createdAt.year, schedule.createdAt.monthNumber, schedule.createdAt.dayOfMonth, schedule.createdAt.hour, schedule.createdAt.minute, schedule.createdAt.second),
+            subtractFromInventory = schedule.subtractFromInventory
+        ))
+    }
+    
+    private fun toDomain(dto: ScheduleWithMedicine): ScheduleWithDetails {
+        val s = dto.schedule
+        return ScheduleWithDetails(
+            schedule = MedicationSchedule(
+                id = s.id,
+                medicineId = s.medicineId,
+                memberId = s.memberId,
+                dosage = s.dosage,
+                dosageUnit = s.dosageUnit,
+                timesPerDay = s.timesPerDay,
+                reminderTimes = s.reminderTimes,
+                startDate = s.startDate.toKotlinLocalDate(),
+                endDate = s.endDate?.toKotlinLocalDate(),
+                status = ScheduleStatus.valueOf(s.status.name),
+                notes = s.notes,
+                createdAt = s.createdAt.toKotlinLocalDateTime(),
+                subtractFromInventory = s.subtractFromInventory
+            ),
+            medicineName = dto.medicineName,
+            form = dto.form,
+            memberName = dto.memberName
+        )
+    }
+}
+
+// ============ EMERGENCY KIT REPOSITORY ============
+
+class AndroidEmergencyKitRepository(
+    private val emergencyKitDao: EmergencyKitDao
+) : com.superkent.familydrugcabinet.domain.repository.EmergencyKitRepository {
+    
+    override fun getAllKits(): Flow<List<EmergencyKit>> {
+        return emergencyKitDao.getAllKits().map { list ->
+            list.map { toDomain(it) }
+        }
+    }
+    
+    override fun getKitById(id: Long): Flow<EmergencyKit?> {
+        return emergencyKitDao.getKit(id).map { it?.let { toDomain(it) } }
+    }
+    
+    override fun getItemsForKit(kitId: Long): Flow<List<KitItem>> {
+        return emergencyKitDao.getKitItems(kitId).map { list ->
+            list.map { toDomain(it) }
+        }
+    }
+    
+    override suspend fun upsertKit(kit: EmergencyKit): Long {
+        val entity = com.superkent.familydrugcabinet.data.local.entity.EmergencyKitEntity(
+            id = kit.id,
+            name = kit.name,
+            type = com.superkent.familydrugcabinet.data.local.entity.KitType.valueOf(kit.type.name),
+            iconEmoji = kit.iconEmoji,
+            createdAt = JLocalDateTime.of(kit.createdAt.year, kit.createdAt.monthNumber, kit.createdAt.dayOfMonth, kit.createdAt.hour, kit.createdAt.minute, kit.createdAt.second),
+            lastCheckedAt = kit.lastCheckedAt?.let { JLocalDateTime.of(it.year, it.monthNumber, it.dayOfMonth, it.hour, it.minute, it.second) },
+            notes = kit.notes
+        )
+        return emergencyKitDao.upsertKit(entity)
+    }
+    
+    override suspend fun deleteKit(kit: EmergencyKit) {
+        emergencyKitDao.deleteKit(com.superkent.familydrugcabinet.data.local.entity.EmergencyKitEntity(
+            id = kit.id,
+            name = kit.name,
+            type = com.superkent.familydrugcabinet.data.local.entity.KitType.valueOf(kit.type.name),
+            iconEmoji = kit.iconEmoji,
+            createdAt = JLocalDateTime.of(kit.createdAt.year, kit.createdAt.monthNumber, kit.createdAt.dayOfMonth, kit.createdAt.hour, kit.createdAt.minute, kit.createdAt.second),
+            lastCheckedAt = kit.lastCheckedAt?.let { JLocalDateTime.of(it.year, it.monthNumber, it.dayOfMonth, it.hour, it.minute, it.second) },
+            notes = kit.notes
+        ))
+    }
+    
+    override suspend fun upsertItem(item: KitItem): Long {
+        val entity = com.superkent.familydrugcabinet.data.local.entity.KitItemEntity(
+            id = item.id,
+            kitId = item.kitId,
+            categoryLabel = item.categoryLabel,
+            medicineId = item.medicineId,
+            isChecked = item.isChecked,
+            requiredQuantity = item.requiredQuantity,
+            notes = item.notes
+        )
+        return emergencyKitDao.upsertItem(entity)
+    }
+    
+    override suspend fun deleteItem(item: KitItem) {
+        emergencyKitDao.deleteItem(com.superkent.familydrugcabinet.data.local.entity.KitItemEntity(
+            id = item.id,
+            kitId = item.kitId,
+            categoryLabel = item.categoryLabel,
+            medicineId = item.medicineId,
+            isChecked = item.isChecked,
+            requiredQuantity = item.requiredQuantity,
+            notes = item.notes
+        ))
+    }
+    
+    override suspend fun toggleItemChecked(itemId: Long, isChecked: Boolean) {
+        emergencyKitDao.updateItemChecked(itemId, isChecked)
+    }
+    
+    private fun toDomain(entity: com.superkent.familydrugcabinet.data.local.entity.EmergencyKitEntity): EmergencyKit {
+        return EmergencyKit(
+            id = entity.id,
+            name = entity.name,
+            type = KitType.valueOf(entity.type.name),
+            iconEmoji = entity.iconEmoji,
+            createdAt = entity.createdAt.toKotlinLocalDateTime(),
+            lastCheckedAt = entity.lastCheckedAt?.toKotlinLocalDateTime(),
+            notes = entity.notes
+        )
+    }
+    
+    private fun toDomain(entity: com.superkent.familydrugcabinet.data.local.entity.KitItemEntity): KitItem {
+        return KitItem(
+            id = entity.id,
+            kitId = entity.kitId,
+            categoryLabel = entity.categoryLabel,
+            medicineId = entity.medicineId,
+            isChecked = entity.isChecked,
+            requiredQuantity = entity.requiredQuantity,
+            notes = entity.notes
+        )
+    }
+}
+
+// ============ MEDICINE NAME REPOSITORY ============
+
+class AndroidMedicineNameRepository(
+    private val medicineNameDao: MedicineNameDao
+) : com.superkent.familydrugcabinet.domain.repository.MedicineNameRepository {
+    
+    override fun getAllMedicineNames(): Flow<List<MedicineName>> {
+        return medicineNameDao.getAllNames().map { list ->
+            list.map { toDomain(it) }
+        }
+    }
+    
+    override fun searchMedicineNames(query: String): Flow<List<MedicineName>> {
+        return flow {
+            emit(medicineNameDao.searchByName(query).map { toDomain(it) })
+        }
+    }
+    
+    override suspend fun upsert(medicineName: MedicineName): Long {
+        val entity = com.superkent.familydrugcabinet.data.local.entity.MedicineNameEntity(
+            id = medicineName.id,
+            name = medicineName.name,
+            aliases = medicineName.aliases,
+            category = medicineName.category
+        )
+        medicineNameDao.insert(entity)
+        return medicineName.id
+    }
+    
+    private fun toDomain(entity: com.superkent.familydrugcabinet.data.local.entity.MedicineNameEntity): MedicineName {
+        return MedicineName(
+            id = entity.id,
+            name = entity.name,
+            aliases = entity.aliases,
+            category = entity.category
+        )
+    }
+}
+
+// ============ PARSED DRUG REPOSITORY ============
+
+class AndroidParsedDrugRepository(
+    private val parsedDrugDao: ParsedDrugDao
+) : com.superkent.familydrugcabinet.domain.repository.ParsedDrugRepository {
+    
+    override fun getAllParsedDrugs(): Flow<List<ParsedDrug>> {
+        return parsedDrugDao.getAllParsedDrugs().map { list ->
+            list.map { toDomain(it) }
+        }
+    }
+    
+    override fun searchByName(query: String): Flow<List<ParsedDrug>> {
+        return flow {
+            emit(parsedDrugDao.searchByName(query).map { toDomain(it) })
+        }
+    }
+    
+    override suspend fun upsert(drug: ParsedDrug): Long {
+        val entity = com.superkent.familydrugcabinet.data.local.entity.ParsedDrugEntity(
+            id = drug.id,
+            originalName = drug.originalName,
+            normalizedName = drug.normalizedName,
+            activeIngredient = drug.activeIngredient,
+            manufacturer = drug.manufacturer,
+            strength = drug.strength,
+            formKey = drug.formKey,
+            scanCount = drug.scanCount,
+            confirmCount = drug.confirmCount,
+            confidenceScore = drug.confidenceScore,
+            detectedLanguage = drug.detectedLanguage,
+            firstSeenAt = JLocalDateTime.of(drug.firstSeenAt.year, drug.firstSeenAt.monthNumber, drug.firstSeenAt.dayOfMonth, drug.firstSeenAt.hour, drug.firstSeenAt.minute, drug.firstSeenAt.second),
+            lastSeenAt = JLocalDateTime.of(drug.lastSeenAt.year, drug.lastSeenAt.monthNumber, drug.lastSeenAt.dayOfMonth, drug.lastSeenAt.hour, drug.lastSeenAt.minute, drug.lastSeenAt.second),
+            rawTextSample = drug.rawTextSample
+        )
+        return parsedDrugDao.upsertParsedDrug(entity)
+    }
+    
+    override suspend fun incrementScanCount(id: Long) {
+        parsedDrugDao.incrementScanCount(id, java.time.LocalDateTime.now().toString())
+    }
+    
+    override suspend fun incrementConfirmCount(id: Long) {
+        parsedDrugDao.incrementConfirmCount(id)
+    }
+    
+    private fun toDomain(entity: com.superkent.familydrugcabinet.data.local.entity.ParsedDrugEntity): ParsedDrug {
+        return ParsedDrug(
+            id = entity.id,
+            originalName = entity.originalName,
+            normalizedName = entity.normalizedName,
+            activeIngredient = entity.activeIngredient,
+            manufacturer = entity.manufacturer,
+            strength = entity.strength,
+            formKey = entity.formKey,
+            scanCount = entity.scanCount,
+            confirmCount = entity.confirmCount,
+            confidenceScore = entity.confidenceScore,
+            detectedLanguage = entity.detectedLanguage,
+            firstSeenAt = entity.firstSeenAt.toKotlinLocalDateTime(),
+            lastSeenAt = entity.lastSeenAt.toKotlinLocalDateTime(),
+            rawTextSample = entity.rawTextSample
+        )
+    }
+}

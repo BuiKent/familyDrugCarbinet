@@ -117,3 +117,104 @@ data class CabinetEntity(
     val description: String? = null,
     val type: String = "general" // family, personal, travel, etc.
 )
+
+// ============ MEDICATION SCHEDULE ============
+
+@Serializable
+enum class ScheduleStatus {
+    ACTIVE, PAUSED, COMPLETED, CANCELLED
+}
+
+@Serializable
+data class MedicationSchedule(
+    val id: Long = 0,
+    val medicineId: Long,
+    val memberId: Long?,
+    val dosage: Float,
+    val dosageUnit: String,
+    val timesPerDay: Int,
+    val reminderTimes: String, // JSON: ["07:00", "19:00"]
+    val startDate: LocalDate,
+    val endDate: LocalDate?,
+    val status: ScheduleStatus = ScheduleStatus.ACTIVE,
+    val notes: String? = null,
+    val createdAt: LocalDateTime,
+    val subtractFromInventory: Boolean = true
+)
+
+@Serializable
+data class ScheduleWithDetails(
+    val schedule: MedicationSchedule,
+    val medicineName: String,
+    val form: String,
+    val memberName: String?
+)
+
+// ============ EMERGENCY KIT ============
+
+@Serializable
+enum class KitType {
+    TRAVEL, CAR, KIDS, ELDERLY, CUSTOM
+}
+
+@Serializable
+data class EmergencyKit(
+    val id: Long = 0,
+    val name: String,
+    val type: KitType,
+    val iconEmoji: String = "🎒",
+    val createdAt: LocalDateTime,
+    val lastCheckedAt: LocalDateTime? = null,
+    val notes: String? = null
+)
+
+@Serializable
+data class KitItem(
+    val id: Long = 0,
+    val kitId: Long,
+    val categoryLabel: String,
+    val medicineId: Long? = null,
+    val isChecked: Boolean = false,
+    val requiredQuantity: Int = 1,
+    val notes: String? = null
+)
+
+// ============ MEDICINE NAME (OCR) ============
+
+@Serializable
+data class MedicineName(
+    val id: Long = 0,
+    val name: String,
+    val aliases: String,
+    val category: String
+) {
+    fun getAllNames(): List<String> {
+        return listOf(name) + aliases.split(",").map { it.trim() }.filter { it.isNotBlank() }
+    }
+    
+    fun matchesQuery(query: String): Boolean {
+        val lowerQuery = query.lowercase().trim()
+        if (lowerQuery.length < 3) return false
+        return getAllNames().any { it.lowercase().contains(lowerQuery) || lowerQuery.contains(it.lowercase()) }
+    }
+}
+
+// ============ PARSED DRUG (OCR LEARNING) ============
+
+@Serializable
+data class ParsedDrug(
+    val id: Long = 0,
+    val originalName: String,
+    val normalizedName: String,
+    val activeIngredient: String? = null,
+    val manufacturer: String? = null,
+    val strength: String? = null,
+    val formKey: String? = null,
+    val scanCount: Int = 1,
+    val confirmCount: Int = 0,
+    val confidenceScore: Float = 0f,
+    val detectedLanguage: String? = null,
+    val firstSeenAt: LocalDateTime,
+    val lastSeenAt: LocalDateTime,
+    val rawTextSample: String? = null
+)
