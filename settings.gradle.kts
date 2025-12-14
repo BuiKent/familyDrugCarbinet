@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "FamilyDrugCabinet"
 include(":app")
+include(":shared")

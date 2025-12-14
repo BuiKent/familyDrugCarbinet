@@ -1,0 +1,10 @@
+com.superkent.familydrugcabinet.shared-pngs-0 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\build\generated\res\pngs\release
+com.superkent.familydrugcabinet.shared-resValues-1 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\build\generated\res\resValues\release
+com.superkent.familydrugcabinet.shared-updated_navigation_xml-2 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\build\generated\updated_navigation_xml\release
+com.superkent.familydrugcabinet.shared-mergeReleaseResources-3 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.superkent.familydrugcabinet.shared-mergeReleaseResources-4 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.superkent.familydrugcabinet.shared-release-5 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\build\intermediates\merged_res\release\mergeReleaseResources
+com.superkent.familydrugcabinet.shared-androidMain-6 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\src\androidMain\res
+com.superkent.familydrugcabinet.shared-androidRelease-7 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\src\androidRelease\res
+com.superkent.familydrugcabinet.shared-main-8 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\src\main\res
+com.superkent.familydrugcabinet.shared-release-9 D:\AndroidStudioProjects\FamilyDrugCabinet\shared\src\release\res
