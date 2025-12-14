@@ -22,8 +22,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
-import com.superkent.familydrugcabinet.util.PrescriptionParser.ParsedPrescription
-import com.superkent.familydrugcabinet.util.PrescriptionParser.ParsedMedication
+import com.superkent.familydrugcabinet.ocr.PrescriptionParser.ParsedPrescription
+import com.superkent.familydrugcabinet.ocr.PrescriptionParser.ParsedMedication
 
 /**
  * Prescription Review Screen

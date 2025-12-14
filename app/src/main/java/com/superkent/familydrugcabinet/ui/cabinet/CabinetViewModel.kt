@@ -51,7 +51,9 @@ class CabinetViewModel(
                     val medicineRepository = AndroidMedicineRepository(
                         medicineDao = database.medicineDao(),
                         cabinetDao = database.cabinetDao(),
-                        groupSummaryDao = database.groupSummaryDao()
+                        groupSummaryDao = database.groupSummaryDao(),
+                        drugMonographDao = database.drugMonographDao(),
+                        inventoryDao = database.inventoryDao()
                     )
                     val inventoryRepository = AndroidInventoryRepository(
                         inventoryDao = database.inventoryDao()

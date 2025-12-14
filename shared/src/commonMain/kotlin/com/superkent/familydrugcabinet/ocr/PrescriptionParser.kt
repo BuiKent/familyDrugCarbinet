@@ -1,6 +1,4 @@
-package com.superkent.familydrugcabinet.util
-
-import android.util.Log
+package com.superkent.familydrugcabinet.ocr
 
 /**
  * Parser for prescription text from OCR
@@ -137,12 +135,12 @@ object PrescriptionParser {
             .replace("\r\n", "\n")
             .replace("\r", "\n")
             .split("\n")
-            .map { it.trim().replace("\\s+".toRegex(), " ") }
+            .map { it.trim().replace(Regex("\\s+"), " ") }
             .filter { it.isNotBlank() }
         
         val detectedLanguage = detectLanguage(rawText)
         
-        Log.d(TAG, "Parsing ${lines.size} lines, detected language: $detectedLanguage")
+        println("$TAG: Parsing ${lines.size} lines, detected language: $detectedLanguage")
         
         // Group lines into logical blocks
         val blocks = groupIntoBlocks(lines)
@@ -589,7 +587,7 @@ object PrescriptionParser {
         val fuzzyResult = DrugMatcher.findBestMatch(name, knownDrugNames, minConfidence = 0.6f)
         if (fuzzyResult != null) {
             lastFuzzyMatchResult = fuzzyResult
-            Log.d(TAG, "Fuzzy match: '$name' → '${fuzzyResult.matchedName}' (${(fuzzyResult.confidence * 100).toInt()}% ${fuzzyResult.matchType})")
+            println("$TAG: Fuzzy match: '$name' → '${fuzzyResult.matchedName}' (${(fuzzyResult.confidence * 100).toInt()}% ${fuzzyResult.matchType})")
             return fuzzyResult.matchedName
         }
         
@@ -597,7 +595,7 @@ object PrescriptionParser {
         val expanded = DrugMatcher.expandTruncatedName(name, knownDrugNames)
         if (expanded != null) {
             lastFuzzyMatchResult = DrugMatcher.MatchResult(expanded, name, 0.7f, DrugMatcher.MatchType.SUFFIX_REMOVED)
-            Log.d(TAG, "Expanded truncated name: '$name' → '$expanded'")
+            println("$TAG: Expanded truncated name: '$name' → '$expanded'")
             return expanded
         }
         
@@ -607,7 +605,7 @@ object PrescriptionParser {
             val ocrResult = DrugMatcher.findBestMatch(ocrCorrected, knownDrugNames, minConfidence = 0.6f)
             if (ocrResult != null) {
                 lastFuzzyMatchResult = ocrResult
-                Log.d(TAG, "OCR corrected: '$name' → '$ocrCorrected' → '${ocrResult.matchedName}'")
+                println("$TAG: OCR corrected: '$name' → '$ocrCorrected' → '${ocrResult.matchedName}'")
                 return ocrResult.matchedName
             }
         }

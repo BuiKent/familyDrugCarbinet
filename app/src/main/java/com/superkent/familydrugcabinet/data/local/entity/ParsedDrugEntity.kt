@@ -68,7 +68,7 @@ data class ParsedDrugEntity(
          * Create from parser result
          */
         fun fromParsedMedication(
-            med: com.superkent.familydrugcabinet.util.PrescriptionParser.ParsedMedication,
+            med: com.superkent.familydrugcabinet.ocr.PrescriptionParser.ParsedMedication,
             language: String? = null,
             rawText: String? = null
         ): ParsedDrugEntity {

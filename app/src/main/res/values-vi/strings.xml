@@ -499,7 +499,7 @@
     <!-- SearchDialog -->
     <string name="search_title">Tìm kiếm thuốc</string>
     <string name="search_close">Đóng</string>
-    <string name="search_placeholder">Nhập tên thuốc hoặc hoạt chất…</string>
+    <string name="search_placeholder">Nhập tên thuốc/hoạt chất</string>
     <string name="search_clear">Xóa</string>
     <string name="search_hint">Nhập từ khóa để tìm kiếm</string>
     <string name="search_no_results">Không tìm thấy kết quả</string>

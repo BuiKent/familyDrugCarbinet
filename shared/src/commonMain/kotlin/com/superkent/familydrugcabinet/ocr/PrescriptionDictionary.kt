@@ -1,9 +1,4 @@
-package com.superkent.familydrugcabinet.util
-
-import android.content.Context
-import android.util.Log
-import com.superkent.familydrugcabinet.data.local.AppDatabase
-import kotlinx.coroutines.flow.first
+package com.superkent.familydrugcabinet.ocr
 
 /**
  * Bilingual dictionary for prescription OCR parsing
@@ -11,6 +6,14 @@ import kotlinx.coroutines.flow.first
  */
 object PrescriptionDictionary {
     private const val TAG = "PrescriptionDict"
+    
+    // Dynamic list of additional known names (e.g. from DB)
+    private val dynamicKnownNames = mutableListOf<String>()
+
+    fun addKnownDrugNames(names: List<String>) {
+        dynamicKnownNames.addAll(names)
+        println("$TAG: Added ${names.size} names to dictionary.")
+    }
     
     // ==================== PRESCRIPTION FIELD KEYWORDS ====================
     
@@ -412,26 +415,8 @@ object PrescriptionDictionary {
     }
     
     /**
-     * Asynchronously enhance dictionary with database entries
-     */
-    suspend fun enhanceWithDatabase(context: Context) {
-        try {
-            val database = AppDatabase.getInstance(context)
-            
-            // Load medicine names from database
-            val medicineNames = database.medicineNameDao().searchByName("")
-            Log.d(TAG, "Loaded ${medicineNames.size} medicine names from database")
-            
-            // These could be used to enhance matching
-            // For now, just log the count
-        } catch (e: Exception) {
-            Log.e(TAG, "Error loading database entries", e)
-        }
-    }
-    
-    /**
      * Get all known drug names for fuzzy matching
-     * Combines ingredients, brands, and common aliases
+     * Combines ingredients, brands, common aliases, and dynamic names
      */
     fun getAllKnownDrugNames(): List<String> {
         val names = mutableSetOf<String>()
@@ -441,6 +426,9 @@ object PrescriptionDictionary {
         
         // Add brand names
         names.addAll(brandToIngredient.keys)
+        
+        // Add dynamic names
+        names.addAll(dynamicKnownNames)
         
         // Add common Vietnamese drug names with variants
         names.addAll(listOf(

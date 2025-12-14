@@ -284,7 +284,7 @@ fun NavGraph(
             
             // Parse prescription using PrescriptionParser
             val parsedPrescription = remember(prescriptionText) {
-                com.superkent.familydrugcabinet.util.PrescriptionParser.parse(prescriptionText)
+                com.superkent.familydrugcabinet.ocr.PrescriptionParser.parse(prescriptionText)
             }
             
             PrescriptionReviewScreen(

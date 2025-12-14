@@ -4,17 +4,29 @@ import com.superkent.familydrugcabinet.data.local.dao.*
 import com.superkent.familydrugcabinet.domain.model.*
 import com.superkent.familydrugcabinet.domain.repository.InventoryRepository
 import com.superkent.familydrugcabinet.domain.repository.MedicineRepository
+import com.superkent.familydrugcabinet.domain.repository.SafetyRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import java.time.LocalDate
-import kotlinx.datetime.toKotlinLocalDate
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.first
 
-// Aliases for DAO/DB classes to avoid conflict with Domain classes
+// Java Time Imports (Aliased to avoid conflict)
+import java.time.LocalDate as JLocalDate
+import java.time.LocalDateTime as JLocalDateTime
+
+// Kotlin Time Imports
+import kotlinx.datetime.LocalDate as KLocalDate
+import kotlinx.datetime.LocalDateTime as KLocalDateTime
+
+// Aliases for DAO/DB classes
 import com.superkent.familydrugcabinet.data.local.dao.GroupSummary as DaoGroupSummary
 import com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine as DaoInventoryWithMedicine
 import com.superkent.familydrugcabinet.data.local.entity.MemberEntity as DbMemberEntity
 import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity as DbCabinetEntity
 import com.superkent.familydrugcabinet.data.local.entity.InventoryItemEntity as DbInventoryEntity
+import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity as DbDrugInteractionEntity
+import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity as DbDrugMonographEntity
+import com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity as DbInteractionSeverity
 
 object Mappers {
     fun toDomain(entity: DbMemberEntity): Member {
@@ -38,7 +50,7 @@ object Mappers {
             id = entity.id,
             name = entity.name,
             description = entity.description,
-            type = "family" // Default to family as DB doesn't have type yet
+            type = "family" // Default
         )
     }
     
@@ -75,15 +87,81 @@ object Mappers {
             activeIngredient = dto.activeIngredient
         )
     }
+    
+    fun toDomain(entity: DbDrugInteractionEntity): DrugInteraction {
+        val domainSeverity = when(entity.severity) {
+            DbInteractionSeverity.HIGH -> InteractionSeverity.HIGH
+            DbInteractionSeverity.MODERATE -> InteractionSeverity.MODERATE
+            DbInteractionSeverity.LOW -> InteractionSeverity.LOW
+        }
+        
+        return DrugInteraction(
+            id = entity.id,
+            drugA = entity.drugA,
+            drugB = entity.drugB,
+            severity = domainSeverity,
+            description = entity.description,
+            recommendation = entity.recommendation,
+            source = entity.source
+        )
+    }
+
+    fun toDomain(entity: DbDrugMonographEntity): DrugMonograph {
+        return DrugMonograph(
+            id = entity.id,
+            activeIngredient = entity.activeIngredient,
+            therapeuticClass = entity.therapeuticClass,
+            indicationsSummary = entity.indicationsSummary,
+            safetySummary = entity.safetySummary,
+            commonSideEffects = entity.commonSideEffects,
+            specialWarnings = entity.specialWarnings,
+            tags = entity.tags,
+            maxSingleDoseMg = entity.maxSingleDoseMg,
+            maxDailyDoseMg = entity.maxDailyDoseMg,
+            minIntervalHours = entity.minIntervalHours,
+            childMaxMgPerKg = entity.childMaxMgPerKg,
+            childMaxDailyMgPerKg = entity.childMaxDailyMgPerKg,
+            elderlyMaxDailyMg = entity.elderlyMaxDailyMg
+        )
+    }
+    
+    fun toDomain(entity: com.superkent.familydrugcabinet.data.local.entity.UsageLogEntity): UsageLog {
+         return UsageLog(
+            id = entity.id,
+            medicineId = entity.medicineId,
+            memberId = entity.memberId,
+            actionType = entity.actionType.name,
+            amount = entity.amount,
+            unit = entity.unit,
+            at = entity.at.toKotlinLocalDateTime(),
+            notes = entity.notes
+        )
+    }
+}
+
+// Extensions for Date Conversion
+fun JLocalDate.toKotlinLocalDate(): KLocalDate {
+    return KLocalDate(this.year, this.monthValue, this.dayOfMonth)
+}
+
+fun JLocalDateTime.toKotlinLocalDateTime(): KLocalDateTime {
+    return KLocalDateTime(
+        this.year, this.monthValue, this.dayOfMonth, 
+        this.hour, this.minute, this.second, this.nano
+    )
 }
 
 class AndroidMedicineRepository(
     private val medicineDao: MedicineDao,
     private val cabinetDao: CabinetDao,
-    private val groupSummaryDao: GroupSummaryDao
+    private val groupSummaryDao: GroupSummaryDao,
+    private val drugMonographDao: DrugMonographDao,
+    private val inventoryDao: InventoryDao
 ) : MedicineRepository {
     override fun getAllMedicines(): Flow<List<InventoryWithMedicine>> {
-        return kotlinx.coroutines.flow.flowOf(emptyList()) 
+        return inventoryDao.getAllInventoryWithMedicine().map { list ->
+             list.map { Mappers.toDomain(it) }
+        }
     }
 
     override fun getAllCabinets(): Flow<List<CabinetEntity>> {
@@ -93,7 +171,7 @@ class AndroidMedicineRepository(
     }
 
     override fun getGroupSummaries(): Flow<List<GroupSummary>> {
-        val today = LocalDate.now()
+        val today = JLocalDate.now()
         val soonDate = today.plusDays(90)
         return groupSummaryDao.getGroupSummaries(today, soonDate).map { list ->
             list.map { Mappers.toDomain(it) }
@@ -101,15 +179,18 @@ class AndroidMedicineRepository(
     }
 
     override fun getDrugMonograph(activeIngredient: String): Flow<DrugMonograph?> {
-        return kotlinx.coroutines.flow.flowOf(null) 
+       return drugMonographDao.searchMonographs(activeIngredient).map { list ->
+           val entity = list.firstOrNull { it.activeIngredient.equals(activeIngredient, ignoreCase = true) }
+           entity?.let { Mappers.toDomain(it) }
+       }
     }
 
     override fun getDrugMonographById(id: Long): Flow<DrugMonograph?> {
-        return kotlinx.coroutines.flow.flowOf(null) 
+        return drugMonographDao.getMonograph(id).map { it?.let { Mappers.toDomain(it) } }
     }
 
     override suspend fun searchMonographs(query: String): List<DrugMonograph> {
-        return emptyList() 
+         return drugMonographDao.searchMonographs(query).first().map { Mappers.toDomain(it) }
     }
 }
 
@@ -123,7 +204,7 @@ class AndroidInventoryRepository(
     }
 
     override fun getExpiringSoon(daysThreshold: Int): Flow<List<InventoryWithMedicine>> {
-        val today = LocalDate.now()
+        val today = JLocalDate.now()
         val targetDate = today.plusDays(daysThreshold.toLong())
         return inventoryDao.getExpiringBetween(today.toString(), targetDate.toString()).map { list ->
             list.map { Mappers.toDomain(it) }
@@ -135,3 +216,18 @@ class AndroidInventoryRepository(
     }
 }
 
+class SafetyRepositoryImpl(
+    private val drugInteractionDao: DrugInteractionDao,
+    private val drugMonographDao: DrugMonographDao
+) : SafetyRepository {
+    override fun getAllRules(): Flow<List<EssentialMedicineRule>> {
+         return flowOf(emptyList()) 
+    }
+
+    override fun getInteractionsFor(ingredients: List<String>): Flow<List<DrugInteraction>> {
+        if (ingredients.isEmpty()) return flowOf(emptyList())
+        return drugInteractionDao.getInteractionsForMultiple(ingredients).map { list ->
+            list.map { Mappers.toDomain(it) }
+        }
+    }
+}

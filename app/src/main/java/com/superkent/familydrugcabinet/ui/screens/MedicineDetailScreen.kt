@@ -29,6 +29,7 @@ import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.ui.cabinet.MedicineDetailViewModel
 import com.superkent.familydrugcabinet.presentation.cabinet.ExpiryStatus
 import com.superkent.familydrugcabinet.ui.components.*
+import com.superkent.familydrugcabinet.ui.model.UiSafetyCheckResult
 
 /**
  * Medicine Detail Screen - Shows comprehensive medicine information
@@ -238,8 +239,8 @@ fun MedicineDetailScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 uiState.safetyWarnings.forEach { warning ->
                                     val warningColor = when (warning.severity) {
-                                        com.superkent.familydrugcabinet.util.WarningSeverity.HIGH -> Color(0xFFEF4444)
-                                        com.superkent.familydrugcabinet.util.WarningSeverity.MEDIUM -> Color(0xFFF59E0B)
+                                        com.superkent.familydrugcabinet.core.WarningSeverity.HIGH -> Color(0xFFEF4444)
+                                        com.superkent.familydrugcabinet.core.WarningSeverity.MEDIUM -> Color(0xFFF59E0B)
                                         else -> Color(0xFF3B82F6)
                                     }
                                     
@@ -255,9 +256,9 @@ fun MedicineDetailScreen(
                                         ) {
                                             Icon(
                                                 imageVector = when (warning.type) {
-                                                    com.superkent.familydrugcabinet.util.WarningType.ALLERGY -> Icons.Rounded.Warning
-                                                    com.superkent.familydrugcabinet.util.WarningType.PREGNANCY -> Icons.Default.ChildCare
-                                                    com.superkent.familydrugcabinet.util.WarningType.BREASTFEEDING -> Icons.Default.ChildCare
+                                                    com.superkent.familydrugcabinet.core.WarningType.ALLERGY -> Icons.Rounded.Warning
+                                                    com.superkent.familydrugcabinet.core.WarningType.PREGNANCY -> Icons.Default.ChildCare
+                                                    com.superkent.familydrugcabinet.core.WarningType.BREASTFEEDING -> Icons.Default.ChildCare
                                                     else -> Icons.Rounded.Info
                                                 },
                                                 contentDescription = null,
@@ -285,7 +286,7 @@ fun MedicineDetailScreen(
                     if (uiState.drugInteractions.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(12.dp))
                         
-                        val hasHigh = com.superkent.familydrugcabinet.util.DrugInteractionHelper.hasHighSeverityInteraction(uiState.drugInteractions)
+                        val hasHigh = com.superkent.familydrugcabinet.ui.model.UiMappers.hasHighSeverityInteraction(uiState.drugInteractions)
                         val headerColor = if (hasHigh) Color(0xFFEF4444) else Color(0xFFF59E0B)
                         
                         SectionCard(
@@ -296,8 +297,8 @@ fun MedicineDetailScreen(
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 uiState.drugInteractions.forEach { interaction ->
-                                    val severityColor = Color(com.superkent.familydrugcabinet.util.DrugInteractionHelper.getSeverityColor(interaction.severity))
-                                    val severityTextResId = com.superkent.familydrugcabinet.util.DrugInteractionHelper.getSeverityTextResId(interaction.severity)
+                                    val severityColor = Color(com.superkent.familydrugcabinet.ui.model.UiMappers.getSeverityColor(interaction.severity))
+                                    val severityTextResId = com.superkent.familydrugcabinet.ui.model.UiMappers.getSeverityTextResId(interaction.severity)
                                     val severityText = stringResource(severityTextResId)
                                     val otherDrug = if (interaction.drugA.equals(uiState.activeIngredient, ignoreCase = true)) interaction.drugB else interaction.drugA
                                     
@@ -745,7 +746,7 @@ private fun TakeDoseDialog(
     currentQuantity: Float,
     unit: String,
     members: List<com.superkent.familydrugcabinet.data.local.entity.MemberEntity>,
-    checkSafety: suspend (Long?, Float) -> com.superkent.familydrugcabinet.util.DoseSafetyChecker.SafetyCheckResult,
+    checkSafety: suspend (Long?, Float) -> UiSafetyCheckResult,
     onConfirm: (Float, Long?, String?) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -757,7 +758,7 @@ private fun TakeDoseDialog(
     var memberExpanded by remember { mutableStateOf(false) }
     
     // Safety check
-    var safetyResult by remember { mutableStateOf<com.superkent.familydrugcabinet.util.DoseSafetyChecker.SafetyCheckResult?>(null) }
+    var safetyResult by remember { mutableStateOf<UiSafetyCheckResult?>(null) }
     var isChecking by remember { mutableStateOf(false) }
     
     LaunchedEffect(amountStr, selectedMemberId) {

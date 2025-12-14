@@ -1,6 +1,7 @@
-package com.superkent.familydrugcabinet.util
+package com.superkent.familydrugcabinet.ocr
 
 import kotlin.math.min
+import kotlin.math.max
 
 /**
  * Fuzzy drug name matcher for OCR text correction
@@ -97,7 +98,7 @@ object DrugMatcher {
             
             // 3. Levenshtein distance (for typos)
             val distance = levenshteinDistance(normalizedQuery, normalizedName)
-            val maxLen = maxOf(normalizedQuery.length, normalizedName.length)
+            val maxLen = max(normalizedQuery.length, normalizedName.length)
             if (distance <= 2 && maxLen >= 5) {
                 val confidence = 1.0f - (distance.toFloat() / maxLen.toFloat())
                 if (confidence >= 0.85f) {
@@ -109,7 +110,7 @@ object DrugMatcher {
             }
             
             // 4. Prefix matching (Vietnamese often drop endings)
-            val prefixLen = minOf(normalizedQuery.length, normalizedName.length, 5)
+            val prefixLen = min(normalizedQuery.length, min(normalizedName.length, 5))
             if (prefixLen >= 4 && 
                 normalizedQuery.take(prefixLen).equals(normalizedName.take(prefixLen), ignoreCase = true)) {
                 val confidence = prefixLen.toFloat() / normalizedName.length.toFloat()
@@ -214,7 +215,7 @@ object DrugMatcher {
      * Calculate similarity score (0-1) based on Levenshtein
      */
     fun similarityScore(s1: String, s2: String): Float {
-        val maxLen = maxOf(s1.length, s2.length)
+        val maxLen = max(s1.length, s2.length)
         if (maxLen == 0) return 1.0f
         val distance = levenshteinDistance(s1.lowercase(), s2.lowercase())
         return 1.0f - (distance.toFloat() / maxLen.toFloat())
