@@ -46,26 +46,12 @@ class AnalyzeHealthTwinUseCase {
 }
 
 class CheckInteractionsUseCase(private val repository: SafetyRepository) {
+    /**
+     * Check for drug interactions among the given ingredients.
+     * Returns a list of interactions found in the database.
+     */
     suspend fun execute(ingredients: List<String>): List<DrugInteraction> {
-        // We create an anonymous DataSource that delegates to the repository
-        val dataSource = object : DrugInteractionDataSource {
-            override suspend fun checkInteraction(drugA: String, drugB: String): DrugInteraction? {
-                // In a real implementation, we might query the repo specifically.
-                // For now, let's assume the repo provides a flow of all relevant interactions
-                // or we use a direct lookup if the repo supported it.
-                // This part requires the Repository to support single interaction lookup.
-                // Let's defer this implementation or update the generic checker.
-                
-                // For simplicity now, we assume the repository CAN check interactions.
-                // But our defined repository returns Flow<List>.
-                // We'll update this logic when we have the real implementation.
-                return null // Placeholder
-            }
-        }
-        
-        // Actually, DrugInteractionChecker is simpler.
-        // It takes a LIST of ingredients and finds interactions among them.
-        // The Repository likely has a "getInteractionsFor(list)" method.
+        if (ingredients.isEmpty()) return emptyList()
         return repository.getInteractionsFor(ingredients).first()
     }
 }

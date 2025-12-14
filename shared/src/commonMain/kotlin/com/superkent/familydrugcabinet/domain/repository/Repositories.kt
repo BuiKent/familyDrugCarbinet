@@ -32,5 +32,6 @@ interface SafetyRepository {
 
 interface UsageLogRepository {
     fun getLogsForMember(memberId: Long): Flow<List<UsageLog>>
+    fun getLogsForMedicine(medicineId: Long): Flow<List<UsageLog>>
     suspend fun logUsage(log: UsageLog)
 }

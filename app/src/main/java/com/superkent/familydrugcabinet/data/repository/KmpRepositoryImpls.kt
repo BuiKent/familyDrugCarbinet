@@ -231,3 +231,86 @@ class SafetyRepositoryImpl(
         }
     }
 }
+
+class AndroidMemberRepository(
+    private val memberDao: MemberDao
+) : com.superkent.familydrugcabinet.domain.repository.MemberRepository {
+    override fun getAllMembers(): Flow<List<Member>> {
+        return memberDao.getAllMembers().map { list ->
+            list.map { Mappers.toDomain(it) }
+        }
+    }
+
+    override fun getMember(id: Long): Flow<Member?> {
+        return memberDao.getMember(id).map { it?.let { Mappers.toDomain(it) } }
+    }
+
+    override suspend fun upsert(member: Member): Long {
+        val entity = com.superkent.familydrugcabinet.data.local.entity.MemberEntity(
+            id = member.id,
+            name = member.name,
+            yearOfBirth = member.yearOfBirth,
+            weightKg = member.weightKg,
+            notes = member.notes,
+            hasLiverIssue = member.hasLiverIssue,
+            hasKidneyIssue = member.hasKidneyIssue,
+            allergies = member.allergies,
+            chronicConditions = member.chronicConditions,
+            isPregnant = member.isPregnant,
+            isBreastfeeding = member.isBreastfeeding
+        )
+        return memberDao.upsert(entity)
+    }
+
+    override suspend fun delete(member: Member) {
+        val entity = com.superkent.familydrugcabinet.data.local.entity.MemberEntity(
+            id = member.id,
+            name = member.name,
+            yearOfBirth = member.yearOfBirth,
+            weightKg = member.weightKg,
+            notes = member.notes,
+            hasLiverIssue = member.hasLiverIssue,
+            hasKidneyIssue = member.hasKidneyIssue,
+            allergies = member.allergies,
+            chronicConditions = member.chronicConditions,
+            isPregnant = member.isPregnant,
+            isBreastfeeding = member.isBreastfeeding
+        )
+        memberDao.delete(entity)
+    }
+}
+
+class AndroidUsageLogRepository(
+    private val usageLogDao: UsageLogDao
+) : com.superkent.familydrugcabinet.domain.repository.UsageLogRepository {
+    override fun getLogsForMember(memberId: Long): Flow<List<UsageLog>> {
+        return usageLogDao.getAllLogs().map { list ->
+            list.filter { it.memberId == memberId }.map { Mappers.toDomain(it) }
+        }
+    }
+
+    override fun getLogsForMedicine(medicineId: Long): Flow<List<UsageLog>> {
+        return usageLogDao.getAllLogs().map { list ->
+            list.filter { it.medicineId == medicineId }.map { Mappers.toDomain(it) }
+        }
+    }
+
+    override suspend fun logUsage(log: UsageLog) {
+        val entity = com.superkent.familydrugcabinet.data.local.entity.UsageLogEntity(
+            id = if (log.id == 0L) 0 else log.id,
+            medicineId = log.medicineId,
+            memberId = log.memberId,
+            actionType = try { 
+                com.superkent.familydrugcabinet.data.local.entity.UsageActionType.valueOf(log.actionType) 
+            } catch (e: Exception) { 
+                com.superkent.familydrugcabinet.data.local.entity.UsageActionType.TOOK_DOSE 
+            },
+            amount = log.amount,
+            unit = log.unit,
+            at = JLocalDateTime.of(log.at.year, log.at.monthNumber, log.at.dayOfMonth, log.at.hour, log.at.minute, log.at.second),
+            notes = log.notes
+        )
+        usageLogDao.insert(entity)
+    }
+}
+

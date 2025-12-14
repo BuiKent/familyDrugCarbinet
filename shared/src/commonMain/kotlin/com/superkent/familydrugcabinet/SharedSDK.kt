@@ -26,9 +26,10 @@ class SharedSDK(
     val analyzeHealthTwin = AnalyzeHealthTwinUseCase()
     val checkInteractions = CheckInteractionsUseCase(safetyRepository)
     
-    // ViewModels
-    val cabinetViewModel: SharedCabinetViewModel
-        get() = SharedCabinetViewModel(medicineRepository, inventoryRepository, settingsRepository, scope)
+    // ViewModels - lazy to prevent recreation on each access
+    val cabinetViewModel: SharedCabinetViewModel by lazy {
+        SharedCabinetViewModel(medicineRepository, inventoryRepository, settingsRepository, scope)
+    }
 
     // Helper to get formatted version string
     fun getVersion(): String = "1.0.0-Shared"
