@@ -363,7 +363,9 @@ class MedicineDetailViewModel(
                     )
                     
                     val safetyRepository = SafetyRepositoryImpl(
-                         database.drugInteractionDao(), database.drugMonographDao()
+                         database.drugInteractionDao(), 
+                         database.drugMonographDao(),
+                         database.essentialMedicineRuleDao()
                     )
                     
                     val interactionUseCase = CheckInteractionsUseCase(safetyRepository)

@@ -137,6 +137,17 @@ object Mappers {
             notes = entity.notes
         )
     }
+    
+    fun toDomain(entity: com.superkent.familydrugcabinet.data.local.entity.EssentialMedicineRuleEntity): EssentialMedicineRule {
+        return EssentialMedicineRule(
+            ruleId = entity.ruleId,
+            targetCondition = entity.targetCondition,
+            recommendedIngredients = entity.recommendedIngredients,
+            priority = entity.priority,
+            reason = entity.reason,
+            categoryHint = entity.categoryHint
+        )
+    }
 }
 
 // Extensions for Date Conversion
@@ -218,10 +229,13 @@ class AndroidInventoryRepository(
 
 class SafetyRepositoryImpl(
     private val drugInteractionDao: DrugInteractionDao,
-    private val drugMonographDao: DrugMonographDao
+    private val drugMonographDao: DrugMonographDao,
+    private val essentialMedicineRuleDao: EssentialMedicineRuleDao
 ) : SafetyRepository {
     override fun getAllRules(): Flow<List<EssentialMedicineRule>> {
-         return flowOf(emptyList()) 
+        return essentialMedicineRuleDao.getAllRules().map { list ->
+            list.map { Mappers.toDomain(it) }
+        }
     }
 
     override fun getInteractionsFor(ingredients: List<String>): Flow<List<DrugInteraction>> {
