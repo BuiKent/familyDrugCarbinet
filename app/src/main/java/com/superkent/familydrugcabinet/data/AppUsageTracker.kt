@@ -33,9 +33,9 @@ class AppUsageTracker private constructor(private val context: Context) {
         const val FREQUENCY_CAP_MS = 15 * 60 * 1000L
         
         @Volatile
+        @SuppressLint("StaticFieldLeak")
         private var INSTANCE: AppUsageTracker? = null
         
-        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context): AppUsageTracker {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: AppUsageTracker(context.applicationContext).also { INSTANCE = it }

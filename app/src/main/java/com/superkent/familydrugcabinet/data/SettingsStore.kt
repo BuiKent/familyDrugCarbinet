@@ -28,9 +28,9 @@ class SettingsStore(private val context: Context) {
         private val SELECTED_FILTER = stringPreferencesKey("selected_filter")
         
         @Volatile
+        @SuppressLint("StaticFieldLeak")
         private var INSTANCE: SettingsStore? = null
 
-        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context): SettingsStore {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: SettingsStore(context.applicationContext).also { INSTANCE = it }

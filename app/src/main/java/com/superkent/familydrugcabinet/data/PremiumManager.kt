@@ -31,9 +31,9 @@ class PremiumManager private constructor(private val context: Context) {
         private val KEY_IS_PREMIUM = booleanPreferencesKey("is_premium")
         
         @Volatile
+        @SuppressLint("StaticFieldLeak")
         private var INSTANCE: PremiumManager? = null
         
-        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context): PremiumManager {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: PremiumManager(context.applicationContext).also { INSTANCE = it }

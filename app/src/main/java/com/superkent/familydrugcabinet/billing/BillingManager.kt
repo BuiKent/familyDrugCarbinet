@@ -36,9 +36,9 @@ class BillingManager private constructor(
         private const val TAG = "BillingManager"
         
         @Volatile
+        @SuppressLint("StaticFieldLeak")
         private var INSTANCE: BillingManager? = null
         
-        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context, premiumManager: PremiumManager): BillingManager {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: BillingManager(

@@ -204,9 +204,9 @@ class DatabaseSeeder(
 
     companion object {
         @Volatile
+        @SuppressLint("StaticFieldLeak")
         private var INSTANCE: DatabaseSeeder? = null
 
-        @SuppressLint("StaticFieldLeak")
         fun getInstance(context: Context): DatabaseSeeder {
             return INSTANCE ?: synchronized(this) {
                 val database = AppDatabase.getInstance(context)

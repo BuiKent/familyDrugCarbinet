@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.ui.cabinet
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -20,6 +21,7 @@ data class EmergencyKitUiState(
     val errorMessage: String? = null
 )
 
+@SuppressLint("StaticFieldLeak")
 class EmergencyKitViewModel(
     private val database: AppDatabase,
     private val context: Context
@@ -133,7 +135,7 @@ class EmergencyKitViewModel(
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     val database = AppDatabase.getInstance(context)
-                    return EmergencyKitViewModel(database, context) as T
+                    return EmergencyKitViewModel(database, context.applicationContext) as T
                 }
             }
         }

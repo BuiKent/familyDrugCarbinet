@@ -14,7 +14,6 @@
     <string name="nav_scan">Quét</string>
     
     <!-- Home Screen -->
-    <string name="home_welcome">Chào mừng bạn</string>
     
     <!-- History Screen -->
     <string name="history_title">Danh sách lịch sử</string>
@@ -38,7 +37,6 @@
     <string name="onboarding_ready_desc">Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!</string>
     
     <!-- Premium Screen -->
-    <string name="premium_coming_soon">Tính năng Premium sẽ sớm có.\nThanh toán cần cấu hình Google Play Console.</string>
     <string name="premium_thank_you">Cảm ơn bạn!</string>
     <string name="premium_unlocked">Bạn đã mở khóa Premium trọn đời</string>
     <string name="premium_enjoy">Tận hưởng Tủ thuốc tại gia không quảng cáo với mọi tính năng cao cấp!</string>

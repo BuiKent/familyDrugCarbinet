@@ -1,5 +1,6 @@
 package com.superkent.familydrugcabinet.ui.cabinet
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -62,6 +63,7 @@ data class AddScheduleUiState(
         get() = (currentStep.ordinal + 1) / 3f
 }
 
+@SuppressLint("StaticFieldLeak")
 class AddScheduleViewModel(
     private val database: AppDatabase,
     private val context: Context
