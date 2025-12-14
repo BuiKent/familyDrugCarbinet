@@ -636,18 +636,18 @@
     <!-- Dose Safety Messages -->
     <string name="dose_no_monograph">No dosage information for this medicine</string>
     <string name="dose_refer_packaging">Please refer to usage instructions on packaging</string>
-    <string name="dose_exceeds_single">Exceeds max single dose of %1$dmg</string>
-    <string name="dose_exceeds_single_detail">Proposed: %1$dmg. Limit: %2$dmg</string>
-    <string name="dose_exceeds_daily">24h total will exceed %1$dmg</string>
-    <string name="dose_exceeds_daily_detail">Already used: %1$dmg. Adding: %2$dmg. Limit: %3$dmg</string>
-    <string name="dose_interval_short">Taken %1$dh%2$dm ago</string>
-    <string name="dose_interval_wait">Wait %1$dh%2$dm more (min interval: %3$dh)</string>
+    <string name="dose_exceeds_single">Exceeds max single dose of %1$smg</string>
+    <string name="dose_exceeds_single_detail">Proposed: %1$smg. Limit: %2$smg</string>
+    <string name="dose_exceeds_daily">24h total will exceed %1$smg</string>
+    <string name="dose_exceeds_daily_detail">Already used: %1$smg. Adding: %2$smg. Limit: %3$smg</string>
+    <string name="dose_interval_short">Taken %1$sh%2$sm ago</string>
+    <string name="dose_interval_wait">Wait %1$sh%2$sm more (min interval: %3$sh)</string>
     <string name="dose_missing_weight">No weight info for %1$s</string>
     <string name="dose_update_weight">Please update weight in member profile for accurate dosing</string>
-    <string name="dose_exceeds_child">Dose %1$dmg exceeds %2$dmg for %3$dkg child</string>
-    <string name="dose_child_limit_detail">Max for child: %1$dmg/kg × %2$dkg = %3$dmg</string>
+    <string name="dose_exceeds_child">Dose %1$smg exceeds %2$smg for %3$skg child</string>
+    <string name="dose_child_limit_detail">Max for child: %1$smg/kg × %2$skg = %3$smg</string>
     <string name="dose_elderly_lower">Elderly should use lower dose</string>
-    <string name="dose_elderly_max">Max recommended for elderly: %1$dmg/day</string>
+    <string name="dose_elderly_max">Max recommended for elderly: %1$smg/day</string>
     
     <!-- Accessibility Content Descriptions -->
     <string name="cd_search">Search</string>

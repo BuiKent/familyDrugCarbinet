@@ -631,18 +631,18 @@
     <!-- Dose Safety Messages -->
     <string name="dose_no_monograph">Không có thông tin liều lượng cho thuốc này</string>
     <string name="dose_refer_packaging">Vui lòng tham khảo hướng dẫn sử dụng trên bao bì</string>
-    <string name="dose_exceeds_single">Vượt quá liều tối đa %1$dmg/lần</string>
-    <string name="dose_exceeds_single_detail">Liều đề xuất: %1$dmg. Giới hạn: %2$dmg</string>
-    <string name="dose_exceeds_daily">Tổng liều 24h sẽ vượt %1$dmg</string>
-    <string name="dose_exceeds_daily_detail">Đã dùng: %1$dmg. Đề xuất thêm: %2$dmg. Giới hạn: %3$dmg</string>
-    <string name="dose_interval_short">Mới uống cách đây %1$dh%2$dm</string>
-    <string name="dose_interval_wait">Nên đợi thêm %1$dh%2$dm nữa (khoảng cách tối thiểu: %3$dh)</string>
+    <string name="dose_exceeds_single">Vượt quá liều tối đa %1$smg/lần</string>
+    <string name="dose_exceeds_single_detail">Liều đề xuất: %1$smg. Giới hạn: %2$smg</string>
+    <string name="dose_exceeds_daily">Tổng liều 24h sẽ vượt %1$smg</string>
+    <string name="dose_exceeds_daily_detail">Đã dùng: %1$smg. Đề xuất thêm: %2$smg. Giới hạn: %3$smg</string>
+    <string name="dose_interval_short">Mới uống cách đây %1$sh%2$sm</string>
+    <string name="dose_interval_wait">Nên đợi thêm %1$sh%2$sm nữa (khoảng cách tối thiểu: %3$sh)</string>
     <string name="dose_missing_weight">Chưa có thông tin cân nặng của %1$s</string>
     <string name="dose_update_weight">Vui lòng cập nhật cân nặng trong hồ sơ thành viên để tính liều chính xác</string>
-    <string name="dose_exceeds_child">Liều %1$dmg vượt quá %2$dmg cho trẻ %3$dkg</string>
-    <string name="dose_child_limit_detail">Liều tối đa cho trẻ: %1$dmg/kg × %2$dkg = %3$dmg</string>
+    <string name="dose_exceeds_child">Liều %1$smg vượt quá %2$smg cho trẻ %3$skg</string>
+    <string name="dose_child_limit_detail">Liều tối đa cho trẻ: %1$smg/kg × %2$skg = %3$smg</string>
     <string name="dose_elderly_lower">Người cao tuổi nên dùng liều thấp hơn</string>
-    <string name="dose_elderly_max">Liều tối đa khuyến cáo cho người cao tuổi: %1$dmg/ngày</string>
+    <string name="dose_elderly_max">Liều tối đa khuyến cáo cho người cao tuổi: %1$smg/ngày</string>
     
     <!-- Accessibility Content Descriptions -->
     <string name="cd_search">Tìm kiếm</string>
