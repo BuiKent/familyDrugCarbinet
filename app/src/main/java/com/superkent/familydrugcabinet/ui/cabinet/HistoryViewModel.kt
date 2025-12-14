@@ -9,7 +9,7 @@ import com.superkent.familydrugcabinet.data.local.dao.TopUsedRow
 import com.superkent.familydrugcabinet.data.local.entity.UsageLogEntity
 import com.superkent.familydrugcabinet.data.repository.MedicineRepository
 import com.superkent.familydrugcabinet.data.repository.MedicineRepositoryImpl
-import com.superkent.familydrugcabinet.ui.components.ExpiryStatus
+import com.superkent.familydrugcabinet.presentation.cabinet.ExpiryStatus
 import com.superkent.familydrugcabinet.ui.components.MedicineRowUi
 import com.superkent.familydrugcabinet.ui.components.calculateExpiryStatus
 import kotlinx.coroutines.flow.*

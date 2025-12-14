@@ -33,17 +33,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import com.superkent.familydrugcabinet.R
 import java.time.LocalDate
+import com.superkent.familydrugcabinet.presentation.cabinet.CabinetSummary
+import com.superkent.familydrugcabinet.presentation.cabinet.MedicineGroupUi
+import com.superkent.familydrugcabinet.presentation.cabinet.ExpiryStatus
 
 // ============ STATUS COLORS ============
 
 /**
  * Expiry status for medicines
  */
-enum class ExpiryStatus {
-    OK,      // More than 90 days
-    SOON,    // Less than 90 days
-    EXPIRED  // Already expired
-}
+// ExpiryStatus is now imported from Shared module
 
 /**
  * Get color for expiry status
@@ -95,11 +94,7 @@ fun StatusDot(
 /**
  * Data class for cabinet summary
  */
-data class CabinetSummary(
-    val totalMedicines: Int,
-    val expiringSoonCount: Int,
-    val expiredCount: Int
-)
+// CabinetSummary is now imported from Shared module
 
 /**
  * Summary card showing total medicines and expiry counts
@@ -179,15 +174,7 @@ fun SummaryCard(
 /**
  * Data class for medicine group display
  */
-data class MedicineGroupUi(
-    val id: String,
-    val label: String,
-    val iconKey: String,
-    val colorKey: String,
-    val totalCount: Int,
-    val expiringSoonCount: Int,
-    val expiredCount: Int
-)
+// MedicineGroupUi is now imported from Shared module
 
 /**
  * Get icon for group based on iconKey

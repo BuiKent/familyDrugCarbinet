@@ -15,7 +15,7 @@ import com.superkent.familydrugcabinet.data.local.entity.MedicineEntity
 import com.superkent.familydrugcabinet.data.local.entity.UsageActionType
 import com.superkent.familydrugcabinet.data.repository.MedicineRepository
 import com.superkent.familydrugcabinet.data.repository.MedicineRepositoryImpl
-import com.superkent.familydrugcabinet.ui.components.ExpiryStatus
+import com.superkent.familydrugcabinet.presentation.cabinet.ExpiryStatus
 import com.superkent.familydrugcabinet.ui.components.calculateExpiryStatus
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch

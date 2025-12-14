@@ -22,7 +22,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.superkent.familydrugcabinet.ads.AdManager
 import com.superkent.familydrugcabinet.ui.cabinet.CabinetViewModel
-import com.superkent.familydrugcabinet.ui.cabinet.GroupFilter
+import com.superkent.familydrugcabinet.presentation.cabinet.GroupFilter
+import com.superkent.familydrugcabinet.presentation.cabinet.CabinetSummary
+import com.superkent.familydrugcabinet.presentation.cabinet.MedicineGroupUi
+import com.superkent.familydrugcabinet.presentation.cabinet.SearchResult
+import com.superkent.familydrugcabinet.domain.model.CabinetEntity
 import com.superkent.familydrugcabinet.ui.components.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -370,7 +374,7 @@ private fun FilterChipsRow(
  */
 @Composable
 private fun CabinetSelectorRow(
-    cabinets: List<com.superkent.familydrugcabinet.data.local.entity.CabinetEntity>,
+    cabinets: List<CabinetEntity>,
     selectedCabinetId: Long?,
     onCabinetChange: (Long?) -> Unit,
     isDarkTheme: Boolean

@@ -11,7 +11,9 @@ interface MemberRepository {
 }
 
 interface MedicineRepository {
-    fun getAllMedicines(): Flow<List<InventoryWithMedicine>> // Simplified for now
+    fun getAllMedicines(): Flow<List<InventoryWithMedicine>>
+    fun getAllCabinets(): Flow<List<CabinetEntity>> // Added
+    fun getGroupSummaries(): Flow<List<GroupSummary>> // Added
     fun getDrugMonograph(activeIngredient: String): Flow<DrugMonograph?>
     fun getDrugMonographById(id: Long): Flow<DrugMonograph?>
     suspend fun searchMonographs(query: String): List<DrugMonograph>

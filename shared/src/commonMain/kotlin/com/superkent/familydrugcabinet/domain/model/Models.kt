@@ -98,3 +98,22 @@ data class InventoryWithMedicine(
     val colorKey: String?,
     val activeIngredient: String?
 )
+
+@Serializable
+data class GroupSummary(
+    val id: String,
+    val label: String,
+    val iconKey: String,
+    val colorKey: String,
+    val totalCount: Int,
+    val expiringSoonCount: Int,
+    val expiredCount: Int
+)
+
+@Serializable
+data class CabinetEntity(
+    val id: Long = 0,
+    val name: String,
+    val description: String? = null,
+    val type: String = "general" // family, personal, travel, etc.
+)

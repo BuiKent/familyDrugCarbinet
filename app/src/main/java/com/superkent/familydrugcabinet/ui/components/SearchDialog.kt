@@ -23,18 +23,11 @@ import com.superkent.familydrugcabinet.ui.theme.LightTextSecondary
 import com.superkent.familydrugcabinet.ui.theme.TextDark
 import androidx.compose.ui.res.stringResource
 import com.superkent.familydrugcabinet.R
+import com.superkent.familydrugcabinet.presentation.cabinet.SearchResult
 
 /**
- * Search result item data class
+ * Search Dialog for medicine search
  */
-data class SearchResult(
-    val inventoryId: Long,
-    val name: String,
-    val activeIngredient: String?,
-    val groupName: String,
-    val quantity: Float,
-    val unit: String
-)
 
 /**
  * Search Dialog for medicine search
@@ -248,9 +241,9 @@ private fun SearchResultItem(
                     fontWeight = FontWeight.Medium,
                     color = textColor
                 )
-                if (result.activeIngredient != null) {
+                result.activeIngredient?.let { activeIngredient ->
                     Text(
-                        text = result.activeIngredient,
+                        text = activeIngredient,
                         style = MaterialTheme.typography.bodySmall,
                         color = subTextColor
                     )

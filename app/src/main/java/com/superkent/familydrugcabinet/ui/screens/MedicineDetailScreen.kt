@@ -27,6 +27,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.res.stringResource
 import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.ui.cabinet.MedicineDetailViewModel
+import com.superkent.familydrugcabinet.presentation.cabinet.ExpiryStatus
 import com.superkent.familydrugcabinet.ui.components.*
 
 /**

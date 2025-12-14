@@ -159,6 +159,9 @@ dependencies {
     implementation(libs.androidx.camera.view)
     
     // ML Kit
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.datetime)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.mlkit.text.recognition)
     
