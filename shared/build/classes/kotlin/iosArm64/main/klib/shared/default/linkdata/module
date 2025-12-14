@@ -1,0 +1,2 @@
+
+<FamilyDrugCabinet:shared>:com.superkent.familydrugcabinet:$com.superkent.familydrugcabinet.core:,com.superkent.familydrugcabinet.domain.model:1com.superkent.familydrugcabinet.domain.repository:.com.superkent.familydrugcabinet.domain.usecase:$com.superkent.familydrugcabinet.util

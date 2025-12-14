@@ -55,7 +55,7 @@ object DoseSafetyChecker {
         checkDailyDoseLimit(monograph, proposedDoseMg, recentLogs, isChild, isElderly, member, errors)
         checkMinimumInterval(monograph, recentLogs, warnings)
 
-        if (isChild && member != null) {
+        if (member != null && isChild) {
             checkChildWeightBasedDose(monograph, proposedDoseMg, member, errors, warnings)
         }
 

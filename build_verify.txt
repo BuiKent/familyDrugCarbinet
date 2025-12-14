@@ -1,0 +1,183 @@
+﻿Reusing configuration cache.
+> Task :shared:preBuild UP-TO-DATE
+> Task :shared:metadataCommonMainProcessResources NO-SOURCE
+> Task :shared:releaseAssetsCopyForAGP NO-SOURCE
+> Task :shared:prepareLintJarForPublish UP-TO-DATE
+> Task :shared:metadataAppleMainProcessResources NO-SOURCE
+> Task :shared:generateProjectStructureMetadata UP-TO-DATE
+> Task :shared:metadataNativeMainProcessResources NO-SOURCE
+> Task :shared:debugAssetsCopyForAGP NO-SOURCE
+> Task :shared:iosX64ProcessResources NO-SOURCE
+> Task :shared:preDebugBuild UP-TO-DATE
+> Task :shared:preReleaseBuild UP-TO-DATE
+> Task :shared:metadataIosMainProcessResources NO-SOURCE
+> Task :shared:iosArm64ProcessResources NO-SOURCE
+> Task :shared:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :shared:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :shared:checkDebugAarMetadata UP-TO-DATE
+> Task :shared:generateDebugResValues UP-TO-DATE
+> Task :shared:javaPreCompileDebug UP-TO-DATE
+> Task :shared:mergeDebugShaders UP-TO-DATE
+> Task :shared:prepareDebugArtProfile UP-TO-DATE
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:mergeDebugJniLibFolders UP-TO-DATE
+> Task :shared:writeDebugAarMetadata UP-TO-DATE
+> Task :shared:generateDebugResources UP-TO-DATE
+> Task :shared:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :shared:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :shared:compileDebugShaders NO-SOURCE
+> Task :shared:generateReleaseResValues UP-TO-DATE
+> Task :shared:checkReleaseAarMetadata UP-TO-DATE
+> Task :shared:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :shared:processReleaseNavigationResources UP-TO-DATE
+> Task :shared:mergeReleaseNativeLibs NO-SOURCE
+> Task :shared:generateReleaseResources UP-TO-DATE
+> Task :shared:processDebugManifest UP-TO-DATE
+> Task :shared:mergeReleaseShaders UP-TO-DATE
+> Task :shared:javaPreCompileRelease UP-TO-DATE
+> Task :shared:generateDebugAssets UP-TO-DATE
+> Task :shared:prepareReleaseArtProfile UP-TO-DATE
+> Task :shared:mergeDebugNativeLibs NO-SOURCE
+> Task :shared:writeReleaseAarMetadata UP-TO-DATE
+> Task :shared:packageDebugResources UP-TO-DATE
+> Task :shared:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :shared:stripReleaseDebugSymbols NO-SOURCE
+> Task :shared:compileReleaseShaders NO-SOURCE
+> Task :shared:generateReleaseAssets UP-TO-DATE
+> Task :shared:mergeDebugAssets UP-TO-DATE
+> Task :shared:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :shared:stripDebugDebugSymbols NO-SOURCE
+> Task :shared:processReleaseManifest UP-TO-DATE
+> Task :shared:mergeReleaseResources UP-TO-DATE
+> Task :shared:packageReleaseResources UP-TO-DATE
+> Task :shared:processDebugNavigationResources UP-TO-DATE
+> Task :shared:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :shared:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :shared:mergeReleaseAssets UP-TO-DATE
+> Task :shared:parseReleaseLocalResources UP-TO-DATE
+> Task :shared:transformNativeMainDependenciesMetadata UP-TO-DATE
+> Task :shared:parseDebugLocalResources UP-TO-DATE
+> Task :shared:transformAppleMainDependenciesMetadata UP-TO-DATE
+> Task :shared:generateDebugRFile UP-TO-DATE
+> Task :shared:generateReleaseRFile UP-TO-DATE
+> Task :shared:transformIosMainDependenciesMetadata UP-TO-DATE
+> Task :shared:verifyReleaseResources UP-TO-DATE
+
+> Task :shared:compileCommonMainKotlinMetadata
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/commonMain/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.kt:3:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :shared:metadataCommonMainClasses
+> Task :shared:allMetadataJar
+
+> Task :shared:compileDebugKotlinAndroid
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/androidMain/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.android.kt:5:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/commonMain/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.kt:3:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :shared:compileReleaseKotlinAndroid
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/androidMain/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.android.kt:5:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/commonMain/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.kt:3:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :shared:compileReleaseJavaWithJavac NO-SOURCE
+> Task :shared:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :shared:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :shared:processReleaseJavaRes
+> Task :shared:extractReleaseAnnotations
+> Task :shared:mergeReleaseJavaResource
+> Task :shared:compileDebugJavaWithJavac NO-SOURCE
+> Task :shared:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :shared:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :shared:extractDebugAnnotations
+> Task :shared:processDebugJavaRes
+> Task :shared:mergeDebugJavaResource
+> Task :shared:syncReleaseLibJars
+> Task :shared:bundleReleaseAar
+> Task :shared:assembleRelease
+> Task :shared:syncDebugLibJars
+> Task :shared:bundleDebugAar
+> Task :shared:assembleDebug
+> Task :shared:commonizeNativeDistribution
+> Task :shared:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :shared:metadataNativeMainClasses UP-TO-DATE
+> Task :shared:compileAppleMainKotlinMetadata NO-SOURCE
+> Task :shared:metadataAppleMainClasses UP-TO-DATE
+> Task :shared:compileKotlinIosArm64
+> Task :shared:compileKotlinIosX64
+> Task :shared:compileKotlinIosSimulatorArm64
+
+> Task :shared:compileIosMainKotlinMetadata
+./gradlew : w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/
+src/iosMain/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.ios
+.kt:11:1 'expect'/'actual' classes (including interfaces, objects, 
+annotations, enums, and 'actual' typealiases) are in Beta. Consider 
+using the '-Xexpect-actual-classes' flag to suppress this warning. Also 
+see: https://youtrack.jetbrains.com/issue/KT-61573
+At line:1 char:1
++ ./gradlew :shared:assemble 2>&1 | Out-File -Encoding UTF8 build_verif 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (w: file:///D:/A.../issue/KT 
+   -61573:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> Task :shared:metadataIosMainClasses
+> Task :shared:iosX64MetadataElements
+> Task :shared:iosArm64MetadataElements
+> Task :shared:iosSimulatorArm64MetadataElements
+
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/commonMa
+in/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.kt:3:1 
+'expect'/'actual' classes (including interfaces, objects, annotations, 
+enums, and 'actual' typealiases) are in Beta. Consider using the 
+'-Xexpect-actual-classes' flag to suppress this warning. Also see: 
+https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/iosMain/
+kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.ios.kt:11:1 
+'expect'/'actual' classes (including interfaces, objects, annotations, 
+enums, and 'actual' typealiases) are in Beta. Consider using the 
+'-Xexpect-actual-classes' flag to suppress this warning. Also see: 
+https://youtrack.jetbrains.com/issue/KT-61573
+> Task :shared:compileKotlinIosSimulatorArm64
+
+> Task :shared:iosSimulatorArm64MainKlibrary
+
+> Task :shared:compileKotlinIosX64
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/commonMa
+in/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.kt:3:1 
+'expect'/'actual' classes (including interfaces, objects, annotations, 
+enums, and 'actual' typealiases) are in Beta. Consider using the 
+'-Xexpect-actual-classes' flag to suppress this warning. Also see: 
+https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/iosMain/
+kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.ios.kt:11:1 
+'expect'/'actual' classes (including interfaces, objects, annotations, 
+enums, and 'actual' typealiases) are in Beta. Consider using the 
+'-Xexpect-actual-classes' flag to suppress this warning. Also see: 
+https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :shared:iosX64MainKlibrary
+
+> Task :shared:compileKotlinIosArm64
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/commonMa
+in/kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.kt:3:1 
+'expect'/'actual' classes (including interfaces, objects, annotations, 
+enums, and 'actual' typealiases) are in Beta. Consider using the 
+'-Xexpect-actual-classes' flag to suppress this warning. Also see: 
+https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///D:/AndroidStudioProjects/FamilyDrugCabinet/shared/src/iosMain/
+kotlin/com/superkent/familydrugcabinet/util/PlatformUtils.ios.kt:11:1 
+'expect'/'actual' classes (including interfaces, objects, annotations, 
+enums, and 'actual' typealiases) are in Beta. Consider using the 
+'-Xexpect-actual-classes' flag to suppress this warning. Also see: 
+https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :shared:iosArm64MainKlibrary
+> Task :shared:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :shared:compileTestKotlinIosX64 NO-SOURCE
+> Task :shared:compileTestKotlinIosArm64 NO-SOURCE
+> Task :shared:assemble
+
+BUILD SUCCESSFUL in 36s
+69 actionable tasks: 23 executed, 46 up-to-date
+Configuration cache entry reused.
