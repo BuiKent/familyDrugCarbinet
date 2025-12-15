@@ -109,10 +109,10 @@ final class SharedBridgeTests: XCTestCase {
 final class InteractionSeverityTests: XCTestCase {
     
     func testSeverityColors() {
-        XCTAssertEqual(InteractionSeverity.low.color, "green")
-        XCTAssertEqual(InteractionSeverity.moderate.color, "yellow")
-        XCTAssertEqual(InteractionSeverity.high.color, "orange")
-        XCTAssertEqual(InteractionSeverity.critical.color, "red")
+        XCTAssertEqual(InteractionSeverity.low.displayColor, "green")
+        XCTAssertEqual(InteractionSeverity.moderate.displayColor, "yellow")
+        XCTAssertEqual(InteractionSeverity.high.displayColor, "orange")
+        XCTAssertEqual(InteractionSeverity.critical.displayColor, "red")
     }
     
     func testSeverityFromRawValue() {
