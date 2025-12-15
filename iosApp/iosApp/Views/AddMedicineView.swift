@@ -1,9 +1,10 @@
 import SwiftUI
 
 struct AddMedicineView: View {
-    @EnvironmentObject var themeManager: ThemeManager
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var themeManager: ThemeManager
     @StateObject private var viewModel = AddMedicineViewModel()
+    
     let cabinetId: Int64?
     
     var body: some View {
@@ -12,46 +13,32 @@ struct AddMedicineView: View {
                 themeManager.backgroundGradient
                     .ignoresSafeArea()
                 
-                ScrollView {
-                    VStack(spacing: 20) {
-                        // Step indicator
-                        stepIndicator
-                        
-                        // Content based on step
-                        switch viewModel.currentStep {
-                        case 0:
-                            basicInfoStep
-                        case 1:
-                            activeIngredientStep
-                        case 2:
-                            inventoryStep
-                        default:
-                            basicInfoStep
-                        }
+                VStack(spacing: 0) {
+                    stepIndicator
+                    
+                    TabView(selection: $viewModel.currentStep) {
+                        step1BasicInfo.tag(0)
+                        step2Ingredient.tag(1)
+                        step3Inventory.tag(2)
                     }
-                    .padding()
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    .animation(.easeInOut, value: viewModel.currentStep)
+                    
+                    bottomNavigation
+                }
+                
+                if viewModel.isSaving {
+                    Color.black.opacity(0.3)
+                        .ignoresSafeArea()
+                    LoadingView()
                 }
             }
-            .navigationTitle("Thêm thuốc")
+            .navigationTitle(L10n.AddMedicine.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Hủy") { dismiss() }
-                }
-                
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    if viewModel.currentStep == 2 {
-                        Button("Lưu") {
-                            viewModel.saveMedicine()
-                            dismiss()
-                        }
-                        .disabled(!viewModel.canSave)
-                    } else {
-                        Button("Tiếp") {
-                            viewModel.nextStep()
-                        }
-                        .disabled(!viewModel.canProceed)
-                    }
+                    Button(L10n.cancel) { dismiss() }
+                        .foregroundColor(themeManager.primaryColor)
                 }
             }
         }
@@ -60,172 +47,182 @@ struct AddMedicineView: View {
     // MARK: - Step Indicator
     private var stepIndicator: some View {
         HStack(spacing: 8) {
-            ForEach(0..<3, id: \.self) { step in
+            ForEach(0..<3) { step in
                 Capsule()
                     .fill(step <= viewModel.currentStep ? themeManager.primaryColor : themeManager.surfaceColor)
                     .frame(height: 4)
             }
         }
+        .padding()
     }
     
-    // MARK: - Basic Info Step
-    private var basicInfoStep: some View {
-        VStack(spacing: 16) {
-            Text("Thông tin cơ bản")
-                .font(themeManager.headlineFont())
-                .foregroundColor(themeManager.textPrimaryColor)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            
-            // Medicine name
-            GlassCard {
+    // MARK: - Step 1: Basic Info
+    private var step1BasicInfo: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                // Medicine name
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Tên thuốc *")
+                    Text(L10n.AddMedicine.name)
                         .font(themeManager.captionFont())
                         .foregroundColor(themeManager.textSecondaryColor)
                     
-                    TextField("VD: Paracetamol 500mg", text: $viewModel.medicineName)
-                        .font(.system(size: 16))
-                        .foregroundColor(themeManager.textPrimaryColor)
+                    TextField(L10n.AddMedicine.namePlaceholder, text: $viewModel.medicineName)
+                        .textFieldStyle(GlassTextFieldStyle())
                 }
-                .padding(16)
-            }
-            
-            // Category
-            GlassCard {
+                
+                // Category
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Nhóm thuốc")
-                        .font(themeManager.captionFont())
-                        .foregroundColor(themeManager.textSecondaryColor)
-                    
-                    Picker("Nhóm", selection: $viewModel.selectedCategory) {
-                        ForEach(viewModel.categories, id: \.self) { category in
-                            Text(category).tag(category)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                }
-                .padding(16)
-            }
-            
-            // Form (tablet, syrup, etc)
-            GlassCard {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Dạng bào chế")
+                    Text(L10n.AddMedicine.category)
                         .font(themeManager.captionFont())
                         .foregroundColor(themeManager.textSecondaryColor)
                     
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            ForEach(viewModel.medicineFormsData, id: \.name) { form in
-                                FormChip(
-                                    emoji: form.emoji,
-                                    name: form.name,
-                                    isSelected: viewModel.selectedForm == form.name,
-                                    action: { viewModel.selectedForm = form.name }
+                            ForEach(viewModel.categories, id: \.self) { category in
+                                CategoryChip(
+                                    title: category,
+                                    isSelected: viewModel.selectedCategory == category,
+                                    action: { viewModel.selectedCategory = category }
                                 )
                             }
                         }
                     }
                 }
-                .padding(16)
-            }
-        }
-    }
-    
-    // MARK: - Active Ingredient Step
-    private var activeIngredientStep: some View {
-        VStack(spacing: 16) {
-            Text("Hoạt chất")
-                .font(themeManager.headlineFont())
-                .foregroundColor(themeManager.textPrimaryColor)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            
-            // Search
-            GlassCard {
-                HStack {
-                    Image(systemName: "magnifyingglass")
-                        .foregroundColor(themeManager.textSecondaryColor)
-                    
-                    TextField("Tìm hoạt chất…", text: $viewModel.ingredientSearch)
-                        .foregroundColor(themeManager.textPrimaryColor)
-                }
-                .padding(16)
-            }
-            
-            // Suggested ingredients
-            if !viewModel.suggestedIngredients.isEmpty {
+                
+                // Form
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Gợi ý")
+                    Text(L10n.AddMedicine.form)
                         .font(themeManager.captionFont())
                         .foregroundColor(themeManager.textSecondaryColor)
                     
-                    FlowLayout(spacing: 8) {
-                        ForEach(viewModel.suggestedIngredients, id: \.self) { ingredient in
-                            Button(action: { viewModel.selectIngredient(ingredient) }) {
-                                Text(ingredient)
-                                    .font(.system(size: 14))
-                                    .foregroundColor(viewModel.selectedIngredient == ingredient ? .white : themeManager.textPrimaryColor)
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 8)
-                                    .background(
-                                        Capsule()
-                                            .fill(viewModel.selectedIngredient == ingredient ? themeManager.primaryColor : themeManager.surfaceColor)
-                                    )
-                            }
+                    LazyVGrid(columns: [
+                        GridItem(.flexible()),
+                        GridItem(.flexible()),
+                        GridItem(.flexible()),
+                        GridItem(.flexible())
+                    ], spacing: 12) {
+                        ForEach(viewModel.medicineFormsData, id: \.name) { form in
+                            FormChip(
+                                emoji: form.emoji,
+                                name: form.name,
+                                isSelected: viewModel.selectedForm == form.name,
+                                action: { viewModel.selectedForm = form.name }
+                            )
                         }
                     }
                 }
             }
-            
-            // Manual entry
-            GlassCard {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Image(systemName: "square.and.pencil")
-                        Text("Nhập thủ công")
-                    }
-                    .font(themeManager.captionFont())
-                    .foregroundColor(themeManager.textSecondaryColor)
-                    
-                    TextField("Hoạt chất", text: $viewModel.manualIngredient)
-                        .foregroundColor(themeManager.textPrimaryColor)
-                }
-                .padding(16)
-            }
+            .padding()
         }
     }
     
-    // MARK: - Inventory Step
-    private var inventoryStep: some View {
-        VStack(spacing: 16) {
-            Text("Tồn kho")
-                .font(themeManager.headlineFont())
-                .foregroundColor(themeManager.textPrimaryColor)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            
-            // Quantity
-            GlassCard {
+    // MARK: - Step 2: Ingredient
+    private var step2Ingredient: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                // Search
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Số lượng")
+                    Text(L10n.AddMedicine.activeIngredient)
                         .font(themeManager.captionFont())
                         .foregroundColor(themeManager.textSecondaryColor)
                     
+                    TextField(L10n.AddMedicine.searchIngredient, text: $viewModel.ingredientSearch)
+                        .textFieldStyle(GlassTextFieldStyle())
+                }
+                
+                // Selected ingredient
+                if let selected = viewModel.selectedIngredient {
                     HStack {
+                        Text(selected)
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundColor(themeManager.textPrimaryColor)
+                        
+                        Spacer()
+                        
+                        Button(action: { viewModel.clearIngredient() }) {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundColor(themeManager.textSecondaryColor)
+                        }
+                    }
+                    .padding()
+                    .background(themeManager.primaryColor.opacity(0.1))
+                    .cornerRadius(12)
+                }
+                
+                // Suggestions
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(L10n.AddMedicine.suggested)
+                        .font(themeManager.captionFont())
+                        .foregroundColor(themeManager.textSecondaryColor)
+                    
+                    FlowLayout(spacing: 8) {
+                        ForEach(filteredIngredients, id: \.self) { ingredient in
+                            Button(action: { viewModel.selectIngredient(ingredient) }) {
+                                Text(ingredient)
+                                    .font(.system(size: 14))
+                                    .foregroundColor(themeManager.textPrimaryColor)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
+                                    .background(themeManager.surfaceColor)
+                                    .cornerRadius(20)
+                            }
+                        }
+                    }
+                }
+                
+                // Manual entry
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(L10n.AddMedicine.manualEntry)
+                        .font(themeManager.captionFont())
+                        .foregroundColor(themeManager.textSecondaryColor)
+                    
+                    TextField("", text: $viewModel.manualIngredient)
+                        .textFieldStyle(GlassTextFieldStyle())
+                        .disabled(viewModel.selectedIngredient != nil)
+                }
+            }
+            .padding()
+        }
+    }
+    
+    private var filteredIngredients: [String] {
+        if viewModel.ingredientSearch.isEmpty {
+            return viewModel.suggestedIngredients
+        }
+        return viewModel.suggestedIngredients.filter {
+            $0.localizedCaseInsensitiveContains(viewModel.ingredientSearch)
+        }
+    }
+    
+    // MARK: - Step 3: Inventory
+    private var step3Inventory: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                // Quantity
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(L10n.AddMedicine.quantity)
+                        .font(themeManager.captionFont())
+                        .foregroundColor(themeManager.textSecondaryColor)
+                    
+                    HStack(spacing: 16) {
                         Button(action: { viewModel.decrementQuantity() }) {
                             Image(systemName: "minus.circle.fill")
                                 .font(.title)
                                 .foregroundColor(themeManager.primaryColor)
                         }
                         
-                        TextField("0", text: $viewModel.quantityText)
-                            .keyboardType(.numberPad)
-                            .multilineTextAlignment(.center)
-                            .font(.system(size: 24, weight: .bold))
-                            .foregroundColor(themeManager.textPrimaryColor)
-                            .frame(width: 80)
-                        
-                        Text(viewModel.quantityUnit)
-                            .foregroundColor(themeManager.textSecondaryColor)
+                        HStack(spacing: 4) {
+                            TextField("", text: $viewModel.quantityText)
+                                .font(.system(size: 24, weight: .bold))
+                                .foregroundColor(themeManager.textPrimaryColor)
+                                .multilineTextAlignment(.center)
+                                .keyboardType(.numberPad)
+                                .frame(width: 60)
+                            
+                            Text(viewModel.quantityUnit)
+                                .font(.system(size: 16))
+                                .foregroundColor(themeManager.textSecondaryColor)
+                        }
                         
                         Button(action: { viewModel.incrementQuantity() }) {
                             Image(systemName: "plus.circle.fill")
@@ -233,67 +230,129 @@ struct AddMedicineView: View {
                                 .foregroundColor(themeManager.primaryColor)
                         }
                     }
+                    .padding()
+                    .background(themeManager.surfaceColor.opacity(0.5))
+                    .cornerRadius(16)
                 }
-                .padding(16)
-            }
-            
-            // Expiry date
-            GlassCard {
+                
+                // Expiry date
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Hạn sử dụng")
+                    Text(L10n.AddMedicine.expiry)
                         .font(themeManager.captionFont())
                         .foregroundColor(themeManager.textSecondaryColor)
                     
-                    DatePicker(
-                        "",
-                        selection: $viewModel.expiryDate,
-                        displayedComponents: .date
-                    )
-                    .datePickerStyle(.compact)
-                    .labelsHidden()
+                    DatePicker("", selection: $viewModel.expiryDate, displayedComponents: .date)
+                        .datePickerStyle(.compact)
+                        .labelsHidden()
                 }
-                .padding(16)
-            }
-            
-            // Low stock alert
-            GlassCard {
+                
+                // Low stock threshold
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Cảnh báo sắp hết")
+                    Text(L10n.AddMedicine.lowStockAlert)
                         .font(themeManager.captionFont())
                         .foregroundColor(themeManager.textSecondaryColor)
                     
                     HStack {
-                        Text("Khi còn dưới")
+                        Text(L10n.AddMedicine.whenBelow)
                             .foregroundColor(themeManager.textSecondaryColor)
                         
-                        TextField("5", text: $viewModel.lowStockThreshold)
+                        TextField("", text: $viewModel.lowStockThreshold)
+                            .textFieldStyle(GlassTextFieldStyle())
+                            .frame(width: 60)
                             .keyboardType(.numberPad)
-                            .multilineTextAlignment(.center)
-                            .frame(width: 50)
-                            .padding(8)
-                            .background(themeManager.surfaceColor)
-                            .cornerRadius(8)
                         
                         Text(viewModel.quantityUnit)
                             .foregroundColor(themeManager.textSecondaryColor)
                     }
                 }
-                .padding(16)
-            }
-            
-            // Notes
-            GlassCard {
+                
+                // Notes
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Ghi chú")
+                    Text(L10n.AddMedicine.notes)
                         .font(themeManager.captionFont())
                         .foregroundColor(themeManager.textSecondaryColor)
                     
-                    TextField("VD: Sau ăn...", text: $viewModel.notes)
-                        .foregroundColor(themeManager.textPrimaryColor)
+                    TextField(L10n.AddMedicine.notesPlaceholder, text: $viewModel.notes, axis: .vertical)
+                        .textFieldStyle(GlassTextFieldStyle())
+                        .lineLimit(3...6)
                 }
-                .padding(16)
+            }
+            .padding()
+        }
+    }
+    
+    // MARK: - Bottom Navigation
+    private var bottomNavigation: some View {
+        HStack(spacing: 12) {
+            if viewModel.currentStep > 0 {
+                Button(action: { viewModel.previousStep() }) {
+                    Text(L10n.back)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            }
+            
+            if viewModel.currentStep < 2 {
+                Button(action: { viewModel.nextStep() }) {
+                    Text(L10n.next)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(!viewModel.canProceed)
+            } else {
+                Button(action: {
+                    Task {
+                        if await viewModel.saveMedicine() {
+                            dismiss()
+                        }
+                    }
+                }) {
+                    Text(L10n.save)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(!viewModel.canSave)
             }
         }
+        .padding()
+        .background(themeManager.backgroundColor)
+    }
+}
+
+// MARK: - Glass TextField Style
+struct GlassTextFieldStyle: TextFieldStyle {
+    func _body(configuration: TextField<Self._Label>) -> some View {
+        configuration
+            .padding(16)
+            .background(Color.white.opacity(0.1))
+            .cornerRadius(12)
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.white.opacity(0.2), lineWidth: 1)
+            )
+    }
+}
+
+// MARK: - Category Chip
+struct CategoryChip: View {
+    @EnvironmentObject var themeManager: ThemeManager
+    let title: String
+    let isSelected: Bool
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundColor(isSelected ? .white : themeManager.textPrimaryColor)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(
+                    Capsule()
+                        .fill(isSelected ? themeManager.primaryColor : themeManager.surfaceColor)
+                )
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -307,19 +366,23 @@ struct FormChip: View {
     
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 4) {
+            VStack(spacing: 4) {
                 Text(emoji)
+                    .font(.title2)
                 Text(name)
+                    .font(.caption)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
-            .font(.system(size: 14))
             .foregroundColor(isSelected ? .white : themeManager.textPrimaryColor)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
             .background(
-                Capsule()
-                    .fill(isSelected ? themeManager.primaryColor : themeManager.surfaceColor.opacity(0.8))
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(isSelected ? themeManager.primaryColor : themeManager.surfaceColor)
             )
         }
+        .buttonStyle(.plain)
     }
 }
 
@@ -328,43 +391,43 @@ struct FlowLayout: Layout {
     var spacing: CGFloat = 8
     
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let result = FlowResult(in: proposal.width ?? 0, subviews: subviews, spacing: spacing)
-        return CGSize(width: proposal.width ?? 0, height: result.height)
+        let result = layout(proposal: proposal, subviews: subviews)
+        return result.size
     }
     
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let result = FlowResult(in: bounds.width, subviews: subviews, spacing: spacing)
-        for (index, subview) in subviews.enumerated() {
-            subview.place(at: CGPoint(x: bounds.minX + result.positions[index].x, y: bounds.minY + result.positions[index].y), proposal: .unspecified)
+        let result = layout(proposal: proposal, subviews: subviews)
+        for (index, position) in result.positions.enumerated() {
+            subviews[index].place(at: CGPoint(x: bounds.minX + position.x, y: bounds.minY + position.y), proposal: .unspecified)
         }
     }
     
-    struct FlowResult {
+    private func layout(proposal: ProposedViewSize, subviews: Subviews) -> (size: CGSize, positions: [CGPoint]) {
+        let maxWidth = proposal.width ?? .infinity
         var positions: [CGPoint] = []
-        var height: CGFloat = 0
+        var currentX: CGFloat = 0
+        var currentY: CGFloat = 0
+        var lineHeight: CGFloat = 0
         
-        init(in width: CGFloat, subviews: Subviews, spacing: CGFloat) {
-            var x: CGFloat = 0
-            var y: CGFloat = 0
-            var rowHeight: CGFloat = 0
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
             
-            for subview in subviews {
-                let size = subview.sizeThatFits(.unspecified)
-                if x + size.width > width && x > 0 {
-                    x = 0
-                    y += rowHeight + spacing
-                    rowHeight = 0
-                }
-                positions.append(CGPoint(x: x, y: y))
-                rowHeight = max(rowHeight, size.height)
-                x += size.width + spacing
+            if currentX + size.width > maxWidth, currentX > 0 {
+                currentX = 0
+                currentY += lineHeight + spacing
+                lineHeight = 0
             }
-            height = y + rowHeight
+            
+            positions.append(CGPoint(x: currentX, y: currentY))
+            currentX += size.width + spacing
+            lineHeight = max(lineHeight, size.height)
         }
+        
+        return (CGSize(width: maxWidth, height: currentY + lineHeight), positions)
     }
 }
 
 #Preview {
-    AddMedicineView(cabinetId: nil)
+    AddMedicineView(cabinetId: 1)
         .environmentObject(ThemeManager())
 }

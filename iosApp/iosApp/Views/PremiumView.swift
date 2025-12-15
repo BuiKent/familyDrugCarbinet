@@ -1,9 +1,17 @@
 import SwiftUI
 
 struct PremiumView: View {
-    @EnvironmentObject var themeManager: ThemeManager
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var themeManager: ThemeManager
     @StateObject private var viewModel = PremiumViewModel()
+    
+    private let features: [(icon: String, title: String, description: String)] = [
+        ("nosign", L10n.Premium.noAds, L10n.Premium.noAdsDesc),
+        ("infinity", L10n.Premium.unlimited, L10n.Premium.unlimitedDesc),
+        ("person.2.fill", L10n.Premium.multiMember, L10n.Premium.multiMemberDesc),
+        ("bell.badge.fill", L10n.Premium.smartNotify, L10n.Premium.smartNotifyDesc),
+        ("icloud.fill", L10n.Premium.cloudBackup, L10n.Premium.cloudBackupDesc)
+    ]
     
     var body: some View {
         NavigationStack {
@@ -11,8 +19,8 @@ struct PremiumView: View {
                 // Background gradient
                 LinearGradient(
                     colors: [
-                        Color(red: 0.1, green: 0.05, blue: 0.2),
-                        Color(red: 0.05, green: 0.02, blue: 0.1)
+                        Color(red: 0.1, green: 0.1, blue: 0.2),
+                        Color(red: 0.05, green: 0.05, blue: 0.1)
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -20,31 +28,37 @@ struct PremiumView: View {
                 .ignoresSafeArea()
                 
                 ScrollView {
-                    VStack(spacing: 32) {
-                        // Header
+                    VStack(spacing: 24) {
                         headerSection
-                        
-                        // Features
                         featuresSection
-                        
-                        // Pricing
                         pricingSection
-                        
-                        // Buttons
                         buttonsSection
                     }
                     .padding()
                 }
+                
+                if viewModel.isLoading {
+                    Color.black.opacity(0.5)
+                        .ignoresSafeArea()
+                    LoadingView()
+                }
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     Button(action: { dismiss() }) {
                         Image(systemName: "xmark.circle.fill")
                             .font(.title2)
-                            .foregroundColor(.white.opacity(0.6))
+                            .foregroundColor(.white.opacity(0.7))
                     }
                 }
+            }
+            .alert(L10n.error, isPresented: .constant(viewModel.errorMessage != nil)) {
+                Button(L10n.ok) {
+                    viewModel.errorMessage = nil
+                }
+            } message: {
+                Text(viewModel.errorMessage ?? "")
             }
         }
     }
@@ -52,41 +66,24 @@ struct PremiumView: View {
     // MARK: - Header
     private var headerSection: some View {
         VStack(spacing: 16) {
-            // Crown animation placeholder
+            // Crown icon
             ZStack {
                 Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [Color.yellow.opacity(0.3), Color.orange.opacity(0.1)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(width: 120, height: 120)
+                    .fill(themeManager.premiumGradient)
+                    .frame(width: 80, height: 80)
                 
                 Image(systemName: "crown.fill")
-                    .font(.system(size: 50))
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [Color.yellow, Color.orange],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .font(.system(size: 40))
+                    .foregroundColor(.white)
             }
+            .shadow(color: .orange.opacity(0.5), radius: 20, y: 5)
             
-            Text("Premium")
-                .font(.system(size: 36, weight: .bold))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Color.yellow, Color.orange],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
+            Text(L10n.Premium.title)
+                .font(.system(size: 32, weight: .bold))
+                .foregroundColor(.white)
             
-            Text("Mở khóa toàn bộ tính năng")
-                .font(.title3)
+            Text(L10n.Premium.unlock)
+                .font(.system(size: 16))
                 .foregroundColor(.white.opacity(0.8))
         }
         .padding(.top, 20)
@@ -95,162 +92,89 @@ struct PremiumView: View {
     // MARK: - Features
     private var featuresSection: some View {
         VStack(spacing: 16) {
-            PremiumFeatureRow(
-                icon: "xmark.circle.fill",
-                iconColor: .red,
-                title: "Không quảng cáo",
-                description: "Trải nghiệm ứng dụng mượt mà"
-            )
-            
-            PremiumFeatureRow(
-                icon: "infinity",
-                iconColor: .purple,
-                title: "Không giới hạn",
-                description: "Thêm bao nhiêu thuốc tùy thích"
-            )
-            
-            PremiumFeatureRow(
-                icon: "person.3.fill",
-                iconColor: .green,
-                title: "Nhiều thành viên",
-                description: "Quản lý cho cả gia đình"
-            )
-            
-            PremiumFeatureRow(
-                icon: "bell.badge.fill",
-                iconColor: .orange,
-                title: "Thông báo nâng cao",
-                description: "Nhắc nhở thông minh hơn"
-            )
-            
-            PremiumFeatureRow(
-                icon: "icloud.fill",
-                iconColor: .blue,
-                title: "Sao lưu đám mây",
-                description: "Dữ liệu an toàn, đồng bộ"
-            )
+            ForEach(features.indices, id: \.self) { index in
+                FeatureRow(
+                    icon: features[index].icon,
+                    title: features[index].title,
+                    description: features[index].description
+                )
+            }
         }
     }
     
     // MARK: - Pricing
     private var pricingSection: some View {
-        VStack(spacing: 12) {
-            // Price card
-            ZStack {
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                Color.yellow.opacity(0.15),
-                                Color.orange.opacity(0.1)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20)
-                            .stroke(
-                                LinearGradient(
-                                    colors: [Color.yellow.opacity(0.5), Color.orange.opacity(0.3)],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                ),
-                                lineWidth: 1.5
-                            )
-                    )
+        GlassCard {
+            VStack(spacing: 8) {
+                Text(L10n.Premium.lifetime)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(.white.opacity(0.7))
                 
-                VStack(spacing: 8) {
-                    Text("Trọn đời")
-                        .font(.headline)
-                        .foregroundColor(.white.opacity(0.7))
-                    
-                    HStack(alignment: .bottom, spacing: 4) {
-                        Text(viewModel.priceText)
-                            .font(.system(size: 40, weight: .bold))
-                            .foregroundStyle(
-                                LinearGradient(
-                                    colors: [Color.yellow, Color.orange],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                    }
-                    
-                    Text("Thanh toán một lần, dùng mãi mãi")
-                        .font(.caption)
-                        .foregroundColor(.white.opacity(0.6))
-                }
-                .padding(24)
+                Text(viewModel.priceText)
+                    .font(.system(size: 48, weight: .bold))
+                    .foregroundStyle(themeManager.premiumGradient)
+                
+                Text(L10n.Premium.oneTime)
+                    .font(.system(size: 14))
+                    .foregroundColor(.white.opacity(0.6))
             }
+            .padding(24)
         }
     }
     
     // MARK: - Buttons
     private var buttonsSection: some View {
-        VStack(spacing: 16) {
-            // Buy button
+        VStack(spacing: 12) {
             Button(action: { viewModel.purchase() }) {
                 HStack {
-                    if viewModel.isLoading {
-                        ProgressView()
-                            .progressViewStyle(CircularProgressViewStyle(tint: .black))
-                    } else {
-                        Text("Mua ngay")
-                            .font(.headline)
-                    }
+                    Image(systemName: "crown.fill")
+                    Text(L10n.Premium.buyNow)
                 }
+                .font(.system(size: 18, weight: .bold))
+                .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
-                .background(
-                    LinearGradient(
-                        colors: [Color.yellow, Color.orange],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
-                .foregroundColor(.black)
+                .background(themeManager.premiumGradient)
                 .cornerRadius(16)
             }
             .disabled(viewModel.isLoading)
             
-            // Restore button
             Button(action: { viewModel.restorePurchases() }) {
-                Text("Khôi phục mua hàng")
-                    .font(.subheadline)
+                Text(L10n.Premium.restore)
+                    .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.white.opacity(0.7))
             }
+            .disabled(viewModel.isLoading)
         }
+        .padding(.top, 8)
     }
 }
 
 // MARK: - Feature Row
-struct PremiumFeatureRow: View {
+struct FeatureRow: View {
     let icon: String
-    let iconColor: Color
     let title: String
     let description: String
     
     var body: some View {
         HStack(spacing: 16) {
-            ZStack {
-                Circle()
-                    .fill(iconColor.opacity(0.2))
-                    .frame(width: 44, height: 44)
-                
-                Image(systemName: icon)
-                    .font(.title3)
-                    .foregroundColor(iconColor)
-            }
+            Image(systemName: icon)
+                .font(.title2)
+                .foregroundColor(.orange)
+                .frame(width: 44, height: 44)
+                .background(
+                    Circle()
+                        .fill(Color.orange.opacity(0.2))
+                )
             
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(.white)
                 
                 Text(description)
-                    .font(.caption)
-                    .foregroundColor(.white.opacity(0.6))
+                    .font(.system(size: 14))
+                    .foregroundColor(.white.opacity(0.7))
             }
             
             Spacer()
@@ -260,7 +184,7 @@ struct PremiumFeatureRow: View {
         }
         .padding(16)
         .background(
-            RoundedRectangle(cornerRadius: 12)
+            RoundedRectangle(cornerRadius: 16)
                 .fill(Color.white.opacity(0.05))
         )
     }

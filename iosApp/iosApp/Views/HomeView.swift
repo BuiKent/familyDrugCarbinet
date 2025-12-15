@@ -1,8 +1,8 @@
 import SwiftUI
-import shared
 
 struct HomeView: View {
     @EnvironmentObject var themeManager: ThemeManager
+    @EnvironmentObject var navigationRouter: NavigationRouter
     @StateObject private var viewModel = HomeViewModel()
     @State private var selectedCabinetId: Int64? = nil
     @State private var showAddMedicine = false
@@ -14,21 +14,21 @@ struct HomeView: View {
                 themeManager.backgroundGradient
                     .ignoresSafeArea()
                 
-                ScrollView {
-                    VStack(spacing: 16) {
-                        // Header
-                        headerSection
-                        
-                        // Cabinet Selector
-                        cabinetSelectorSection
-                        
-                        // Quick Actions
-                        quickActionsSection
-                        
-                        // Medicines List
-                        medicinesSection
+                if viewModel.isLoading {
+                    LoadingView()
+                } else {
+                    ScrollView {
+                        VStack(spacing: 16) {
+                            headerSection
+                            cabinetSelectorSection
+                            quickActionsSection
+                            medicinesSection
+                        }
+                        .padding()
                     }
-                    .padding()
+                    .refreshable {
+                        await viewModel.refresh()
+                    }
                 }
             }
             .navigationTitle(L10n.Home.title)
@@ -45,6 +45,11 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showAddMedicine) {
                 AddMedicineView(cabinetId: selectedCabinetId)
+                    .environmentObject(themeManager)
+            }
+            .sheet(isPresented: $viewModel.showAddCabinet) {
+                AddCabinetView()
+                    .environmentObject(themeManager)
             }
         }
     }
@@ -64,7 +69,6 @@ struct HomeView: View {
             
             Spacer()
             
-            // Stats badge
             GlassCard {
                 HStack(spacing: 8) {
                     Image(systemName: "pills.fill")
@@ -83,16 +87,19 @@ struct HomeView: View {
     private var cabinetSelectorSection: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 12) {
-                ForEach(viewModel.cabinets, id: \.id) { cabinet in
+                ForEach(viewModel.cabinets) { cabinet in
                     CabinetChip(
                         name: cabinet.name,
-                        count: Int(cabinet.medicineCount),
+                        count: cabinet.medicineCount,
                         isSelected: selectedCabinetId == cabinet.id,
-                        action: { selectedCabinetId = cabinet.id }
+                        action: { 
+                            withAnimation {
+                                selectedCabinetId = selectedCabinetId == cabinet.id ? nil : cabinet.id
+                            }
+                        }
                     )
                 }
                 
-                // Add cabinet button
                 Button(action: { viewModel.showAddCabinet = true }) {
                     HStack(spacing: 4) {
                         Image(systemName: "plus")
@@ -123,7 +130,7 @@ struct HomeView: View {
                 title: L10n.Home.scanPrescription,
                 color: .blue
             ) {
-                // Navigate to scan
+                // Navigate to scan tab
             }
             
             QuickActionCard(
@@ -131,7 +138,7 @@ struct HomeView: View {
                 title: L10n.Home.emergencyKit,
                 color: .red
             ) {
-                // Navigate to emergency kit
+                navigationRouter.navigate(to: .emergencyKit)
             }
             
             QuickActionCard(
@@ -139,7 +146,7 @@ struct HomeView: View {
                 title: L10n.Home.drugReference,
                 color: .purple
             ) {
-                // Navigate to drug reference
+                navigationRouter.navigate(to: .drugReference)
             }
         }
     }
@@ -155,10 +162,11 @@ struct HomeView: View {
                 Spacer()
                 
                 Menu {
-                    Button(L10n.Home.all) { viewModel.filter = .all }
-                    Button(L10n.Home.expiringSoon) { viewModel.filter = .expiringSoon }
-                    Button(L10n.Home.expired) { viewModel.filter = .expired }
-                    Button(L10n.Home.lowStock) { viewModel.filter = .lowStock }
+                    ForEach(HomeViewModel.MedicineFilter.allCases, id: \.self) { filter in
+                        Button(filter.label) {
+                            viewModel.filter = filter
+                        }
+                    }
                 } label: {
                     HStack(spacing: 4) {
                         Text(viewModel.filterLabel)
@@ -173,18 +181,32 @@ struct HomeView: View {
                 EmptyStateView(
                     icon: "pills",
                     title: L10n.Home.noMedicines,
-                    message: L10n.Home.noMedicinesDesc
+                    message: L10n.Home.noMedicinesDesc,
+                    action: { showAddMedicine = true },
+                    actionLabel: L10n.add
                 )
             } else {
-                ForEach(viewModel.filteredMedicines, id: \.id) { medicine in
-                    MedicineCard(medicine: medicine)
+                ForEach(filteredMedicines) { medicine in
+                    MedicineCard(medicine: medicine) {
+                        navigationRouter.navigate(to: .medicineDetail(id: medicine.id))
+                    }
                 }
             }
         }
     }
+    
+    private var filteredMedicines: [MedicineItem] {
+        if searchText.isEmpty {
+            return viewModel.filteredMedicines
+        }
+        return viewModel.filteredMedicines.filter { medicine in
+            medicine.name.localizedCaseInsensitiveContains(searchText) ||
+            medicine.activeIngredient.localizedCaseInsensitiveContains(searchText)
+        }
+    }
 }
 
-// MARK: - Helper Views
+// MARK: - Cabinet Chip
 struct CabinetChip: View {
     @EnvironmentObject var themeManager: ThemeManager
     let name: String
@@ -204,20 +226,15 @@ struct CabinetChip: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .background(
-                Group {
-                    if isSelected {
-                        Capsule()
-                            .fill(themeManager.primaryColor)
-                    } else {
-                        Capsule()
-                            .fill(themeManager.surfaceColor.opacity(0.8))
-                    }
-                }
+                Capsule()
+                    .fill(isSelected ? themeManager.primaryColor : themeManager.surfaceColor.opacity(0.8))
             )
         }
+        .buttonStyle(.plain)
     }
 }
 
+// MARK: - Quick Action Card
 struct QuickActionCard: View {
     @EnvironmentObject var themeManager: ThemeManager
     let icon: String
@@ -237,11 +254,13 @@ struct QuickActionCard: View {
                         .font(themeManager.captionFont())
                         .foregroundColor(themeManager.textPrimaryColor)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
             }
         }
+        .buttonStyle(.plain)
     }
 }
 

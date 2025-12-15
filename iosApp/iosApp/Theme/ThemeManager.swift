@@ -1,8 +1,27 @@
 import SwiftUI
+import Combine
 
-class ThemeManager: ObservableObject {
-    @Published var isDarkMode: Bool = false
-    @Published var isPremiumUI: Bool = false
+/// Theme manager for app-wide styling
+/// Manages dark/light mode, colors, gradients, and typography
+final class ThemeManager: ObservableObject {
+    // MARK: - Published Properties
+    @Published var isDarkMode: Bool {
+        didSet {
+            UserDefaults.standard.set(isDarkMode, forKey: "isDarkMode")
+        }
+    }
+    
+    @Published var isPremiumUI: Bool {
+        didSet {
+            UserDefaults.standard.set(isPremiumUI, forKey: "isPremiumUI")
+        }
+    }
+    
+    // MARK: - Initialization
+    init() {
+        self.isDarkMode = UserDefaults.standard.bool(forKey: "isDarkMode")
+        self.isPremiumUI = UserDefaults.standard.bool(forKey: "isPremiumUI")
+    }
     
     // MARK: - Colors
     var primaryColor: Color {
@@ -15,6 +34,18 @@ class ThemeManager: ObservableObject {
     
     var accentColor: Color {
         Color(red: 1.0, green: 0.6, blue: 0.2) // Orange
+    }
+    
+    var errorColor: Color {
+        Color(red: 0.9, green: 0.3, blue: 0.3)
+    }
+    
+    var successColor: Color {
+        Color(red: 0.3, green: 0.8, blue: 0.4)
+    }
+    
+    var warningColor: Color {
+        Color(red: 1.0, green: 0.7, blue: 0.2)
     }
     
     var backgroundColor: Color {
@@ -106,10 +137,47 @@ class ThemeManager: ObservableObject {
         .system(size: 14, weight: .medium)
     }
     
+    func smallFont() -> Font {
+        .system(size: 12, weight: .regular)
+    }
+    
     // MARK: - Methods
     func toggleDarkMode() {
         withAnimation(.easeInOut(duration: 0.3)) {
             isDarkMode.toggle()
         }
+    }
+    
+    func togglePremiumUI() {
+        withAnimation(.easeInOut(duration: 0.3)) {
+            isPremiumUI.toggle()
+        }
+    }
+}
+
+// MARK: - Color Extension for Hex
+extension Color {
+    init(hex: String) {
+        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        var int: UInt64 = 0
+        Scanner(string: hex).scanHexInt64(&int)
+        let a, r, g, b: UInt64
+        switch hex.count {
+        case 3: // RGB (12-bit)
+            (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
+        case 6: // RGB (24-bit)
+            (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
+        case 8: // ARGB (32-bit)
+            (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
+        default:
+            (a, r, g, b) = (255, 0, 0, 0)
+        }
+        self.init(
+            .sRGB,
+            red: Double(r) / 255,
+            green: Double(g) / 255,
+            blue: Double(b) / 255,
+            opacity: Double(a) / 255
+        )
     }
 }

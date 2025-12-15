@@ -1,8 +1,8 @@
 import SwiftUI
-import shared
 
 struct ScheduleView: View {
     @EnvironmentObject var themeManager: ThemeManager
+    @EnvironmentObject var navigationRouter: NavigationRouter
     @StateObject private var viewModel = ScheduleViewModel()
     @State private var selectedDate = Date()
     @State private var showAddSchedule = false
@@ -13,21 +13,20 @@ struct ScheduleView: View {
                 themeManager.backgroundGradient
                     .ignoresSafeArea()
                 
-                ScrollView {
-                    VStack(spacing: 20) {
-                        // Date Selector
-                        dateSelector
-                        
-                        // Today's Schedules
-                        todaySchedulesSection
-                        
-                        // Upcoming Schedules
-                        upcomingSection
+                if viewModel.isLoading {
+                    LoadingView()
+                } else {
+                    ScrollView {
+                        VStack(spacing: 20) {
+                            dateSelector
+                            todaySchedulesSection
+                            upcomingSection
+                        }
+                        .padding()
                     }
-                    .padding()
                 }
             }
-            .navigationTitle("Lịch uống thuốc")
+            .navigationTitle(L10n.Schedule.title)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: { showAddSchedule = true }) {
@@ -39,6 +38,7 @@ struct ScheduleView: View {
             }
             .sheet(isPresented: $showAddSchedule) {
                 AddScheduleView()
+                    .environmentObject(themeManager)
             }
         }
     }
@@ -52,7 +52,11 @@ struct ScheduleView: View {
                     DateChip(
                         date: date,
                         isSelected: Calendar.current.isDate(date, inSameDayAs: selectedDate),
-                        action: { selectedDate = date }
+                        action: { 
+                            withAnimation {
+                                selectedDate = date 
+                            }
+                        }
                     )
                 }
             }
@@ -63,7 +67,7 @@ struct ScheduleView: View {
     private var todaySchedulesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Hôm nay")
+                Text(L10n.Schedule.today)
                     .font(themeManager.headlineFont())
                     .foregroundColor(themeManager.textPrimaryColor)
                 
@@ -77,11 +81,13 @@ struct ScheduleView: View {
             if viewModel.todaySchedules.isEmpty {
                 EmptyStateView(
                     icon: "clock",
-                    title: "Không có lịch hôm nay",
-                    message: "Tạo lịch uống thuốc để được nhắc nhở"
+                    title: L10n.Schedule.noScheduleToday,
+                    message: L10n.Schedule.noScheduleDesc,
+                    action: { showAddSchedule = true },
+                    actionLabel: L10n.Schedule.add
                 )
             } else {
-                ForEach(viewModel.todaySchedules, id: \.id) { schedule in
+                ForEach(viewModel.todaySchedules) { schedule in
                     ScheduleCard(
                         schedule: schedule,
                         onToggle: { viewModel.toggleSchedule(schedule) }
@@ -94,15 +100,17 @@ struct ScheduleView: View {
     // MARK: - Upcoming Section
     private var upcomingSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Sắp tới")
-                .font(themeManager.headlineFont())
-                .foregroundColor(themeManager.textPrimaryColor)
-            
-            ForEach(viewModel.upcomingSchedules, id: \.id) { schedule in
-                ScheduleCard(
-                    schedule: schedule,
-                    onToggle: { viewModel.toggleSchedule(schedule) }
-                )
+            if !viewModel.upcomingSchedules.isEmpty {
+                Text(L10n.Schedule.upcoming)
+                    .font(themeManager.headlineFont())
+                    .foregroundColor(themeManager.textPrimaryColor)
+                
+                ForEach(viewModel.upcomingSchedules) { schedule in
+                    ScheduleCard(
+                        schedule: schedule,
+                        onToggle: { viewModel.toggleSchedule(schedule) }
+                    )
+                }
             }
         }
     }
@@ -128,23 +136,28 @@ struct DateChip: View {
         return formatter
     }
     
+    private var isToday: Bool {
+        Calendar.current.isDateInToday(date)
+    }
+    
     var body: some View {
         Button(action: action) {
             VStack(spacing: 4) {
-                Text(dayFormatter.string(from: date))
-                    .font(.system(size: 12, weight: .medium))
+                Text(isToday ? "Hôm nay" : dayFormatter.string(from: date))
+                    .font(.system(size: isToday ? 10 : 12, weight: .medium))
                     .foregroundColor(isSelected ? .white : themeManager.textSecondaryColor)
                 
                 Text(dateFormatter.string(from: date))
                     .font(.system(size: 18, weight: .bold))
                     .foregroundColor(isSelected ? .white : themeManager.textPrimaryColor)
             }
-            .frame(width: 50, height: 60)
+            .frame(width: isToday ? 60 : 50, height: 60)
             .background(
                 RoundedRectangle(cornerRadius: 12)
                     .fill(isSelected ? themeManager.primaryColor : themeManager.surfaceColor.opacity(0.8))
             )
         }
+        .buttonStyle(.plain)
     }
 }
 
@@ -161,7 +174,7 @@ struct ScheduleCard: View {
                 VStack {
                     Text(schedule.time)
                         .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(themeManager.primaryColor)
+                        .foregroundColor(schedule.isCompleted ? themeManager.successColor : themeManager.primaryColor)
                 }
                 .frame(width: 60)
                 
@@ -170,6 +183,7 @@ struct ScheduleCard: View {
                     Text(schedule.medicineName)
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(themeManager.textPrimaryColor)
+                        .strikethrough(schedule.isCompleted, color: themeManager.textSecondaryColor)
                     
                     Text("\(schedule.dosage) \(schedule.dosageUnit)")
                         .font(themeManager.captionFont())
@@ -192,15 +206,17 @@ struct ScheduleCard: View {
                 Button(action: onToggle) {
                     Image(systemName: schedule.isCompleted ? "checkmark.circle.fill" : "circle")
                         .font(.title2)
-                        .foregroundColor(schedule.isCompleted ? .green : themeManager.textSecondaryColor)
+                        .foregroundColor(schedule.isCompleted ? themeManager.successColor : themeManager.textSecondaryColor)
                 }
+                .buttonStyle(.plain)
             }
             .padding(16)
         }
+        .opacity(schedule.isCompleted ? 0.7 : 1.0)
     }
 }
 
-// MARK: - Helper Types
+// MARK: - Schedule Item Model
 struct ScheduleItem: Identifiable {
     let id: Int64
     let medicineName: String

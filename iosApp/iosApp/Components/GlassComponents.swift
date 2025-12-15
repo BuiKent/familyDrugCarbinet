@@ -1,20 +1,27 @@
 import SwiftUI
 
 // MARK: - Glass Card
+/// Glassmorphism card component matching Android design
 struct GlassCard<Content: View>: View {
     @EnvironmentObject var themeManager: ThemeManager
+    let cornerRadius: CGFloat
     @ViewBuilder let content: () -> Content
+    
+    init(cornerRadius: CGFloat = 16, @ViewBuilder content: @escaping () -> Content) {
+        self.cornerRadius = cornerRadius
+        self.content = content
+    }
     
     var body: some View {
         content()
             .background(
                 ZStack {
                     // Base blur effect
-                    RoundedRectangle(cornerRadius: 16)
+                    RoundedRectangle(cornerRadius: cornerRadius)
                         .fill(themeManager.cardGradient)
                     
                     // Top shine
-                    RoundedRectangle(cornerRadius: 16)
+                    RoundedRectangle(cornerRadius: cornerRadius)
                         .fill(
                             LinearGradient(
                                 colors: [
@@ -27,7 +34,7 @@ struct GlassCard<Content: View>: View {
                         )
                     
                     // Border
-                    RoundedRectangle(cornerRadius: 16)
+                    RoundedRectangle(cornerRadius: cornerRadius)
                         .stroke(
                             LinearGradient(
                                 colors: [
@@ -54,55 +61,62 @@ struct GlassCard<Content: View>: View {
 struct MedicineCard: View {
     @EnvironmentObject var themeManager: ThemeManager
     let medicine: MedicineItem
+    var onTap: (() -> Void)? = nil
     
     var body: some View {
-        GlassCard {
-            HStack(spacing: 12) {
-                // Icon
-                ZStack {
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(medicine.categoryColor.opacity(0.15))
-                        .frame(width: 50, height: 50)
-                    
-                    Text(medicine.emoji)
-                        .font(.title2)
-                }
-                
-                // Info
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(medicine.name)
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(themeManager.textPrimaryColor)
-                        .lineLimit(1)
-                    
-                    Text(medicine.activeIngredient)
-                        .font(themeManager.captionFont())
-                        .foregroundColor(themeManager.textSecondaryColor)
-                        .lineLimit(1)
-                    
-                    HStack(spacing: 8) {
-                        // Quantity
-                        Label("\(medicine.quantity) \(medicine.unit)", systemImage: "shippingbox")
-                            .font(.caption)
-                            .foregroundColor(medicine.isLowStock ? .orange : themeManager.textSecondaryColor)
+        Button(action: { onTap?() }) {
+            GlassCard {
+                HStack(spacing: 12) {
+                    // Icon
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(medicine.categoryColor.opacity(0.15))
+                            .frame(width: 50, height: 50)
                         
-                        // Expiry
-                        if let expiryText = medicine.expiryText {
-                            Label(expiryText, systemImage: "calendar")
+                        Text(medicine.emoji)
+                            .font(.title2)
+                    }
+                    
+                    // Info
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(medicine.name)
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(themeManager.textPrimaryColor)
+                            .lineLimit(1)
+                        
+                        if !medicine.activeIngredient.isEmpty {
+                            Text(medicine.activeIngredient)
+                                .font(themeManager.captionFont())
+                                .foregroundColor(themeManager.textSecondaryColor)
+                                .lineLimit(1)
+                        }
+                        
+                        HStack(spacing: 8) {
+                            // Quantity
+                            Label("\(medicine.quantity) \(medicine.unit)", systemImage: "shippingbox")
                                 .font(.caption)
-                                .foregroundColor(medicine.isExpired ? .red : (medicine.isExpiringSoon ? .orange : themeManager.textSecondaryColor))
+                                .foregroundColor(medicine.isLowStock ? themeManager.warningColor : themeManager.textSecondaryColor)
+                            
+                            // Expiry
+                            if let expiryText = medicine.expiryText {
+                                Label(expiryText, systemImage: "calendar")
+                                    .font(.caption)
+                                    .foregroundColor(medicine.isExpired ? themeManager.errorColor : (medicine.isExpiringSoon ? themeManager.warningColor : themeManager.textSecondaryColor))
+                            }
                         }
                     }
+                    
+                    Spacer()
+                    
+                    // Chevron
+                    Image(systemName: "chevron.right")
+                        .foregroundColor(themeManager.textSecondaryColor)
+                        .font(.caption)
                 }
-                
-                Spacer()
-                
-                // Chevron
-                Image(systemName: "chevron.right")
-                    .foregroundColor(themeManager.textSecondaryColor)
+                .padding(16)
             }
-            .padding(16)
         }
+        .buttonStyle(.plain)
     }
 }
 
@@ -148,7 +162,7 @@ struct EmptyStateView: View {
 
 // MARK: - Primary Button Style
 struct PrimaryButtonStyle: ButtonStyle {
-    @EnvironmentObject var themeManager: ThemeManager
+    @Environment(\.isEnabled) var isEnabled
     
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -156,15 +170,72 @@ struct PrimaryButtonStyle: ButtonStyle {
             .foregroundColor(.white)
             .padding(.horizontal, 24)
             .padding(.vertical, 14)
-            .background(themeManager.primaryColor)
-            .cornerRadius(12)
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(isEnabled ? Color(red: 0.2, green: 0.6, blue: 0.9) : Color.gray)
+            )
             .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
             .animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
     }
 }
 
+// MARK: - Secondary Button Style  
+struct SecondaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundColor(Color(red: 0.2, green: 0.6, blue: 0.9))
+            .padding(.horizontal, 24)
+            .padding(.vertical, 14)
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color(red: 0.2, green: 0.6, blue: 0.9), lineWidth: 1.5)
+            )
+            .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
+            .animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
+    }
+}
+
+// MARK: - Loading View
+struct LoadingView: View {
+    @EnvironmentObject var themeManager: ThemeManager
+    var message: String = L10n.loading
+    
+    var body: some View {
+        VStack(spacing: 16) {
+            ProgressView()
+                .progressViewStyle(CircularProgressViewStyle(tint: themeManager.primaryColor))
+                .scaleEffect(1.5)
+            
+            Text(message)
+                .font(themeManager.captionFont())
+                .foregroundColor(themeManager.textSecondaryColor)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(themeManager.backgroundColor.opacity(0.8))
+    }
+}
+
+// MARK: - Badge View
+struct BadgeView: View {
+    let text: String
+    let color: Color
+    
+    var body: some View {
+        Text(text)
+            .font(.system(size: 12, weight: .bold))
+            .foregroundColor(.white)
+            .padding(.horizontal, 10)
+            .padding(.vertical: 6)
+            .background(
+                Capsule()
+                    .fill(color)
+            )
+    }
+}
+
 // MARK: - Medicine Item Model
-struct MedicineItem: Identifiable {
+struct MedicineItem: Identifiable, Equatable {
     let id: Int64
     let name: String
     let activeIngredient: String
@@ -176,8 +247,13 @@ struct MedicineItem: Identifiable {
     let isExpired: Bool
     let isExpiringSoon: Bool
     let isLowStock: Bool
+    
+    static func == (lhs: MedicineItem, rhs: MedicineItem) -> Bool {
+        lhs.id == rhs.id
+    }
 }
 
+// MARK: - Preview
 #Preview {
     VStack(spacing: 16) {
         GlassCard {
@@ -190,6 +266,12 @@ struct MedicineItem: Identifiable {
             title: "Test Empty State",
             message: "This is a test message"
         )
+        
+        Button("Primary Button") {}
+            .buttonStyle(PrimaryButtonStyle())
+        
+        Button("Secondary Button") {}
+            .buttonStyle(SecondaryButtonStyle())
     }
     .padding()
     .background(Color.gray.opacity(0.2))

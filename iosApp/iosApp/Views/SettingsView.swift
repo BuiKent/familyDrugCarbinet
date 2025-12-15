@@ -2,9 +2,9 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var themeManager: ThemeManager
+    @EnvironmentObject var navigationRouter: NavigationRouter
     @StateObject private var viewModel = SettingsViewModel()
     @State private var showPremium = false
-    @State private var showAbout = false
     @State private var showMembers = false
     
     var body: some View {
@@ -14,63 +14,49 @@ struct SettingsView: View {
                     .ignoresSafeArea()
                 
                 ScrollView {
-                    VStack(spacing: 20) {
-                        // Premium Card
-                        premiumCard
-                        
-                        // Appearance
+                    VStack(spacing: 16) {
+                        premiumSection
                         appearanceSection
-                        
-                        // Family Members
-                        membersSection
-                        
-                        // Notifications
+                        familySection
                         notificationsSection
-                        
-                        // About
                         aboutSection
                     }
                     .padding()
                 }
             }
-            .navigationTitle("Cài đặt")
+            .navigationTitle(L10n.Settings.title)
             .sheet(isPresented: $showPremium) {
                 PremiumView()
+                    .environmentObject(themeManager)
             }
             .sheet(isPresented: $showMembers) {
                 MembersView()
+                    .environmentObject(themeManager)
             }
         }
     }
     
-    // MARK: - Premium Card
-    private var premiumCard: some View {
+    // MARK: - Premium Section
+    private var premiumSection: some View {
         Button(action: { showPremium = true }) {
             GlassCard {
                 HStack(spacing: 16) {
-                    // Crown icon
                     ZStack {
                         Circle()
-                            .fill(
-                                LinearGradient(
-                                    colors: [Color.yellow, Color.orange],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
+                            .fill(themeManager.premiumGradient)
                             .frame(width: 50, height: 50)
                         
-                        Image(systemName: "crown.fill")
+                        Image(systemName: viewModel.isPremium ? "crown.fill" : "star.fill")
                             .font(.title2)
                             .foregroundColor(.white)
                     }
                     
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(viewModel.isPremium ? "Premium đã kích hoạt" : "Nâng cấp Premium")
-                            .font(.system(size: 18, weight: .bold))
+                        Text(viewModel.isPremium ? L10n.Settings.premiumActivated : L10n.Settings.upgradePremium)
+                            .font(.system(size: 18, weight: .semibold))
                             .foregroundColor(themeManager.textPrimaryColor)
                         
-                        Text(viewModel.isPremium ? "Cảm ơn bạn đã ủng hộ!" : "Không quảng cáo, mọi tính năng")
+                        Text(viewModel.isPremium ? L10n.Settings.premiumThanks : L10n.Settings.premiumDesc)
                             .font(themeManager.captionFont())
                             .foregroundColor(themeManager.textSecondaryColor)
                     }
@@ -85,121 +71,86 @@ struct SettingsView: View {
                 .padding(16)
             }
         }
-        .disabled(viewModel.isPremium)
+        .buttonStyle(.plain)
     }
     
     // MARK: - Appearance Section
     private var appearanceSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Giao diện")
+            Text(L10n.Settings.appearance)
                 .font(themeManager.headlineFont())
                 .foregroundColor(themeManager.textPrimaryColor)
             
             GlassCard {
                 VStack(spacing: 0) {
-                    // Dark Mode Toggle
-                    SettingsRow(
+                    SettingsToggleRow(
                         icon: "moon.fill",
-                        iconColor: .purple,
-                        title: "Chế độ tối",
-                        trailing: {
-                            Toggle("", isOn: $themeManager.isDarkMode)
-                                .labelsHidden()
-                        }
+                        iconColor: .indigo,
+                        title: L10n.Settings.darkMode,
+                        isOn: $themeManager.isDarkMode
                     )
                     
                     Divider()
-                        .padding(.horizontal)
+                        .padding(.leading, 56)
                     
-                    // Premium UI Toggle
-                    SettingsRow(
+                    SettingsToggleRow(
                         icon: "sparkles",
-                        iconColor: .yellow,
-                        title: "Giao diện Premium",
-                        trailing: {
-                            Toggle("", isOn: $themeManager.isPremiumUI)
-                                .labelsHidden()
-                                .disabled(!viewModel.isPremium)
-                        }
+                        iconColor: .orange,
+                        title: L10n.Settings.premiumUI,
+                        isOn: $themeManager.isPremiumUI
                     )
-                    
-                    Divider()
-                        .padding(.horizontal)
-                    
-                    // Language
-                    SettingsRow(
-                        icon: "globe",
-                        iconColor: .blue,
-                        title: "Ngôn ngữ",
-                        trailing: {
-                            Text(viewModel.currentLanguage)
-                                .font(themeManager.captionFont())
-                                .foregroundColor(themeManager.textSecondaryColor)
-                            Image(systemName: "chevron.right")
-                                .foregroundColor(themeManager.textSecondaryColor)
-                        }
-                    )
+                    .disabled(!viewModel.isPremium)
+                    .opacity(viewModel.isPremium ? 1 : 0.5)
                 }
             }
         }
     }
     
-    // MARK: - Members Section
-    private var membersSection: some View {
+    // MARK: - Family Section
+    private var familySection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Gia đình")
+            Text(L10n.Settings.family)
                 .font(themeManager.headlineFont())
                 .foregroundColor(themeManager.textPrimaryColor)
             
             Button(action: { showMembers = true }) {
                 GlassCard {
-                    SettingsRow(
-                        icon: "person.3.fill",
-                        iconColor: .green,
-                        title: "Thành viên",
-                        trailing: {
-                            Text("\(viewModel.memberCount) người")
-                                .font(themeManager.captionFont())
-                                .foregroundColor(themeManager.textSecondaryColor)
-                            Image(systemName: "chevron.right")
-                                .foregroundColor(themeManager.textSecondaryColor)
-                        }
+                    SettingsNavigationRow(
+                        icon: "person.2.fill",
+                        iconColor: .blue,
+                        title: L10n.Settings.members,
+                        subtitle: L10n.Settings.membersCount(viewModel.memberCount)
                     )
                 }
             }
+            .buttonStyle(.plain)
         }
     }
     
     // MARK: - Notifications Section
     private var notificationsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Thông báo")
+            Text(L10n.Settings.notifications)
                 .font(themeManager.headlineFont())
                 .foregroundColor(themeManager.textPrimaryColor)
             
             GlassCard {
                 VStack(spacing: 0) {
-                    SettingsRow(
+                    SettingsToggleRow(
                         icon: "bell.fill",
-                        iconColor: .red,
-                        title: "Nhắc uống thuốc",
-                        trailing: {
-                            Toggle("", isOn: $viewModel.medicineRemindersEnabled)
-                                .labelsHidden()
-                        }
+                        iconColor: .green,
+                        title: L10n.Settings.medicineReminders,
+                        isOn: $viewModel.medicineRemindersEnabled
                     )
                     
                     Divider()
-                        .padding(.horizontal)
+                        .padding(.leading, 56)
                     
-                    SettingsRow(
+                    SettingsToggleRow(
                         icon: "exclamationmark.triangle.fill",
                         iconColor: .orange,
-                        title: "Cảnh báo hết hạn",
-                        trailing: {
-                            Toggle("", isOn: $viewModel.expiryAlertsEnabled)
-                                .labelsHidden()
-                        }
+                        title: L10n.Settings.expiryAlerts,
+                        isOn: $viewModel.expiryAlertsEnabled
                     )
                 }
             }
@@ -209,60 +160,60 @@ struct SettingsView: View {
     // MARK: - About Section
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Về ứng dụng")
+            Text(L10n.Settings.about)
                 .font(themeManager.headlineFont())
                 .foregroundColor(themeManager.textPrimaryColor)
             
             GlassCard {
                 VStack(spacing: 0) {
-                    SettingsRow(
-                        icon: "star.fill",
-                        iconColor: .yellow,
-                        title: "Đánh giá ứng dụng",
-                        trailing: {
-                            Image(systemName: "chevron.right")
-                                .foregroundColor(themeManager.textSecondaryColor)
-                        }
-                    )
+                    Button(action: { viewModel.openAppStore() }) {
+                        SettingsNavigationRow(
+                            icon: "star.fill",
+                            iconColor: .yellow,
+                            title: L10n.Settings.rateApp,
+                            subtitle: nil
+                        )
+                    }
+                    .buttonStyle(.plain)
                     
                     Divider()
-                        .padding(.horizontal)
+                        .padding(.leading, 56)
                     
-                    SettingsRow(
-                        icon: "envelope.fill",
-                        iconColor: .blue,
-                        title: "Liên hệ hỗ trợ",
-                        trailing: {
-                            Image(systemName: "chevron.right")
-                                .foregroundColor(themeManager.textSecondaryColor)
-                        }
-                    )
-                    
-                    Divider()
-                        .padding(.horizontal)
-                    
-                    SettingsRow(
-                        icon: "doc.text.fill",
-                        iconColor: .gray,
-                        title: "Chính sách bảo mật",
-                        trailing: {
-                            Image(systemName: "chevron.right")
-                                .foregroundColor(themeManager.textSecondaryColor)
-                        }
-                    )
+                    Button(action: { viewModel.sendFeedback() }) {
+                        SettingsNavigationRow(
+                            icon: "envelope.fill",
+                            iconColor: .blue,
+                            title: L10n.Settings.contact,
+                            subtitle: nil
+                        )
+                    }
+                    .buttonStyle(.plain)
                     
                     Divider()
-                        .padding(.horizontal)
+                        .padding(.leading, 56)
                     
-                    SettingsRow(
+                    Button(action: {
+                        if let url = URL(string: "https://superkent.com/privacy") {
+                            UIApplication.shared.open(url)
+                        }
+                    }) {
+                        SettingsNavigationRow(
+                            icon: "hand.raised.fill",
+                            iconColor: .purple,
+                            title: L10n.Settings.privacy,
+                            subtitle: nil
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    
+                    Divider()
+                        .padding(.leading, 56)
+                    
+                    SettingsInfoRow(
                         icon: "info.circle.fill",
-                        iconColor: .cyan,
-                        title: "Phiên bản",
-                        trailing: {
-                            Text(viewModel.appVersion)
-                                .font(themeManager.captionFont())
-                                .foregroundColor(themeManager.textSecondaryColor)
-                        }
+                        iconColor: .gray,
+                        title: L10n.Settings.version,
+                        value: "\(viewModel.appVersion) (\(viewModel.buildNumber))"
                     )
                 }
             }
@@ -270,35 +221,95 @@ struct SettingsView: View {
     }
 }
 
-// MARK: - Settings Row
-struct SettingsRow<Trailing: View>: View {
+// MARK: - Settings Row Components
+struct SettingsToggleRow: View {
     @EnvironmentObject var themeManager: ThemeManager
     let icon: String
     let iconColor: Color
     let title: String
-    @ViewBuilder let trailing: () -> Trailing
+    @Binding var isOn: Bool
     
     var body: some View {
         HStack(spacing: 12) {
-            // Icon
-            ZStack {
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(iconColor.opacity(0.15))
-                    .frame(width: 36, height: 36)
-                
-                Image(systemName: icon)
-                    .foregroundColor(iconColor)
-            }
+            Image(systemName: icon)
+                .foregroundColor(iconColor)
+                .frame(width: 32, height: 32)
+                .background(iconColor.opacity(0.15))
+                .cornerRadius(8)
             
-            // Title
             Text(title)
-                .font(.system(size: 16, weight: .medium))
+                .font(.system(size: 16))
                 .foregroundColor(themeManager.textPrimaryColor)
             
             Spacer()
             
-            // Trailing
-            trailing()
+            Toggle("", isOn: $isOn)
+                .tint(themeManager.primaryColor)
+        }
+        .padding(16)
+    }
+}
+
+struct SettingsNavigationRow: View {
+    @EnvironmentObject var themeManager: ThemeManager
+    let icon: String
+    let iconColor: Color
+    let title: String
+    let subtitle: String?
+    
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .foregroundColor(iconColor)
+                .frame(width: 32, height: 32)
+                .background(iconColor.opacity(0.15))
+                .cornerRadius(8)
+            
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 16))
+                    .foregroundColor(themeManager.textPrimaryColor)
+                
+                if let subtitle = subtitle {
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundColor(themeManager.textSecondaryColor)
+                }
+            }
+            
+            Spacer()
+            
+            Image(systemName: "chevron.right")
+                .foregroundColor(themeManager.textSecondaryColor)
+        }
+        .padding(16)
+    }
+}
+
+struct SettingsInfoRow: View {
+    @EnvironmentObject var themeManager: ThemeManager
+    let icon: String
+    let iconColor: Color
+    let title: String
+    let value: String
+    
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .foregroundColor(iconColor)
+                .frame(width: 32, height: 32)
+                .background(iconColor.opacity(0.15))
+                .cornerRadius(8)
+            
+            Text(title)
+                .font(.system(size: 16))
+                .foregroundColor(themeManager.textPrimaryColor)
+            
+            Spacer()
+            
+            Text(value)
+                .font(.system(size: 14))
+                .foregroundColor(themeManager.textSecondaryColor)
         }
         .padding(16)
     }

@@ -1,8 +1,11 @@
 import SwiftUI
+#if os(iOS)
 import AVFoundation
+#endif
 
 struct ScanView: View {
     @EnvironmentObject var themeManager: ThemeManager
+    @EnvironmentObject var navigationRouter: NavigationRouter
     @StateObject private var viewModel = ScanViewModel()
     @State private var showImagePicker = false
     @State private var selectedImage: UIImage?
@@ -14,23 +17,27 @@ struct ScanView: View {
                     .ignoresSafeArea()
                 
                 VStack(spacing: 24) {
-                    // Header
                     headerSection
-                    
-                    // Camera Preview or Placeholder
                     cameraSection
-                    
-                    // Controls
                     controlsSection
-                    
-                    // Privacy Notice
                     privacyNotice
                 }
                 .padding()
+                
+                if viewModel.isProcessing {
+                    Color.black.opacity(0.5)
+                        .ignoresSafeArea()
+                    LoadingView(message: "Đang xử lý...")
+                }
             }
-            .navigationTitle("Quét đơn thuốc")
+            .navigationTitle(L10n.Scan.title)
             .sheet(isPresented: $showImagePicker) {
                 ImagePicker(image: $selectedImage)
+            }
+            .onChange(of: selectedImage) { _, newImage in
+                if let image = newImage {
+                    viewModel.processImage(image)
+                }
             }
         }
     }
@@ -42,11 +49,11 @@ struct ScanView: View {
                 .font(.system(size: 48))
                 .foregroundColor(themeManager.primaryColor)
             
-            Text("Quét đơn thuốc")
+            Text(L10n.Scan.title)
                 .font(themeManager.headlineFont())
                 .foregroundColor(themeManager.textPrimaryColor)
             
-            Text("Chụp ảnh đơn thuốc để tự động thêm vào tủ")
+            Text(L10n.Scan.subtitle)
                 .font(themeManager.captionFont())
                 .foregroundColor(themeManager.textSecondaryColor)
                 .multilineTextAlignment(.center)
@@ -71,6 +78,12 @@ struct ScanView: View {
                                     .foregroundColor(.white.opacity(0.5))
                             }
                         )
+                        .overlay(
+                            // Scan frame
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(themeManager.primaryColor, lineWidth: 2)
+                                .padding(40)
+                        )
                 } else {
                     // Permission request
                     VStack(spacing: 16) {
@@ -78,16 +91,16 @@ struct ScanView: View {
                             .font(.system(size: 48))
                             .foregroundColor(themeManager.textSecondaryColor)
                         
-                        Text("Cần quyền truy cập camera")
+                        Text(L10n.Scan.cameraPermission)
                             .font(themeManager.headlineFont())
                             .foregroundColor(themeManager.textPrimaryColor)
                         
-                        Text("Ứng dụng cần quyền camera để quét đơn thuốc")
+                        Text(L10n.Scan.cameraPermissionDesc)
                             .font(themeManager.captionFont())
                             .foregroundColor(themeManager.textSecondaryColor)
                             .multilineTextAlignment(.center)
                         
-                        Button("Cấp quyền") {
+                        Button(L10n.Scan.grantPermission) {
                             viewModel.requestCameraPermission()
                         }
                         .buttonStyle(PrimaryButtonStyle())
@@ -106,11 +119,12 @@ struct ScanView: View {
                 VStack(spacing: 8) {
                     Image(systemName: "photo.on.rectangle")
                         .font(.title2)
-                    Text("Thư viện")
+                    Text(L10n.Scan.gallery)
                         .font(themeManager.captionFont())
                 }
                 .foregroundColor(themeManager.textPrimaryColor)
             }
+            .buttonStyle(.plain)
             
             // Capture button
             Button(action: { viewModel.capturePhoto() }) {
@@ -124,6 +138,8 @@ struct ScanView: View {
                         .frame(width: 64, height: 64)
                 }
             }
+            .buttonStyle(.plain)
+            .disabled(!viewModel.cameraPermissionGranted)
             
             // Flash button
             Button(action: { viewModel.toggleFlash() }) {
@@ -135,6 +151,7 @@ struct ScanView: View {
                 }
                 .foregroundColor(themeManager.textPrimaryColor)
             }
+            .buttonStyle(.plain)
         }
     }
     
@@ -144,7 +161,7 @@ struct ScanView: View {
             Image(systemName: "lock.shield")
                 .foregroundColor(themeManager.textSecondaryColor)
             
-            Text("Dữ liệu đơn thuốc chỉ lưu trên thiết bị của bạn")
+            Text(L10n.Scan.privacy)
                 .font(.caption)
                 .foregroundColor(themeManager.textSecondaryColor)
         }
@@ -171,9 +188,9 @@ enum FlashMode {
     
     var label: String {
         switch self {
-        case .off: return "Tắt"
-        case .on: return "Bật"
-        case .auto: return "Tự động"
+        case .off: return L10n.Scan.flashOff
+        case .on: return L10n.Scan.flashOn
+        case .auto: return L10n.Scan.flashAuto
         }
     }
 }
@@ -186,6 +203,7 @@ struct ImagePicker: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let picker = UIImagePickerController()
         picker.delegate = context.coordinator
+        picker.sourceType = .photoLibrary
         return picker
     }
     
