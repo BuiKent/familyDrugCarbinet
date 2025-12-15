@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import AVFoundation
 
 // MARK: - Home View Model
 class HomeViewModel: ObservableObject {
@@ -241,8 +242,6 @@ class ScanViewModel: ObservableObject {
     
     func checkCameraPermission() {
         // Check camera permission using AVCaptureDevice
-        #if os(iOS)
-        import AVFoundation
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
             cameraPermissionGranted = true
@@ -251,17 +250,14 @@ class ScanViewModel: ObservableObject {
         default:
             cameraPermissionGranted = false
         }
-        #endif
     }
     
     func requestCameraPermission() {
-        #if os(iOS)
         AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
             DispatchQueue.main.async {
                 self?.cameraPermissionGranted = granted
             }
         }
-        #endif
     }
     
     func capturePhoto() {
@@ -633,6 +629,96 @@ struct MemberOption: Identifiable {
     let emoji: String
 }
 
-#if os(iOS)
-import AVFoundation
-#endif
+struct MedicineItem: Identifiable {
+    let id: Int64
+    let name: String
+    let activeIngredient: String
+    let emoji: String
+    let categoryColor: Color
+    let quantity: Int
+    let unit: String
+    let expiryText: String
+    let isExpired: Bool
+    let isExpiringSoon: Bool
+    let isLowStock: Bool
+}
+
+struct ScheduleItem: Identifiable {
+    let id: Int64
+    let medicineName: String
+    let dosage: String
+    let dosageUnit: String
+    let time: String
+    let memberName: String?
+    var isCompleted: Bool
+}
+
+struct MedicineExpiry: Identifiable {
+    let id: Int64
+    let name: String
+    let expiryText: String
+    let daysText: String
+}
+
+struct MedicineUsage: Identifiable {
+    let id: Int64
+    let name: String
+    let rank: Int
+    let usageCount: Int
+    let usagePercentage: Double
+}
+
+struct RecentAction: Identifiable {
+    let id: Int64
+    let icon: String
+    let title: String
+    let subtitle: String
+    let timeAgo: String
+}
+
+struct FamilyMember: Identifiable {
+    let id: Int64
+    let name: String
+    let emoji: String
+    let age: Int?
+    let allergies: String
+    let isPregnant: Bool
+    let isBreastfeeding: Bool
+}
+
+struct ParsedPrescriptionData: Identifiable {
+    let id = UUID()
+    let patientName: String?
+    let doctorName: String?
+    let date: String?
+    let medicines: [ParsedMedicineData]
+}
+
+struct ParsedMedicineData: Identifiable {
+    let id = UUID()
+    let name: String
+    let dosage: String?
+    let frequency: String?
+    let duration: String?
+}
+
+enum FlashMode: String, CaseIterable {
+    case off, on, auto
+    
+    var icon: String {
+        switch self {
+        case .off: return "bolt.slash.fill"
+        case .on: return "bolt.fill"
+        case .auto: return "bolt.badge.a.fill"
+        }
+    }
+    
+    var label: String {
+        switch self {
+        case .off: return L10n.Scan.flashOff
+        case .on: return L10n.Scan.flashOn
+        case .auto: return L10n.Scan.flashAuto
+        }
+    }
+}
+
