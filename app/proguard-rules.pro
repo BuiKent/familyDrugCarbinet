@@ -47,3 +47,7 @@
 -keep class com.android.vending.billing.**
 -keep class com.android.billingclient.api.** { *; }
 -dontwarn com.android.billingclient.**
+
+# --- KotlinX DateTime ---
+-keep class kotlinx.datetime.** { *; }
+-dontwarn kotlinx.datetime.**
