@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 #if canImport(shared)
 import shared
 #endif
@@ -298,6 +299,15 @@ struct DrugInteraction: Identifiable, Equatable {
     let medicine2: String
     let severity: InteractionSeverity
     let description: String
+    
+    var severityColor: Color {
+        switch severity {
+        case .low: return .green
+        case .moderate: return .yellow
+        case .high: return .orange
+        case .critical: return .red
+        }
+    }
     
     static func == (lhs: DrugInteraction, rhs: DrugInteraction) -> Bool {
         lhs.medicine1 == rhs.medicine1 && lhs.medicine2 == rhs.medicine2
