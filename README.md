@@ -2,4 +2,4 @@
 
 App mẫu cho Temple App.
 
-Package: `com.superkent.templeapp`
+Package: `com.superkent.familydrugcarbinet`
