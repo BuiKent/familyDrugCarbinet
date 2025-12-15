@@ -1,0 +1,231 @@
+/* 
+  Localizable.strings (Vietnamese)
+  Tủ thuốc tại gia
+*/
+
+// MARK: - Common
+"app_name" = "Tủ thuốc tại gia";
+"ok" = "OK";
+"cancel" = "Hủy";
+"save" = "Lưu";
+"delete" = "Xóa";
+"edit" = "Sửa";
+"add" = "Thêm";
+"done" = "Xong";
+"back" = "Quay lại";
+"next" = "Tiếp";
+"close" = "Đóng";
+"search" = "Tìm kiếm";
+"loading" = "Đang tải...";
+"error" = "Lỗi";
+"success" = "Thành công";
+"warning" = "Cảnh báo";
+"confirm" = "Xác nhận";
+"yes" = "Có";
+"no" = "Không";
+
+// MARK: - Navigation
+"nav_home" = "Tủ thuốc";
+"nav_schedule" = "Lịch uống";
+"nav_scan" = "Quét";
+"nav_history" = "Lịch sử";
+"nav_settings" = "Cài đặt";
+
+// MARK: - Home Screen
+"home_title" = "Tủ thuốc tại gia";
+"home_greeting" = "Xin chào! 👋";
+"home_subtitle" = "Quản lý tủ thuốc của bạn";
+"home_add_cabinet" = "Thêm tủ";
+"home_all" = "Tất cả";
+"home_expiring_soon" = "Sắp hết hạn";
+"home_expired" = "Đã hết hạn";
+"home_low_stock" = "Sắp hết";
+"home_medicines_in_cabinet" = "Thuốc trong tủ";
+"home_no_medicines" = "Chưa có thuốc";
+"home_no_medicines_desc" = "Thêm thuốc vào tủ để bắt đầu quản lý";
+"home_scan_prescription" = "Quét đơn";
+"home_emergency_kit" = "Kit cấp cứu";
+"home_drug_reference" = "Dược thư";
+
+// MARK: - Schedule Screen
+"schedule_title" = "Lịch uống thuốc";
+"schedule_today" = "Hôm nay";
+"schedule_upcoming" = "Sắp tới";
+"schedule_no_schedule_today" = "Không có lịch hôm nay";
+"schedule_no_schedule_desc" = "Tạo lịch uống thuốc để được nhắc nhở";
+"schedule_add" = "Tạo lịch";
+"schedule_times_per_day" = "%d lần/ngày";
+"schedule_completed" = "Đã hoàn thành";
+"schedule_pending" = "Chờ uống";
+
+// MARK: - Scan Screen
+"scan_title" = "Quét đơn thuốc";
+"scan_subtitle" = "Chụp ảnh đơn thuốc để tự động thêm vào tủ";
+"scan_camera_permission" = "Cần quyền truy cập camera";
+"scan_camera_permission_desc" = "Ứng dụng cần quyền camera để quét đơn thuốc";
+"scan_grant_permission" = "Cấp quyền";
+"scan_gallery" = "Thư viện";
+"scan_flash_off" = "Tắt";
+"scan_flash_on" = "Bật";
+"scan_flash_auto" = "Tự động";
+"scan_privacy" = "Dữ liệu đơn thuốc chỉ lưu trên thiết bị của bạn";
+
+// MARK: - History Screen
+"history_title" = "Thống kê";
+"history_expiring" = "Sắp hết hạn";
+"history_expired" = "Đã hết hạn";
+"history_top_used" = "Hay dùng";
+"history_recent" = "Gần đây";
+"history_no_expiring" = "Tuyệt vời!";
+"history_no_expiring_desc" = "Không có thuốc nào sắp hết hạn";
+"history_no_expired" = "Tuyệt vời!";
+"history_no_expired_desc" = "Không có thuốc nào hết hạn";
+"history_no_data" = "Chưa có dữ liệu";
+"history_no_data_desc" = "Bắt đầu dùng thuốc để xem thống kê";
+"history_no_activity" = "Chưa có hoạt động";
+"history_no_activity_desc" = "Các hoạt động gần đây sẽ hiển thị ở đây";
+"history_used_times" = "Dùng %d lần";
+"history_days_left" = "%d ngày";
+"history_expired_days" = "%d ngày trước";
+
+// MARK: - Settings Screen
+"settings_title" = "Cài đặt";
+"settings_premium_activated" = "Premium đã kích hoạt";
+"settings_premium_thanks" = "Cảm ơn bạn đã ủng hộ!";
+"settings_upgrade_premium" = "Nâng cấp Premium";
+"settings_premium_desc" = "Không quảng cáo, mọi tính năng";
+"settings_appearance" = "Giao diện";
+"settings_dark_mode" = "Chế độ tối";
+"settings_premium_ui" = "Giao diện Premium";
+"settings_language" = "Ngôn ngữ";
+"settings_family" = "Gia đình";
+"settings_members" = "Thành viên";
+"settings_members_count" = "%d người";
+"settings_notifications" = "Thông báo";
+"settings_medicine_reminders" = "Nhắc uống thuốc";
+"settings_expiry_alerts" = "Cảnh báo hết hạn";
+"settings_about" = "Về ứng dụng";
+"settings_rate_app" = "Đánh giá ứng dụng";
+"settings_contact" = "Liên hệ hỗ trợ";
+"settings_privacy" = "Chính sách bảo mật";
+"settings_version" = "Phiên bản";
+
+// MARK: - Premium Screen
+"premium_title" = "Premium";
+"premium_unlock" = "Mở khóa toàn bộ tính năng";
+"premium_no_ads" = "Không quảng cáo";
+"premium_no_ads_desc" = "Trải nghiệm ứng dụng mượt mà";
+"premium_unlimited" = "Không giới hạn";
+"premium_unlimited_desc" = "Thêm bao nhiêu thuốc tùy thích";
+"premium_multi_member" = "Nhiều thành viên";
+"premium_multi_member_desc" = "Quản lý cho cả gia đình";
+"premium_smart_notify" = "Thông báo nâng cao";
+"premium_smart_notify_desc" = "Nhắc nhở thông minh hơn";
+"premium_cloud_backup" = "Sao lưu đám mây";
+"premium_cloud_backup_desc" = "Dữ liệu an toàn, đồng bộ";
+"premium_lifetime" = "Trọn đời";
+"premium_one_time" = "Thanh toán một lần, dùng mãi mãi";
+"premium_buy_now" = "Mua ngay";
+"premium_restore" = "Khôi phục mua hàng";
+
+// MARK: - Add Medicine Screen
+"add_medicine_title" = "Thêm thuốc";
+"add_medicine_basic_info" = "Thông tin cơ bản";
+"add_medicine_name" = "Tên thuốc *";
+"add_medicine_name_placeholder" = "VD: Paracetamol 500mg";
+"add_medicine_category" = "Nhóm thuốc";
+"add_medicine_form" = "Dạng bào chế";
+"add_medicine_active_ingredient" = "Hoạt chất";
+"add_medicine_search_ingredient" = "Tìm hoạt chất…";
+"add_medicine_suggested" = "Gợi ý";
+"add_medicine_manual_entry" = "Nhập thủ công";
+"add_medicine_inventory" = "Tồn kho";
+"add_medicine_quantity" = "Số lượng";
+"add_medicine_expiry" = "Hạn sử dụng";
+"add_medicine_low_stock_alert" = "Cảnh báo sắp hết";
+"add_medicine_when_below" = "Khi còn dưới";
+"add_medicine_notes" = "Ghi chú";
+"add_medicine_notes_placeholder" = "VD: Sau ăn…";
+
+// MARK: - Medicine Forms
+"form_tablet" = "Viên nén";
+"form_capsule" = "Viên nang";
+"form_syrup" = "Siro";
+"form_powder" = "Gói bột";
+"form_injection" = "Ống tiêm";
+"form_patch" = "Miếng dán";
+"form_drops" = "Thuốc nhỏ";
+"form_cream" = "Kem bôi";
+
+// MARK: - Medicine Categories
+"category_pain_relief" = "Thuốc giảm đau";
+"category_antibiotic" = "Thuốc kháng sinh";
+"category_vitamin" = "Vitamin";
+"category_cough" = "Thuốc ho";
+"category_digestive" = "Thuốc tiêu hóa";
+"category_allergy" = "Thuốc dị ứng";
+"category_heart" = "Thuốc tim mạch";
+"category_diabetes" = "Thuốc tiểu đường";
+"category_other" = "Khác";
+
+// MARK: - Add Schedule Screen
+"add_schedule_title" = "Tạo lịch uống";
+"add_schedule_select_medicine" = "Chọn thuốc";
+"add_schedule_remaining" = "Còn %d %@";
+"add_schedule_dosage" = "Liều lượng";
+"add_schedule_frequency" = "Tần suất";
+"add_schedule_times_day" = "Số lần/ngày";
+"add_schedule_time" = "Lần %d";
+"add_schedule_duration" = "Thời gian";
+"add_schedule_limited" = "Có thời hạn";
+"add_schedule_ongoing" = "Liên tục";
+"add_schedule_days" = "ngày";
+"add_schedule_for_who" = "Cho ai?";
+"add_schedule_whole_family" = "Cả nhà";
+
+// MARK: - Members Screen
+"members_title" = "Thành viên";
+"members_no_members" = "Chưa có thành viên";
+"members_no_members_desc" = "Thêm thành viên gia đình để quản lý thuốc";
+"members_add" = "Thêm thành viên";
+"members_name" = "Tên *";
+"members_name_placeholder" = "VD: Bé Bi";
+"members_birth_year" = "Năm sinh";
+"members_weight" = "Cân nặng (kg)";
+"members_allergies" = "Dị ứng thuốc";
+"members_allergies_placeholder" = "VD: Penicillin, Aspirin…";
+"members_conditions" = "Bệnh lý mạn tính";
+"members_conditions_placeholder" = "VD: Cao huyết áp, Tiểu đường…";
+"members_pregnant" = "Đang mang thai";
+"members_breastfeeding" = "Đang cho con bú";
+"members_years_old" = "%d tuổi";
+
+// MARK: - Alerts & Dialogs
+"alert_delete_medicine" = "Xóa thuốc?";
+"alert_delete_medicine_desc" = "Hành động này không thể hoàn tác.";
+"alert_delete_member" = "Xóa thành viên?";
+"alert_delete_member_desc" = "Tất cả lịch uống của thành viên này cũng sẽ bị xóa.";
+"alert_delete_cabinet" = "Xóa tủ thuốc?";
+"alert_delete_cabinet_desc" = "Tất cả thuốc trong tủ này cũng sẽ bị xóa.";
+"alert_expired_medicine" = "Thuốc đã hết hạn";
+"alert_expired_medicine_desc" = "Thuốc này đã hết hạn. Hãy cân nhắc bỏ đi.";
+"alert_low_stock" = "Sắp hết thuốc";
+"alert_low_stock_desc" = "%@ sắp hết. Chỉ còn %d %@.";
+
+// MARK: - Units
+"unit_tablet" = "viên";
+"unit_tablets" = "viên";
+"unit_ml" = "ml";
+"unit_packet" = "gói";
+"unit_packets" = "gói";
+"unit_tube" = "ống";
+"unit_tubes" = "ống";
+"unit_bottle" = "chai";
+"unit_bottles" = "chai";
+
+// MARK: - Time
+"time_just_now" = "Vừa xong";
+"time_minutes_ago" = "%d phút trước";
+"time_hours_ago" = "%d giờ trước";
+"time_yesterday" = "Hôm qua";
+"time_days_ago" = "%d ngày trước";

@@ -31,9 +31,9 @@ struct HomeView: View {
                     .padding()
                 }
             }
-            .navigationTitle("Tủ thuốc tại gia")
+            .navigationTitle(L10n.Home.title)
             .navigationBarTitleDisplayMode(.large)
-            .searchable(text: $searchText, prompt: "Tìm thuốc...")
+            .searchable(text: $searchText, prompt: L10n.search)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: { showAddMedicine = true }) {
@@ -53,11 +53,11 @@ struct HomeView: View {
     private var headerSection: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Xin chào! 👋")
+                Text(L10n.Home.greeting)
                     .font(themeManager.captionFont())
                     .foregroundColor(themeManager.textSecondaryColor)
                 
-                Text("Quản lý tủ thuốc của bạn")
+                Text(L10n.Home.subtitle)
                     .font(themeManager.headlineFont())
                     .foregroundColor(themeManager.textPrimaryColor)
             }
@@ -96,7 +96,7 @@ struct HomeView: View {
                 Button(action: { viewModel.showAddCabinet = true }) {
                     HStack(spacing: 4) {
                         Image(systemName: "plus")
-                        Text("Thêm tủ")
+                        Text(L10n.Home.addCabinet)
                     }
                     .font(themeManager.captionFont())
                     .foregroundColor(themeManager.primaryColor)
@@ -120,7 +120,7 @@ struct HomeView: View {
         ], spacing: 12) {
             QuickActionCard(
                 icon: "doc.text.viewfinder",
-                title: "Quét đơn",
+                title: L10n.Home.scanPrescription,
                 color: .blue
             ) {
                 // Navigate to scan
@@ -128,7 +128,7 @@ struct HomeView: View {
             
             QuickActionCard(
                 icon: "cross.case",
-                title: "Kit cấp cứu",
+                title: L10n.Home.emergencyKit,
                 color: .red
             ) {
                 // Navigate to emergency kit
@@ -136,7 +136,7 @@ struct HomeView: View {
             
             QuickActionCard(
                 icon: "book.closed",
-                title: "Dược thư",
+                title: L10n.Home.drugReference,
                 color: .purple
             ) {
                 // Navigate to drug reference
@@ -148,17 +148,17 @@ struct HomeView: View {
     private var medicinesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Thuốc trong tủ")
+                Text(L10n.Home.medicinesInCabinet)
                     .font(themeManager.headlineFont())
                     .foregroundColor(themeManager.textPrimaryColor)
                 
                 Spacer()
                 
                 Menu {
-                    Button("Tất cả") { viewModel.filter = .all }
-                    Button("Sắp hết hạn") { viewModel.filter = .expiringSoon }
-                    Button("Đã hết hạn") { viewModel.filter = .expired }
-                    Button("Sắp hết") { viewModel.filter = .lowStock }
+                    Button(L10n.Home.all) { viewModel.filter = .all }
+                    Button(L10n.Home.expiringSoon) { viewModel.filter = .expiringSoon }
+                    Button(L10n.Home.expired) { viewModel.filter = .expired }
+                    Button(L10n.Home.lowStock) { viewModel.filter = .lowStock }
                 } label: {
                     HStack(spacing: 4) {
                         Text(viewModel.filterLabel)
@@ -172,8 +172,8 @@ struct HomeView: View {
             if viewModel.filteredMedicines.isEmpty {
                 EmptyStateView(
                     icon: "pills",
-                    title: "Chưa có thuốc",
-                    message: "Thêm thuốc vào tủ để bắt đầu quản lý"
+                    title: L10n.Home.noMedicines,
+                    message: L10n.Home.noMedicinesDesc
                 )
             } else {
                 ForEach(viewModel.filteredMedicines, id: \.id) { medicine in

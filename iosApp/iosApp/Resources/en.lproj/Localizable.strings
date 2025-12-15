@@ -1,0 +1,231 @@
+/* 
+  Localizable.strings (English)
+  Family Drug Cabinet
+*/
+
+// MARK: - Common
+"app_name" = "Family Drug Cabinet";
+"ok" = "OK";
+"cancel" = "Cancel";
+"save" = "Save";
+"delete" = "Delete";
+"edit" = "Edit";
+"add" = "Add";
+"done" = "Done";
+"back" = "Back";
+"next" = "Next";
+"close" = "Close";
+"search" = "Search";
+"loading" = "Loading...";
+"error" = "Error";
+"success" = "Success";
+"warning" = "Warning";
+"confirm" = "Confirm";
+"yes" = "Yes";
+"no" = "No";
+
+// MARK: - Navigation
+"nav_home" = "Cabinet";
+"nav_schedule" = "Schedule";
+"nav_scan" = "Scan";
+"nav_history" = "History";
+"nav_settings" = "Settings";
+
+// MARK: - Home Screen
+"home_title" = "Family Drug Cabinet";
+"home_greeting" = "Hello! 👋";
+"home_subtitle" = "Manage your medicine cabinet";
+"home_add_cabinet" = "Add cabinet";
+"home_all" = "All";
+"home_expiring_soon" = "Expiring soon";
+"home_expired" = "Expired";
+"home_low_stock" = "Low stock";
+"home_medicines_in_cabinet" = "Medicines in cabinet";
+"home_no_medicines" = "No medicines yet";
+"home_no_medicines_desc" = "Add medicines to start managing";
+"home_scan_prescription" = "Scan prescription";
+"home_emergency_kit" = "Emergency kit";
+"home_drug_reference" = "Drug reference";
+
+// MARK: - Schedule Screen
+"schedule_title" = "Medication Schedule";
+"schedule_today" = "Today";
+"schedule_upcoming" = "Upcoming";
+"schedule_no_schedule_today" = "No schedule today";
+"schedule_no_schedule_desc" = "Create a schedule to get reminders";
+"schedule_add" = "Create schedule";
+"schedule_times_per_day" = "%d times/day";
+"schedule_completed" = "Completed";
+"schedule_pending" = "Pending";
+
+// MARK: - Scan Screen
+"scan_title" = "Scan Prescription";
+"scan_subtitle" = "Take a photo of your prescription to automatically add to cabinet";
+"scan_camera_permission" = "Camera permission required";
+"scan_camera_permission_desc" = "App needs camera access to scan prescriptions";
+"scan_grant_permission" = "Grant permission";
+"scan_gallery" = "Gallery";
+"scan_flash_off" = "Off";
+"scan_flash_on" = "On";
+"scan_flash_auto" = "Auto";
+"scan_privacy" = "Prescription data is stored only on your device";
+
+// MARK: - History Screen
+"history_title" = "Statistics";
+"history_expiring" = "Expiring soon";
+"history_expired" = "Expired";
+"history_top_used" = "Most used";
+"history_recent" = "Recent";
+"history_no_expiring" = "Great!";
+"history_no_expiring_desc" = "No medicines expiring soon";
+"history_no_expired" = "Great!";
+"history_no_expired_desc" = "No expired medicines";
+"history_no_data" = "No data yet";
+"history_no_data_desc" = "Start using medicines to see statistics";
+"history_no_activity" = "No activity";
+"history_no_activity_desc" = "Recent activities will appear here";
+"history_used_times" = "Used %d times";
+"history_days_left" = "%d days";
+"history_expired_days" = "%d days ago";
+
+// MARK: - Settings Screen
+"settings_title" = "Settings";
+"settings_premium_activated" = "Premium activated";
+"settings_premium_thanks" = "Thank you for your support!";
+"settings_upgrade_premium" = "Upgrade to Premium";
+"settings_premium_desc" = "Ad-free, all features";
+"settings_appearance" = "Appearance";
+"settings_dark_mode" = "Dark mode";
+"settings_premium_ui" = "Premium UI";
+"settings_language" = "Language";
+"settings_family" = "Family";
+"settings_members" = "Members";
+"settings_members_count" = "%d members";
+"settings_notifications" = "Notifications";
+"settings_medicine_reminders" = "Medicine reminders";
+"settings_expiry_alerts" = "Expiry alerts";
+"settings_about" = "About";
+"settings_rate_app" = "Rate app";
+"settings_contact" = "Contact support";
+"settings_privacy" = "Privacy policy";
+"settings_version" = "Version";
+
+// MARK: - Premium Screen
+"premium_title" = "Premium";
+"premium_unlock" = "Unlock all features";
+"premium_no_ads" = "No ads";
+"premium_no_ads_desc" = "Smooth app experience";
+"premium_unlimited" = "Unlimited";
+"premium_unlimited_desc" = "Add as many medicines as you want";
+"premium_multi_member" = "Multiple members";
+"premium_multi_member_desc" = "Manage for the whole family";
+"premium_smart_notify" = "Smart notifications";
+"premium_smart_notify_desc" = "Smarter reminders";
+"premium_cloud_backup" = "Cloud backup";
+"premium_cloud_backup_desc" = "Safe data, synced";
+"premium_lifetime" = "Lifetime";
+"premium_one_time" = "One-time payment, use forever";
+"premium_buy_now" = "Buy now";
+"premium_restore" = "Restore purchases";
+
+// MARK: - Add Medicine Screen
+"add_medicine_title" = "Add medicine";
+"add_medicine_basic_info" = "Basic info";
+"add_medicine_name" = "Medicine name *";
+"add_medicine_name_placeholder" = "e.g. Paracetamol 500mg";
+"add_medicine_category" = "Category";
+"add_medicine_form" = "Form";
+"add_medicine_active_ingredient" = "Active ingredient";
+"add_medicine_search_ingredient" = "Search ingredient…";
+"add_medicine_suggested" = "Suggested";
+"add_medicine_manual_entry" = "Manual entry";
+"add_medicine_inventory" = "Inventory";
+"add_medicine_quantity" = "Quantity";
+"add_medicine_expiry" = "Expiry date";
+"add_medicine_low_stock_alert" = "Low stock alert";
+"add_medicine_when_below" = "When below";
+"add_medicine_notes" = "Notes";
+"add_medicine_notes_placeholder" = "e.g. Take after meals…";
+
+// MARK: - Medicine Forms
+"form_tablet" = "Tablet";
+"form_capsule" = "Capsule";
+"form_syrup" = "Syrup";
+"form_powder" = "Powder";
+"form_injection" = "Injection";
+"form_patch" = "Patch";
+"form_drops" = "Drops";
+"form_cream" = "Cream";
+
+// MARK: - Medicine Categories
+"category_pain_relief" = "Pain relief";
+"category_antibiotic" = "Antibiotic";
+"category_vitamin" = "Vitamin";
+"category_cough" = "Cough medicine";
+"category_digestive" = "Digestive";
+"category_allergy" = "Allergy";
+"category_heart" = "Heart";
+"category_diabetes" = "Diabetes";
+"category_other" = "Other";
+
+// MARK: - Add Schedule Screen
+"add_schedule_title" = "Create schedule";
+"add_schedule_select_medicine" = "Select medicine";
+"add_schedule_remaining" = "%d %@ remaining";
+"add_schedule_dosage" = "Dosage";
+"add_schedule_frequency" = "Frequency";
+"add_schedule_times_day" = "Times per day";
+"add_schedule_time" = "Time %d";
+"add_schedule_duration" = "Duration";
+"add_schedule_limited" = "Limited";
+"add_schedule_ongoing" = "Ongoing";
+"add_schedule_days" = "days";
+"add_schedule_for_who" = "For whom?";
+"add_schedule_whole_family" = "Whole family";
+
+// MARK: - Members Screen
+"members_title" = "Members";
+"members_no_members" = "No members yet";
+"members_no_members_desc" = "Add family members to manage medicines";
+"members_add" = "Add member";
+"members_name" = "Name *";
+"members_name_placeholder" = "e.g. Baby Bi";
+"members_birth_year" = "Birth year";
+"members_weight" = "Weight (kg)";
+"members_allergies" = "Drug allergies";
+"members_allergies_placeholder" = "e.g. Penicillin, Aspirin…";
+"members_conditions" = "Chronic conditions";
+"members_conditions_placeholder" = "e.g. Hypertension, Diabetes…";
+"members_pregnant" = "Pregnant";
+"members_breastfeeding" = "Breastfeeding";
+"members_years_old" = "%d years old";
+
+// MARK: - Alerts & Dialogs
+"alert_delete_medicine" = "Delete medicine?";
+"alert_delete_medicine_desc" = "This action cannot be undone.";
+"alert_delete_member" = "Delete member?";
+"alert_delete_member_desc" = "All schedules for this member will also be deleted.";
+"alert_delete_cabinet" = "Delete cabinet?";
+"alert_delete_cabinet_desc" = "All medicines in this cabinet will also be deleted.";
+"alert_expired_medicine" = "Expired medicine";
+"alert_expired_medicine_desc" = "This medicine has expired. Consider disposing of it.";
+"alert_low_stock" = "Low stock";
+"alert_low_stock_desc" = "%@ is running low. Only %d %@ remaining.";
+
+// MARK: - Units
+"unit_tablet" = "tablet";
+"unit_tablets" = "tablets";
+"unit_ml" = "ml";
+"unit_packet" = "packet";
+"unit_packets" = "packets";
+"unit_tube" = "tube";
+"unit_tubes" = "tubes";
+"unit_bottle" = "bottle";
+"unit_bottles" = "bottles";
+
+// MARK: - Time
+"time_just_now" = "Just now";
+"time_minutes_ago" = "%d minutes ago";
+"time_hours_ago" = "%d hours ago";
+"time_yesterday" = "Yesterday";
+"time_days_ago" = "%d days ago";
