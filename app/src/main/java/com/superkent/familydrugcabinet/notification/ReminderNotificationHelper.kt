@@ -15,9 +15,9 @@ import com.superkent.familydrugcabinet.R
  */
 object ReminderNotificationHelper {
     
-    const val CHANNEL_ID = "medication_reminders"
-    const val CHANNEL_NAME = "Nhắc nhở uống thuốc"
-    const val CHANNEL_DESCRIPTION = "Thông báo nhắc nhở uống thuốc đúng giờ"
+    const val CHANNEL_ID = "item_reminders"
+    const val CHANNEL_NAME = "Item reminders"
+    const val CHANNEL_DESCRIPTION = "Notifications for item use reminders"
     
     private const val NOTIFICATION_ID_BASE = 10000
 
@@ -86,7 +86,7 @@ object ReminderNotificationHelper {
         )
 
         // Build notification content
-        val title = "💊 Đến giờ uống thuốc"
+        val title = "📅 Time for item usage"
         val contentText = buildString {
             append(medicineName)
             append(" - ")
@@ -109,7 +109,7 @@ object ReminderNotificationHelper {
             .setContentIntent(pendingIntent)
             .addAction(
                 R.drawable.ic_launcher_foreground,
-                "✓ Đã uống",
+                "✓ Completed",
                 takenPendingIntent
             )
             .addAction(

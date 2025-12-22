@@ -194,6 +194,7 @@ fun MedicineDetailScreen(
                         }
                     }
                     
+                    /* Hiding medical sections for rebranding
                     // Drug Info Section (if monograph available)
                     if (uiState.activeIngredient != null) {
                         Spacer(modifier = Modifier.height(12.dp))
@@ -225,7 +226,9 @@ fun MedicineDetailScreen(
                             }
                         }
                     }
+                    */
                     
+                    /* Hiding medical sections for rebranding
                     // Family Member Safety Warnings (Allergy, Pregnancy, etc.)
                     if (uiState.safetyWarnings.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(12.dp))
@@ -281,7 +284,9 @@ fun MedicineDetailScreen(
                             }
                         }
                     }
+                    */
                     
+                    /* Hiding medical sections for rebranding
                     // Drug Interactions Warning
                     if (uiState.drugInteractions.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(12.dp))
@@ -363,7 +368,9 @@ fun MedicineDetailScreen(
                             }
                         }
                     }
+                    */
 
+                    /* Hiding medical sections for rebranding
                     // Safety Section
                     if (uiState.safetySummary != null || uiState.specialWarnings != null) {
                         Spacer(modifier = Modifier.height(12.dp))
@@ -382,6 +389,7 @@ fun MedicineDetailScreen(
                             )
                         }
                     }
+                    */
                     
                     // Notes Section
                     if (!uiState.notes.isNullOrBlank()) {
@@ -472,7 +480,7 @@ private fun MedicineHeader(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Rounded.Medication,
+                imageVector = Icons.Rounded.Inventory2,
                 contentDescription = null,
                 tint = groupColor,
                 modifier = Modifier.size(56.dp)

@@ -177,7 +177,7 @@ fun AddMedicineScreen(
             
             // Step indicator text
             Text(
-                text = stringResource(R.string.add_step_indicator, uiState.currentStep.ordinal + 1),
+                text = stringResource(R.string.add_step_indicator, if (uiState.currentStep.ordinal >= 2) uiState.currentStep.ordinal else uiState.currentStep.ordinal + 1),
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
                        else Color.Black.copy(alpha = 0.5f)
@@ -539,6 +539,7 @@ private fun Step3MedicineInfo(
             shape = RoundedCornerShape(12.dp)
         )
         
+        /* Hiding medical fields for rebranding
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -565,6 +566,7 @@ private fun Step3MedicineInfo(
                 Text(stringResource(R.string.add_for_children), color = if (isDarkTheme) Color.White else Color.Black)
             }
         }
+        */
         
         OutlinedTextField(
             value = uiState.notes,

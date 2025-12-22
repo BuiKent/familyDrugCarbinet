@@ -1,0 +1,552 @@
+Dưới góc nhìn “luật sư y tế + privacy” (và để **tránh bị reject** trên store + giảm rủi ro kiện tụng), phần bạn viết đúng hướng — nhưng mình chỉnh lại cho **chuẩn luật + chuẩn policy** và biến thành **checklist triển khai được ngay**.
+
+---
+
+## 1) Vì sao app *bắt buộc* cần “Health Data Consent”
+
+Bạn đang xử lý **dữ liệu sức khỏe** (dị ứng thuốc, tình trạng gan/thận/mang thai, lịch sử dùng thuốc…) → đây là **dữ liệu nhạy cảm / special category**.
+
+* **GDPR (EU):** dữ liệu sức khỏe thuộc “special categories”; nguyên tắc là **cấm xử lý**, trừ khi có điều kiện ngoại lệ — phổ biến nhất với app consumer là **explicit consent (đồng ý rõ ràng/đặc biệt)**. ([GDPR Info][1])
+* **Việt Nam – Nghị định 13/2023:** coi **thông tin về tình trạng sức khỏe/đời tư** là **dữ liệu cá nhân nhạy cảm** và cơ chế thiên về **“xin đồng ý trước” + minh bạch mục đích”**; đồng thời “im lặng/không phản hồi” không được xem là đồng ý. ([EuroCham][2])
+* **Google Play:** nhóm app sức khỏe/medical phải làm **Health apps declaration** và có **privacy policy** mô tả xử lý dữ liệu cá nhân/nhạy cảm; một số chức năng y tế còn bị yêu cầu **regulatory proof hoặc disclaimer**. ([Google Help][3])
+* **Apple:** khi submit phải khai **App Privacy Details / “nutrition label”**; “Health and medical data” là một nhóm dữ liệu riêng cần khai nếu app thu thập từ người dùng. ([Apple Developer][4])
+
+**Điểm mấu chốt:** Dù bạn “chỉ lưu local”, bạn vẫn đang *processing* dữ liệu nhạy cảm ⇒ vẫn cần **thông báo + đồng ý rõ ràng + cơ chế rút lại/xóa** (đặc biệt để qua store review và tránh tranh chấp).
+
+---
+
+## 2) 6 rủi ro pháp lý thực tế (và cách “đóng” nhanh)
+
+### (A) Liability / Medical disclaimer — mức 🔴
+
+Nếu app có cảnh báo liều, tương tác, nhắc dùng thuốc… mà sai → rủi ro tranh chấp kiểu “tôi làm theo app”.
+**Cách đóng:** làm **disclaimer 2 tầng**
+
+1. **Onboarding bắt buộc đọc**
+2. **Trong Settings luôn có mục Disclaimer + Nguồn dữ liệu**
+
+Google cũng nhấn mạnh app sức khỏe có thể phải có **disclaimer hoặc proof** nếu đưa ra “medical functionality”. ([Google Help][3])
+
+### (B) Privacy Policy link giả / không đúng — mức 🔴
+
+Google yêu cầu mọi app phải có **privacy policy** và policy phải mô tả đầy đủ cách app truy cập/thu thập/sử dụng/chia sẻ dữ liệu + đặt link trong Play Console và **trong app**. ([Google Help][5])
+
+### (C) Data Safety (Google Play) — mức 🟠
+
+Bạn phải khai **Data Safety form** đúng thực tế (kể cả SDK bên thứ 3) và đồng nhất với privacy policy. ([Google Help][6])
+
+### (D) “Medical device” do wording marketing — mức 🟠
+
+Bạn đúng: *medication tracker* thường an toàn **nếu** không quảng cáo như chẩn đoán/điều trị.
+**Chốt wording:** tránh các câu kiểu “chẩn đoán”, “điều trị”, “phác đồ”, “tối ưu liều”, “thay bác sĩ”.
+
+### (E) Retention & quyền xóa — mức 🟡
+
+Với VN Decree 13 + GDPR tinh thần chung: phải nói **giữ bao lâu** và **xóa thế nào**. ([KPMG][7])
+
+### (F) Trẻ em / dữ liệu người thân — mức 🟡
+
+App lưu hồ sơ gia đình → bạn cần cơ chế để người dùng cam kết họ **có quyền nhập dữ liệu** cho người đó (đặc biệt trẻ em).
+
+---
+
+## 3) “Consent” triển khai đúng chuẩn: tối giản nhưng không bị bắt bẻ
+
+### UX/Legal tối thiểu nên có trong onboarding
+
+**Màn hình: “Health Data & Safety”** với 3 checkbox (2 bắt buộc, 1 tùy chọn):
+
+1. ✅ *Tôi đã đọc và đồng ý Điều khoản sử dụng* (Terms)
+2. ✅ *Tôi đồng ý cho app xử lý dữ liệu sức khỏe của tôi/gia đình để cung cấp tính năng theo mô tả (lưu trên thiết bị / hoặc cloud nếu có)*
+
+   * ghi rõ: loại dữ liệu, mục đích, nơi lưu, có chia sẻ không
+3. ⛔ (tuỳ chọn) *Tôi đồng ý nhận nhắc lịch/notifications* (tách riêng để khỏi “bundling consent”)
+
+**Nguyên tắc quan trọng (để hợp Decree 13/GDPR tinh thần):**
+
+* Không tick sẵn; không “im lặng là đồng ý”. ([PCA Company Services |][8])
+* Có nút **Từ chối** → nếu từ chối mục (2) thì app phải chuyển sang “read-only mode” *hoặc* không cho dùng (vì lõi app là health tracking).
+* Settings luôn có:
+
+  * **Rút lại consent** (reset app state)
+  * **Xóa toàn bộ dữ liệu** (1 nút, rõ ràng)
+
+---
+
+## 4) Bộ câu chữ dùng luôn (VN/EN) — an toàn cho store & tranh chấp
+
+### Medical Disclaimer (VN)
+
+> Ứng dụng này chỉ hỗ trợ quản lý thông tin thuốc và nhắc lịch dùng thuốc. Thông tin trong ứng dụng **không phải** là tư vấn y khoa, chẩn đoán hoặc điều trị.
+> Luôn đọc hướng dẫn sử dụng và **tham khảo bác sĩ/dược sĩ** trước khi dùng thuốc, đặc biệt với trẻ em, phụ nữ mang thai, người bệnh gan/thận hoặc khi có dị ứng.
+> Trong trường hợp khẩn cấp, hãy gọi cấp cứu hoặc đến cơ sở y tế gần nhất.
+
+### Consent text (VN – ngắn gọn, “explicit”)
+
+> Tôi đồng ý cho ứng dụng xử lý dữ liệu sức khỏe mà tôi nhập (ví dụ: dị ứng, tình trạng sức khỏe, lịch sử dùng thuốc) nhằm cung cấp các tính năng quản lý thuốc, cảnh báo và nhắc lịch theo mô tả trong Chính sách riêng tư. Tôi có thể rút lại đồng ý và xóa dữ liệu trong phần Cài đặt.
+
+### EN (để publish quốc tế)
+
+(giữ đúng tinh thần, mình có thể viết full bản EN cho Privacy/Terms nếu bạn cần)
+
+---
+
+## 5) Play Console / App Store: thứ tự làm để “đậu” nhanh
+
+1. **Privacy Policy URL thật** + đặt trong Play Console + đặt link trong app ([Google Help][5])
+2. **Data Safety form** (khớp với privacy policy) ([Google Help][6])
+3. **Health apps declaration form** ([Google Help][9])
+4. Apple: khai **App Privacy Details (nutrition label)**, đặc biệt mục “Health and medical data” nếu bạn thu thập từ user ([Apple Developer][4])
+
+---
+
+## 6) Một cảnh báo “đáng tiền”: tuyệt đối tránh dính tracking/ads với health data
+
+Nhiều vụ kiện/điểm nóng xuất phát từ việc **data sức khỏe bị gửi cho bên thứ 3 phục vụ ads/analytics** (đặc biệt app chu kỳ, triệu chứng…). Một ví dụ gần đây: vụ liên quan Flo/Meta (dù chi tiết pháp lý theo bang/án). ([The Verge][10])
+=> Nếu app bạn “local-only, không share”, hãy ghi **thẳng** trong privacy policy và đảm bảo không SDK nào “lén” thu thập.
+
+---
+
+## Kết luận thực dụng cho app Tủ Thuốc của bạn
+
+* **Bạn chắc chắn cần Health Data Consent + Disclaimer + Privacy Policy thật.**
+* Nếu bạn giữ đúng triết lý “local-only / không share / không tracking”, bộ compliance sẽ **nhẹ** và rủi ro kiện tụng giảm mạnh.
+
+Nếu bạn muốn, mình có thể viết luôn **Privacy Policy + Terms of Service** bản **VI/EN** theo đúng mô tả “local-only, no third-party sharing”, kèm **mục Data Safety/Health declaration** điền trên Play Console (để khỏi khai sai mà bị reject).
+
+[1]: https://gdpr-info.eu/art-9-gdpr/?utm_source=chatgpt.com "Art. 9 GDPR – Processing of special categories of personal ..."
+[2]: https://eurochamvn.org/wp-content/uploads/2023/02/Decree-13-2023-PDPD_EN_clean.pdf?utm_source=chatgpt.com "Decree on personal data protection - EuroCham Vietnam"
+[3]: https://support.google.com/googleplay/android-developer/answer/16679511?hl=en&utm_source=chatgpt.com "Health Content and Services - Play Console Help"
+[4]: https://developer.apple.com/app-store/app-privacy-details/?utm_source=chatgpt.com "App Privacy Details - App Store"
+[5]: https://support.google.com/googleplay/android-developer/answer/10144311?hl=en&utm_source=chatgpt.com "User Data - Play Console Help"
+[6]: https://support.google.com/googleplay/android-developer/answer/10787469?hl=en&utm_source=chatgpt.com "Provide information for Google Play's Data safety section"
+[7]: https://kpmg.com/vn/en/home/insights/2023/04/legal-alert-on-decree-13.html?utm_source=chatgpt.com "Legal Alert on Decree 13 on Personal Data Protection"
+[8]: https://pca-cs.com/personal-data-protection-under-the-new-decree-13-2023-nd-cp/?utm_source=chatgpt.com "Personal Data Protection under the new Decree 13/2023 ..."
+[9]: https://support.google.com/googleplay/android-developer/answer/14738291?hl=en&utm_source=chatgpt.com "Provide information for the Health apps declaration form"
+[10]: https://www.theverge.com/news/753469/meta-flo-period-tracker-lawsuit-verdict?utm_source=chatgpt.com "Meta illegally collected Flo users' menstrual data, jury rules"
+Dưới đây là “bộ full” **Disclaimer + Consent onboarding + Privacy Policy + Terms (VI/EN)** theo hướng **tham khảo, không phải thiết bị y tế**, tối ưu để qua **Google Play (Health Content & Services + Health apps declaration + Privacy Policy/Data Safety)** và **Apple App Privacy Details**. ([Google Help][1])
+
+---
+
+## 1) “Dùng app này khác gì tra Google? Vì sao Google không bị gì?”
+
+**Khác ở 4 điểm pháp lý – thực tế:**
+
+1. **Bạn thu thập & xử lý dữ liệu sức khỏe người dùng** (dị ứng, gan/thận, mang thai, lịch dùng thuốc…). Đây là **dữ liệu nhạy cảm** → bạn phải có **thông báo + đồng ý rõ ràng + cơ chế rút lại/xóa**. Google Search thường là “nền tảng thông tin/tìm kiếm”, còn app bạn là “công cụ theo dõi & quản lý thuốc” có dữ liệu cá nhân đi kèm. ([Vietnam Briefing][2])
+
+2. **App có thể tạo “tác động hành vi”**: nhắc liều, cảnh báo tương tác, checklist dùng thuốc… Nếu wording/UX làm người dùng “dựa vào” như một chỉ dẫn y khoa, rủi ro kiện tụng tăng. Google thường gắn nhãn “for informational purposes” và không “cá nhân hóa điều trị” theo hồ sơ sức khỏe của từng người trong app của bạn (trừ một số dịch vụ riêng).
+
+3. **Cơ chế “miễn trừ trách nhiệm nền tảng”**: Ở Mỹ có Section 230 cho nội dung do bên thứ ba cung cấp (không phải mọi thứ đều miễn, nhưng là một lớp bảo vệ quan trọng). Ở EU cũng có cơ chế “safe harbor” cho trung gian. Các big platform vẫn bị kiện/điều chỉnh, nhưng **khung pháp lý và mức độ nguồn lực** khác app nhỏ. ([Congress.gov][3])
+
+4. **Nhiều website “cũng cung cấp thông tin” thường đã làm 3 thứ**:
+
+* **Medical disclaimer** (không phải tư vấn y khoa)
+* **Nguồn trích dẫn/biên tập** (dược thư, FDA/EMA/NIH, tờ hướng dẫn sử dụng…)
+* **Chính sách riêng tư/điều khoản** + cơ chế xử lý dữ liệu
+
+=> Vì vậy, cách an toàn là: **giữ app ở mức “medication tracker + reference”**, tuyệt đối tránh wording kiểu “chẩn đoán/điều trị/khuyến nghị liều tối ưu”, và làm consent + disclaimer đúng chuẩn.
+
+---
+
+## 2) Thiết kế CONSENT trong ONBOARDING (copy + logic)
+
+### Luồng đề xuất (4 màn hình)
+
+**Screen 1 — Welcome**
+
+* Title: “Tủ Thuốc – Quản lý thuốc an toàn”
+* Bullets: “Lưu thuốc, nhắc lịch, ghi chú dị ứng, tra cứu thông tin tham khảo”
+
+**Screen 2 — Medical & Safety Disclaimer (BẮT BUỘC)**
+
+* Nội dung (ngắn, dễ đọc):
+
+  > Ứng dụng chỉ hỗ trợ quản lý & tra cứu thông tin tham khảo. **Không phải thiết bị y tế**, không chẩn đoán, không điều trị, không thay thế bác sĩ/dược sĩ.
+  > Luôn đọc tờ hướng dẫn sử dụng và **hỏi bác sĩ/dược sĩ** trước khi dùng thuốc. Trường hợp khẩn cấp, hãy gọi cấp cứu/đến cơ sở y tế.
+* Checkbox bắt buộc:
+
+  * [ ] “Tôi đã đọc và hiểu ‘Lưu ý an toàn’.”
+* Nút: **Tiếp tục** (chỉ bật khi tick)
+
+> Lý do: Google Play yêu cầu với Health Content & Services: nếu không có phê duyệt cơ quan y tế, phải có disclaimer “không phải medical device” và nhắc người dùng hỏi chuyên gia. ([Google Help][4])
+
+**Screen 3 — Privacy & Health Data Consent (BẮT BUỘC)**
+
+* Mô tả cực rõ:
+
+  > Để dùng tính năng quản lý thuốc, bạn có thể nhập dữ liệu nhạy cảm như dị ứng, tình trạng gan/thận/mang thai, lịch dùng thuốc.
+  > Dữ liệu được **lưu trên thiết bị** (không chia sẻ bên thứ ba). Bạn có thể xóa toàn bộ dữ liệu bất kỳ lúc nào trong Cài đặt.
+* Link: “Chính sách riêng tư” + “Điều khoản sử dụng”
+* 2 checkbox bắt buộc (không tick sẵn):
+
+  * [ ] “Tôi đồng ý Điều khoản sử dụng.”
+  * [ ] “Tôi **đồng ý cho ứng dụng xử lý dữ liệu sức khỏe** tôi nhập để cung cấp tính năng theo mô tả trong Chính sách riêng tư.”
+* Nút: **Bắt đầu sử dụng**
+
+**Screen 4 — Tùy chọn Notifications (KHÔNG bắt buộc)**
+
+* [ ] “Cho phép nhắc lịch dùng thuốc (thông báo).”
+* Nút: “Bật thông báo” / “Để sau”
+
+### Settings (bắt buộc có 2 mục)
+
+* **Xóa toàn bộ dữ liệu** (hard delete local DB + cache + ảnh scan nếu có)
+* **Rút lại đồng ý** (reset app về trạng thái trước onboarding; lần sau mở app phải consent lại)
+
+> Gợi ý để “đúng tinh thần consent” (VN/EU): không tick sẵn, không gộp chung consent quảng cáo/marketing, có cách rút lại. ([Vietnam Briefing][2])
+
+---
+
+## 3) DISCLAIMER dùng luôn (đặt ở Onboarding + Settings + footer màn tra cứu)
+
+**Bản ngắn (UI footer):**
+
+> Thông tin chỉ mang tính tham khảo. Không phải tư vấn y khoa. Hãy hỏi bác sĩ/dược sĩ trước khi dùng thuốc.
+
+**Bản đầy đủ (Settings/Onboarding):**
+
+> Ứng dụng này chỉ hỗ trợ quản lý thông tin thuốc và nhắc lịch dùng thuốc. Nội dung trong ứng dụng **không phải** tư vấn y khoa, chẩn đoán hoặc điều trị. Ứng dụng **không phải thiết bị y tế** và không có mục đích chẩn đoán, điều trị, chữa khỏi hoặc phòng ngừa bệnh.
+> Luôn đọc hướng dẫn sử dụng, kiểm tra nhãn thuốc và **tham khảo bác sĩ/dược sĩ** trước khi dùng thuốc, đặc biệt với trẻ em, phụ nữ mang thai/cho con bú, người bệnh gan/thận hoặc khi có tiền sử dị ứng. Trong trường hợp khẩn cấp, hãy gọi cấp cứu hoặc đến cơ sở y tế gần nhất.
+
+(Phù hợp yêu cầu Health Content & Services của Play.) ([Google Help][4])
+
+---
+
+# 4) PRIVACY POLICY (VI) – bản đăng web + link Play Console
+
+> **Chính sách riêng tư – Tủ Thuốc**
+> Cập nhật lần cuối: **19/12/2025**
+> Đơn vị phát triển: **[TÊN DEV/COMPANY]**
+> Email liên hệ: **[EMAIL]**
+
+## 1. Phạm vi
+
+Chính sách này mô tả cách ứng dụng **Tủ Thuốc** (“Ứng dụng”) xử lý dữ liệu khi bạn sử dụng các tính năng quản lý thuốc, nhắc lịch, và lưu hồ sơ thuốc cho bản thân/gia đình.
+
+## 2. Dữ liệu chúng tôi xử lý
+
+### 2.1. Dữ liệu bạn nhập (có thể là dữ liệu nhạy cảm)
+
+* Hồ sơ người dùng/gia đình: tên gọi, năm sinh/tuổi (tuỳ bạn nhập)
+* Dị ứng thuốc, cảnh báo, ghi chú sức khỏe (gan/thận, mang thai…)
+* Danh sách thuốc, liều dùng bạn nhập, lịch sử dùng thuốc, lịch nhắc
+* Hình ảnh/ghi chú từ việc quét nhãn/đơn thuốc (nếu bạn sử dụng tính năng này)
+
+### 2.2. Dữ liệu kỹ thuật (nếu có)
+
+* Dữ liệu chẩn đoán lỗi (crash logs) **[CHỌN 1]**
+
+  * (A) **Không thu thập** crash log ra ngoài thiết bị
+  * (B) Có thu thập crash log qua **[SDK – ví dụ Firebase Crashlytics]** (mô tả rõ loại dữ liệu, mục đích, cách tắt)
+
+> Nếu bạn muốn “đẹp hồ sơ pháp lý”, bản an toàn nhất là (A) *không thu thập gì ra ngoài*.
+
+## 3. Mục đích xử lý dữ liệu
+
+Chúng tôi xử lý dữ liệu để:
+
+* Cung cấp tính năng quản lý thuốc, nhắc lịch, lưu dị ứng/cảnh báo
+* Hiển thị thông tin tham khảo và ghi chú liên quan đến thuốc bạn đã lưu
+* Cải thiện độ ổn định ứng dụng (chỉ khi bạn bật/đồng ý thu thập lỗi)
+
+## 4. Cơ sở xử lý & sự đồng ý
+
+Bạn chủ động nhập dữ liệu và **đồng ý rõ ràng** trong onboarding trước khi sử dụng các tính năng có dữ liệu sức khỏe. Bạn có thể **rút lại đồng ý** và xóa dữ liệu bất cứ lúc nào trong Cài đặt. (Nguyên tắc đồng ý rõ ràng là trọng tâm trong các khung bảo vệ dữ liệu.) ([Vietnam Briefing][2])
+
+## 5. Lưu trữ & chia sẻ dữ liệu
+
+### 5.1. Lưu trữ
+
+* Mặc định: dữ liệu được lưu **cục bộ trên thiết bị** (local storage).
+* Ứng dụng **không** tự động tải dữ liệu sức khỏe của bạn lên máy chủ của chúng tôi.
+* Nếu bạn dùng sao lưu của hệ điều hành (Google/Apple backup), dữ liệu có thể nằm trong bản sao lưu theo cơ chế của hệ điều hành.
+
+### 5.2. Chia sẻ với bên thứ ba
+
+* **Không chia sẻ** dữ liệu sức khỏe bạn nhập cho bên thứ ba vì mục đích quảng cáo/marketing.
+* Chỉ chia sẻ khi:
+
+  * Bạn chủ động xuất/ chia sẻ dữ liệu (export)
+  * Có yêu cầu hợp pháp từ cơ quan nhà nước theo quy định
+
+## 6. Thời hạn lưu giữ
+
+Dữ liệu được lưu cho đến khi:
+
+* Bạn xóa từng mục, hoặc
+* Bạn chọn **“Xóa toàn bộ dữ liệu”** trong Cài đặt, hoặc
+* Bạn gỡ cài đặt ứng dụng (tùy cơ chế hệ điều hành và backup)
+
+## 7. Quyền của bạn & cách thực hiện
+
+Bạn có thể:
+
+* Xem/sửa dữ liệu đã nhập ngay trong ứng dụng
+* Xóa dữ liệu (từng mục hoặc toàn bộ)
+* Tắt thông báo nhắc lịch
+* Rút lại đồng ý (reset app)
+
+## 8. Trẻ em & dữ liệu người phụ thuộc
+
+Ứng dụng không hướng đến trẻ em tự sử dụng. Nếu bạn nhập dữ liệu cho trẻ em/người phụ thuộc, bạn xác nhận mình có **quyền hợp pháp** để cung cấp dữ liệu đó và chịu trách nhiệm về tính chính xác.
+
+## 9. Bảo mật
+
+Chúng tôi áp dụng các biện pháp hợp lý để bảo vệ dữ liệu trên thiết bị (quyền truy cập, giới hạn hiển thị). Bạn nên:
+
+* đặt khóa màn hình, không chia sẻ thiết bị
+* không chụp/chia sẻ thông tin nhạy cảm công khai
+
+## 10. Thay đổi chính sách
+
+Chúng tôi có thể cập nhật chính sách này. Khi thay đổi quan trọng, ứng dụng sẽ thông báo và/hoặc yêu cầu bạn xem lại.
+
+## 11. Liên hệ
+
+Nếu có câu hỏi về quyền riêng tư, liên hệ: **[EMAIL]**.
+
+> Ghi chú store: Google yêu cầu privacy policy công khai, hoạt động, không “example.com”, và mô tả đầy đủ cách thu thập/sử dụng/chia sẻ dữ liệu. ([Google Help][1])
+
+---
+
+# 5) TERMS OF SERVICE (VI) – bản đăng web
+
+> **Điều khoản sử dụng – Tủ Thuốc**
+> Cập nhật lần cuối: **19/12/2025**
+> Đơn vị phát triển: **[TÊN DEV/COMPANY]** – **[EMAIL]**
+
+## 1. Chấp nhận điều khoản
+
+Bằng việc cài đặt hoặc sử dụng Ứng dụng, bạn đồng ý với Điều khoản này và Chính sách riêng tư.
+
+## 2. Mục đích & giới hạn sử dụng
+
+Ứng dụng chỉ nhằm:
+
+* quản lý danh sách thuốc, nhắc lịch, lưu ghi chú và thông tin tham khảo
+
+Ứng dụng **không phải thiết bị y tế** và **không** chẩn đoán/điều trị/chữa khỏi/phòng ngừa bệnh. Bạn phải tham khảo bác sĩ/dược sĩ trước khi quyết định dùng thuốc. ([Google Help][4])
+
+## 3. Trách nhiệm của người dùng
+
+Bạn chịu trách nhiệm:
+
+* nhập dữ liệu đúng (tên thuốc, hàm lượng, liều, lịch dùng, dị ứng…)
+* không sử dụng Ứng dụng trong tình huống khẩn cấp
+* luôn đối chiếu với nhãn thuốc/tờ hướng dẫn sử dụng
+
+## 4. Nội dung tham khảo & nguồn bên thứ ba
+
+Thông tin trong Ứng dụng có thể dựa trên nguồn công khai/nhà sản xuất/ghi chú người dùng. Chúng tôi không bảo đảm nội dung luôn đầy đủ hoặc cập nhật.
+
+## 5. Miễn trừ & giới hạn trách nhiệm
+
+Trong phạm vi tối đa được pháp luật cho phép:
+
+* Chúng tôi không chịu trách nhiệm cho thiệt hại phát sinh do bạn sử dụng/diễn giải thông tin trong ứng dụng như lời khuyên y khoa.
+* Ứng dụng được cung cấp “như hiện có”.
+
+## 6. Quyền sở hữu & hạn chế
+
+Bạn được cấp quyền sử dụng cá nhân, không độc quyền. Không được:
+
+* sao chép, đảo ngược mã, khai thác trái phép
+* dùng Ứng dụng cho mục đích vi phạm pháp luật
+
+## 7. Chấm dứt
+
+Bạn có thể ngừng sử dụng bất kỳ lúc nào và xóa dữ liệu trong Cài đặt. Chúng tôi có thể chặn quyền truy cập nếu phát hiện lạm dụng.
+
+## 8. Luật áp dụng & giải quyết tranh chấp
+
+Điều khoản này chịu sự điều chỉnh của pháp luật **[CHỌN: Việt Nam / quốc gia bạn đăng ký pháp nhân]**. Tranh chấp sẽ được giải quyết tại **[TÒA/ĐỊA ĐIỂM]**.
+
+## 9. Liên hệ
+
+**[EMAIL]**
+
+---
+
+# 6) PRIVACY POLICY (EN)
+
+> **Privacy Policy – Medicine Cabinet**
+> Last updated: **Dec 19, 2025**
+> Developer: **[DEV/COMPANY]**
+> Contact: **[EMAIL]**
+
+### 1. Scope
+
+This Policy explains how the app processes data for medication tracking, reminders, and user-entered notes.
+
+### 2. Data you provide (may include sensitive health data)
+
+* Family/member profiles (name/nickname, age/year of birth if provided)
+* Allergies and health notes (e.g., liver/kidney, pregnancy)
+* Medication list, dosage and schedules you enter, medication history
+* Photos/notes from scanning labels/prescriptions (if you use scanning)
+
+### 3. Purposes
+
+* Provide medication tracking, reminders, and safety notes
+* Display reference information related to medications you store
+* App stability improvements (only if you enable diagnostics/analytics)
+
+### 4. Storage & sharing
+
+* By default, data is stored **locally on your device**.
+* We do **not** upload your health data to our servers.
+* We do **not** share your health data with third parties for advertising.
+
+### 5. Retention & deletion
+
+Data stays on your device until you delete items, use “Delete all data” in Settings, or uninstall the app (subject to OS backup behavior).
+
+### 6. Your choices
+
+You can edit/delete your data, withdraw consent (reset), and disable notifications anytime in Settings.
+
+### 7. Children
+
+The app is not directed to children. If you enter data for a child/dependent, you confirm you have legal authority to do so.
+
+### 8. Contact
+
+**[EMAIL]**
+
+(Apple yêu cầu bạn khai “App Privacy Details / nutrition label” khi submit; phần EN giúp đồng bộ khai báo.) ([Apple Developer][5])
+
+---
+
+# 7) TERMS OF SERVICE (EN)
+
+> **Terms of Use – Medicine Cabinet**
+> Last updated: **Dec 19, 2025**
+
+1. The app provides medication tracking and reference information only.
+2. **Not medical advice. Not a medical device.** It does not diagnose, treat, cure, or prevent any condition. Consult a qualified healthcare professional. ([Google Help][4])
+3. You are responsible for the accuracy of information you enter and for verifying medication labels/instructions.
+4. The app is provided “as is” to the maximum extent permitted by law.
+5. Contact: **[EMAIL]**
+
+---
+
+## 8) Checklist “đậu store” (đúng thứ tự)
+
+1. **Tạo URL thật** cho Privacy Policy + Terms (GitHub Pages cũng được) và gắn vào Play Console + trong app ([Google Help][1])
+2. Điền **Data Safety** đúng thực tế ([Android Developers][6])
+3. Điền **Health apps declaration** (Play Console > Policy > App content) ([Google Help][7])
+4. Apple: khai **App Privacy Details** trong App Store Connect ([Apple Developer][5])
+
+---
+
+Nếu bạn nói rõ 3 thứ này, mình “đóng” bản cuối chuẩn 100% cho app của bạn (không cần hỏi lại nhiều):
+
+1. App **có cloud/sync** không, hay **local-only tuyệt đối**?
+2. Có dùng SDK nào như Firebase/AdMob/Analytics không? (nếu “không”, policy còn sạch hơn)
+3. Tính năng “tra cứu thông tin thuốc” của bạn lấy từ **nguồn nào** (tự nhập, text từ nhãn, hay database)?
+
+Bạn không trả lời cũng được: hiện tại mình đã viết theo phương án **local-only + không share bên thứ 3** (an toàn nhất).
+
+[1]: https://support.google.com/googleplay/android-developer/answer/9859455?hl=en&utm_source=chatgpt.com "Prepare your app for review - Play Console Help"
+[2]: https://www.vietnam-briefing.com/news/vietnam-law-on-personal-data-protection-latest-developments-and-insights.html/?utm_source=chatgpt.com "Vietnam Law on Personal Data Protection: Overview"
+[3]: https://www.congress.gov/crs-product/IF12584?utm_source=chatgpt.com "Section 230: A Brief Overview"
+[4]: https://support.google.com/googleplay/android-developer/answer/16679511?hl=en&utm_source=chatgpt.com "Health Content and Services - Play Console Help"
+[5]: https://developer.apple.com/app-store/app-privacy-details/?utm_source=chatgpt.com "App Privacy Details - App Store"
+[6]: https://developer.android.com/health-and-fitness/health-connect/declare-access?utm_source=chatgpt.com "Publish your health app on Google Play - Android Developers"
+[7]: https://support.google.com/googleplay/android-developer/answer/14738291?hl=en&utm_source=chatgpt.com "Provide information for the Health apps declaration form"
+
+Mình nghĩ hướng bạn đang tính (**bỏ đăng nhập, local-only, xoá app là mất data**) là **đúng và “sạch pháp lý” hơn rất nhiều**. Nhưng có 1 điểm quan trọng: **còn AdMob thì app vẫn KHÔNG phải “không thu thập dữ liệu”** theo định nghĩa Play Console (vì SDK có thể gửi dữ liệu *off-device*). ([Google Help][1])
+
+Dưới đây là đánh giá + quyết định tối ưu:
+
+---
+
+## 1) Bỏ Firebase Login: NÊN (đặc biệt với app health)
+
+### Vì sao nên bỏ
+
+* Nếu app có **tạo tài khoản/đăng nhập**, Google Play có yêu cầu liên quan **account deletion** (trong/ngoài app) và bạn phải khai trong Data Safety. Bỏ login = giảm một mảng compliance + giảm rủi ro bị bắt lỗi form. ([Google Help][2])
+* Với app “tủ thuốc”, login thường **không cần thiết** nếu bạn không sync cloud.
+
+### Hệ quả tốt
+
+* Bạn có thể tuyên bố rõ: **dữ liệu lưu cục bộ trên thiết bị**, người dùng **xóa trong app** hoặc **gỡ app là mất** (kèm lưu ý backup hệ điều hành).
+
+> Lưu ý nhỏ nhưng quan trọng: “gỡ app là mất” đúng với local DB, **nhưng** nếu người dùng bật backup của Android/iOS thì dữ liệu có thể được khôi phục theo cơ chế hệ điều hành. Bạn chỉ cần ghi câu này trong Privacy Policy là ổn.
+
+---
+
+## 2) Giữ AdMob: ĐƯỢC, nhưng bạn phải làm đúng “Data Safety + wording”
+
+### Sự thật pháp lý/policy
+
+* Google định nghĩa “Collect” = **truyền dữ liệu ra khỏi thiết bị**, *kể cả do SDK* (AdMob). Vậy dù bạn không có server, bạn vẫn phải khai Data Safety đúng. ([Google Help][1])
+* “Health data” là **personal & sensitive user data**. Nếu app “mở rộng việc dùng dữ liệu nhạy cảm để phục vụ quảng cáo” là vùng cực nhạy → tuyệt đối tránh. ([Google Help][3])
+
+### Cách làm an toàn nhất khi vẫn giữ AdMob
+
+1. **Không bao giờ** gửi bất kỳ nội dung/biến nào liên quan sức khỏe/thuốc vào ad request, event, custom targeting.
+2. Ưu tiên **Non-personalized ads** (NPA) làm mặc định (đặc biệt với health app).
+3. Privacy Policy phải có mục “Ads/AdMob”: nói rõ AdMob có thể thu thập **Advertising ID / device info / diagnostics** cho mục đích phân phối quảng cáo, và bạn **không chia sẻ health data** với advertisers.
+
+> Nếu bạn muốn “sạch” tối đa: **bỏ AdMob luôn** thì app gần như “không collect” theo Play (trừ khi bạn còn SDK nào khác gửi off-device). Nhưng nếu bạn cần doanh thu, giữ AdMob vẫn ok, chỉ là phải khai chuẩn.
+
+---
+
+## 3) Consent onboarding: vẫn NÊN GIỮ (dù local-only)
+
+Vì bạn vẫn đang xử lý dữ liệu sức khỏe nhạy cảm **trên thiết bị**, consent/disclaimer giúp:
+
+* đúng kỳ vọng người dùng,
+* giảm rủi ro tranh chấp kiểu “tôi làm theo app”,
+* và giúp bạn trả lời Health apps declaration/Data Safety nhất quán. ([Google Help][4])
+
+---
+
+## 4) “Quyết định tối ưu” mình khuyên bạn chọn
+
+### Option A (khuyên dùng nhất): Local-only + AdMob + không login
+
+* ✅ Ít compliance nhất mà vẫn có doanh thu
+* ✅ Không cần account deletion flow
+* ⚠️ Phải khai Data Safety/Privacy cho AdMob cho chuẩn
+
+### Option B: Local-only + không AdMob + không login
+
+* ✅ Sạch nhất, dễ khai Data Safety nhất
+* ❌ Mất kênh doanh thu
+
+---
+
+## 5) Checklist bạn làm ngay (rất cụ thể)
+
+1. **Remove Firebase Auth** khỏi Gradle + xoá màn login + xoá mọi “account creation” claim trong metadata.
+2. Giữ 2 nút trong Settings:
+
+   * **Delete all data**
+   * **Reset consent** (rút lại đồng ý)
+3. Cập nhật **Privacy Policy**:
+
+   * Local-only
+   * Uninstall deletion + lưu ý OS backup
+   * Mục **Ads (AdMob)**: dữ liệu quảng cáo SDK có thể thu thập
+4. Play Console:
+
+   * Data Safety: khai theo định nghĩa “collect = off-device” (SDK AdMob) ([Google Help][1])
+   * Health apps declaration: “medication tracker/reference”, có disclaimer ([Google Help][4])
+
+---
+
+Nếu bạn chốt **Option A** (bỏ login, giữ AdMob), mình sẽ **update lại toàn bộ bộ tài liệu** mình đã viết ở trên thành bản “FINAL” đúng với cấu hình này, gồm:
+
+* Privacy Policy (VI/EN) có section AdMob
+* Terms (VI/EN)
+* Onboarding text + 3 màn consent/disclaimer
+* Gợi ý khai Data Safety theo đúng logic “local health data không gửi off-device” nhưng “ad SDK có gửi off-device”.
+
+Bạn chỉ cần trả lời đúng 1 câu: **AdMob của bạn bật Personalized ads hay bạn muốn default Non-personalized?**
+
+[1]: https://support.google.com/googleplay/android-developer/answer/10787469?hl=en&utm_source=chatgpt.com "Provide information for Google Play's Data safety section"
+[2]: https://support.google.com/googleplay/android-developer/answer/13327111?hl=en&utm_source=chatgpt.com "Understanding Google Play's app account deletion ..."
+[3]: https://support.google.com/googleplay/android-developer/answer/10144311?hl=en&utm_source=chatgpt.com "User Data - Play Console Help"
+[4]: https://support.google.com/googleplay/android-developer/answer/14738291?hl=en&utm_source=chatgpt.com "Provide information for the Health apps declaration form"

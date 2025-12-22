@@ -277,7 +277,7 @@ private fun TopUsedMedicineRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Rounded.Medication,
+                imageVector = Icons.Rounded.Inventory2,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp)

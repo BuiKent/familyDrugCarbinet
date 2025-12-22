@@ -112,6 +112,7 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         horizontalAlignment = Alignment.End
                     ) {
+                        /* Hiding medical feature for rebranding
                         // Health Twin (Smart Check)
                         SmallFloatingActionButton(
                             onClick = {
@@ -122,6 +123,7 @@ fun HomeScreen(
                         ) {
                             Icon(Icons.Rounded.Favorite, contentDescription = stringResource(R.string.home_fab_health_twin))
                         }
+                        */
 
                         // Scan cabinet option
                         SmallFloatingActionButton(

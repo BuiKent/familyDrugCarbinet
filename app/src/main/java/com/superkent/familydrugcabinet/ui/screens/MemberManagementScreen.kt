@@ -235,6 +235,7 @@ fun EditMemberDialog(
                         )
                     }
                     
+                    /* Hiding medical fields for rebranding
                     AppOutlinedTextField(
                         value = uiState.allergies,
                         onValueChange = viewModel::updateAllergies,
@@ -250,6 +251,7 @@ fun EditMemberDialog(
                         placeholder = stringResource(R.string.member_conditions_hint),
                         minLines = 2
                     )
+                    */
 
                     AppOutlinedTextField(
                         value = uiState.notes,
@@ -258,6 +260,7 @@ fun EditMemberDialog(
                         minLines = 2
                     )
                     
+                    /* Hiding medical fields for rebranding
                     // Toggle for Special conditions (Female implied generally, but useful for profiles)
                     Row(
                         modifier = Modifier
@@ -286,6 +289,7 @@ fun EditMemberDialog(
                         )
                         Text(stringResource(R.string.member_breastfeeding))
                     }
+                    */
                 }
                 
                 Spacer(modifier = Modifier.height(24.dp))

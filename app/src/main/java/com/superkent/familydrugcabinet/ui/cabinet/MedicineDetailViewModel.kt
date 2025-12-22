@@ -125,6 +125,7 @@ class MedicineDetailViewModel(
                 val allWarnings = mutableListOf<UiSafetyWarning>()
                 var ownerName: String? = null
                 
+                /* Hiding medical logic for rebranding
                 if (item.inventory.ownerMemberId != null) {
                     // Check warnings for specific owner
                     val owner = database.memberDao().getMember(item.inventory.ownerMemberId).firstOrNull()
@@ -151,6 +152,7 @@ class MedicineDetailViewModel(
                         allWarnings.addAll(warnings.map { UiMappers.mapToUiWarning(it) })
                     }
                 }
+                */
 
                 // Determine members list for UI
                 val uiMembers = if (item.inventory.ownerMemberId != null) {
@@ -195,6 +197,7 @@ class MedicineDetailViewModel(
                     )
                 }
 
+                /* Hiding drug interaction checks for rebranding
                 // Check for drug interactions if active ingredient exists
                 monograph?.activeIngredient?.let { currentIngredient ->
                     launch {
@@ -242,11 +245,13 @@ class MedicineDetailViewModel(
                         }
                     }
                 }
+                */
             }
         }
     }
 
     suspend fun checkDoseSafety(memberId: Long?, amount: Float): UiSafetyCheckResult {
+        /* Hiding dose safety logic for rebranding
         val member = memberId?.let { id -> uiState.value.members.find { it.id == id } }
         val monograph = uiState.value.drugMonograph?.let { 
              Mappers.toDomain(it)
@@ -279,6 +284,8 @@ class MedicineDetailViewModel(
             warnings = result.warnings.map { UiMappers.mapToUiDoseMessage(it, false) },
             errors = result.errors.map { UiMappers.mapToUiDoseMessage(it, true) }
         )
+        */
+        return UiSafetyCheckResult(isAllowed = true, warnings = emptyList(), errors = emptyList())
     }
 
     fun logUsageDose(amount: Float, memberId: Long?, notes: String? = null) {

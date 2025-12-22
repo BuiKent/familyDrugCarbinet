@@ -39,7 +39,7 @@ data class AddMedicineUiState(
     // Step 2: Monograph
     val monographs: List<DrugMonographEntity> = emptyList(),
     val selectedMonograph: DrugMonographEntity? = null,
-    val isManualEntry: Boolean = false,
+    val isManualEntry: Boolean = true,
     val monographSearchQuery: String = "",
     
     // Step 3: Medicine Info
@@ -124,12 +124,12 @@ class AddMedicineViewModel(
     fun goToNextStep() {
         _uiState.update { state ->
             val nextStep = when (state.currentStep) {
-                AddMedicineStep.SELECT_GROUP -> AddMedicineStep.SELECT_MONOGRAPH
+                AddMedicineStep.SELECT_GROUP -> AddMedicineStep.MEDICINE_INFO // Skip Step 2
                 AddMedicineStep.SELECT_MONOGRAPH -> AddMedicineStep.MEDICINE_INFO
                 AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.INVENTORY_INFO
                 AddMedicineStep.INVENTORY_INFO -> AddMedicineStep.INVENTORY_INFO
             }
-            state.copy(currentStep = nextStep)
+            state.copy(currentStep = nextStep, isManualEntry = true)
         }
         
         // Load monographs when entering step 2
@@ -143,7 +143,7 @@ class AddMedicineViewModel(
             val prevStep = when (state.currentStep) {
                 AddMedicineStep.SELECT_GROUP -> AddMedicineStep.SELECT_GROUP
                 AddMedicineStep.SELECT_MONOGRAPH -> AddMedicineStep.SELECT_GROUP
-                AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.SELECT_MONOGRAPH
+                AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.SELECT_GROUP // Skip Step 2
                 AddMedicineStep.INVENTORY_INFO -> AddMedicineStep.MEDICINE_INFO
             }
             state.copy(currentStep = prevStep)

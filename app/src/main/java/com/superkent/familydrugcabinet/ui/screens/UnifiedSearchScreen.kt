@@ -166,6 +166,7 @@ fun UnifiedSearchScreen(
                         item { Spacer(modifier = Modifier.height(8.dp)) }
                     }
                     
+                    /* Hiding drug reference results for rebranding
                     // Section 2: Drug Reference Results
                     if (uiState.monographResults.isNotEmpty()) {
                         item {
@@ -184,6 +185,7 @@ fun UnifiedSearchScreen(
                             )
                         }
                     }
+                    */
                     
                     // No results
                     if (uiState.cabinetResults.isEmpty() && uiState.monographResults.isEmpty()) {
@@ -259,7 +261,7 @@ private fun CabinetMedicineItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Rounded.Medication,
+                imageVector = Icons.Rounded.Inventory2,
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
                 tint = if (isDarkTheme) ElectricCyan else LightElectricCyan

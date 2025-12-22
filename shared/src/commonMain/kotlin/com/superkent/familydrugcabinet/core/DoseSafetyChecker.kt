@@ -40,6 +40,7 @@ object DoseSafetyChecker {
         proposedDoseMg: Float,
         recentLogs: List<UsageLog>
     ): SafetyCheckResult {
+        /* Hiding medical logic for rebranding
         val warnings = mutableListOf<SafetyMessage>()
         val errors = mutableListOf<SafetyMessage>()
 
@@ -68,6 +69,8 @@ object DoseSafetyChecker {
             warnings = warnings,
             errors = errors
         )
+        */
+        return SafetyCheckResult(isAllowed = true, warnings = emptyList(), errors = emptyList())
     }
 
     private fun checkSingleDoseLimit(

@@ -13,6 +13,7 @@ object DrugInteractionChecker {
         ingredients: List<String>,
         dataSource: DrugInteractionDataSource
     ): List<DrugInteraction> {
+        /* Hiding medical logic for rebranding
         if (ingredients.size < 2) return emptyList()
         
         val foundInteractions = mutableListOf<DrugInteraction>()
@@ -38,6 +39,8 @@ object DrugInteractionChecker {
                 InteractionSeverity.LOW -> 2
             }
         }
+        */
+        return emptyList()
     }
 
     fun hasHighSeverityInteraction(interactions: List<DrugInteraction>): Boolean {

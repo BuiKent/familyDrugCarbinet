@@ -213,7 +213,7 @@ private fun Step1SelectMedicine(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Medication,
+                    imageVector = Icons.Rounded.Inventory2,
                     contentDescription = null,
                     modifier = Modifier.size(48.dp),
                     tint = if (isDarkTheme) Color.White.copy(alpha = 0.3f)

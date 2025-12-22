@@ -134,7 +134,7 @@ fun NavGraph(
                     navController.navigate(Screen.CabinetScan.route)
                 },
                 onHealthTwinClick = {
-                    navController.navigate("health_twin")
+                    // navController.navigate("health_twin")
                 }
             )
         }
@@ -170,7 +170,7 @@ fun NavGraph(
                     navController.navigate("edit_medicine/$inventoryId")
                 },
                 onDrugReferenceClick = {
-                    navController.navigate("drug_reference")
+                    // navController.navigate("drug_reference")
                 }
             )
         }
@@ -188,6 +188,7 @@ fun NavGraph(
             )
         }
         
+        /* Hiding for rebranding
         // Health Twin Screen
         composable("health_twin") {
             HealthTwinScreen(
@@ -198,6 +199,7 @@ fun NavGraph(
                 }
             )
         }
+        */
 
         // Unified Search Screen (combines cabinet search + drug reference)
         composable("unified_search") {
@@ -207,11 +209,12 @@ fun NavGraph(
                     navController.navigate("medicine_detail/$medicineId")
                 },
                 onMonographClick = { monographId ->
-                    navController.navigate("drug_monograph/$monographId")
+                    // navController.navigate("drug_monograph/$monographId")
                 }
             )
         }
         
+        /* Hiding for rebranding
         // Drug Reference Screen (kept for deep linking / settings access)
         composable("drug_reference") {
             DrugReferenceScreen(
@@ -221,7 +224,9 @@ fun NavGraph(
                 }
             )
         }
+        */
         
+        /* Hiding for rebranding
         // Drug Monograph Detail Screen
         composable(
             route = "drug_monograph/{monographId}",
@@ -233,6 +238,7 @@ fun NavGraph(
                 onBackClick = { navController.popBackStack() }
             )
         }
+        */
         
         // Add Medicine Screen
         composable("add_medicine") {
@@ -253,6 +259,7 @@ fun NavGraph(
                 onBackClick = { navController.popBackStack() },
                 onScanComplete = { scannedInfo ->
                     // Check if this is from prescription mode with rawText
+                    /* Hiding prescription review for rebranding
                     val rawText = scannedInfo.rawText
                     if (rawText != null && rawText.length > 100) {
                         // For full prescriptions, navigate to review screen
@@ -262,6 +269,7 @@ fun NavGraph(
                         )
                         navController.navigate(Screen.PrescriptionReview.route)
                     } else {
+                    */
                         // For simple scans, go back to AddMedicineScreen
                         navController.previousBackStackEntry?.savedStateHandle?.set(
                             "scanned_name", scannedInfo.name ?: ""
@@ -273,11 +281,12 @@ fun NavGraph(
                             "scanned_form", scannedInfo.form ?: ""
                         )
                         navController.popBackStack()
-                    }
+                    // }
                 }
             )
         }
         
+        /* Hiding prescription review screen for rebranding
         // Prescription Review Screen
         composable(Screen.PrescriptionReview.route) {
             val prescriptionText = navController.previousBackStackEntry
@@ -316,6 +325,7 @@ fun NavGraph(
                 }
             )
         }
+        */
         
         // Schedule Screen
         composable(Screen.Schedule.route) {

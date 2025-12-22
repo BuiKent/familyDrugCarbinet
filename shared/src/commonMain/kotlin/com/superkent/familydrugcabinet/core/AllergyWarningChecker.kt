@@ -32,6 +32,7 @@ object AllergyWarningChecker {
         monograph: DrugMonograph?,
         activeIngredient: String?
     ): List<SafetyWarning> {
+        /* Hiding medical logic for rebranding
         if (member == null) return emptyList()
         
         val warnings = mutableListOf<SafetyWarning>()
@@ -132,6 +133,8 @@ object AllergyWarningChecker {
                 }
             }
         }
+        */
+        return emptyList()
         
         return warnings
     }

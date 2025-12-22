@@ -582,6 +582,7 @@ fun SettingsScreen(
                 }
             }
             
+            /* Hiding Emergency Kits for rebranding
             // Card: Emergency Kits
             item {
                 BlurredGlassCard(
@@ -629,6 +630,7 @@ fun SettingsScreen(
                     }
                 }
             }
+            */
             
             // Card: Rate App
             item {

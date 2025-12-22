@@ -271,7 +271,7 @@ private fun ScheduleCard(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Rounded.Medication,
+                        imageVector = Icons.Rounded.Inventory2,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.primary

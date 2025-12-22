@@ -51,6 +51,7 @@ object HealthTwinHelper {
         currentInventory: List<InventoryWithMedicine>,
         rules: List<EssentialMedicineRule>
     ): HealthTwinAnalysis {
+        /* Hiding medical logic for rebranding
         val recommendations = mutableListOf<MedicineRecommendation>()
         
         // Get all active ingredients currently in cabinet
@@ -127,6 +128,14 @@ object HealthTwinHelper {
             partialCount = partialCount,
             missingCount = missingCount,
             overallScore = overallScore
+        )
+        */
+        return HealthTwinAnalysis(
+            recommendations = emptyList(),
+            fulfilledCount = 0,
+            partialCount = 0,
+            missingCount = 0,
+            overallScore = 100
         )
     }
 

@@ -182,7 +182,7 @@ fun SummaryCard(
 @Composable
 fun getGroupIcon(iconKey: String): ImageVector {
     return when (iconKey) {
-        "pill" -> Icons.Rounded.Medication
+        "pill" -> Icons.Rounded.Inventory2
         "heart" -> Icons.Rounded.Favorite
         "stomach" -> Icons.Rounded.Restaurant
         "allergy" -> Icons.Rounded.AcUnit
@@ -192,7 +192,7 @@ fun getGroupIcon(iconKey: String): ImageVector {
         "first_aid" -> Icons.Rounded.LocalHospital
         "skin" -> Icons.Rounded.Face
         "teddy" -> Icons.Rounded.ChildCare
-        else -> Icons.Rounded.Medication
+        else -> Icons.Rounded.Inventory2
     }
 }
 
@@ -395,7 +395,7 @@ fun MedicineCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Medication,
+                    imageVector = Icons.Rounded.Inventory2,
                     contentDescription = null,
                     tint = cardColor,
                     modifier = Modifier.size(28.dp)
