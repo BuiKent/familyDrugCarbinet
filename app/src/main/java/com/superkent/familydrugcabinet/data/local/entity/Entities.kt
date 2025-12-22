@@ -7,13 +7,13 @@ import java.time.LocalDateTime
 // ============ ENUMS ============
 
 /**
- * Types of usage actions logged for medicines
+ * Types of usage actions logged for items
  */
 enum class UsageActionType {
-    TOOK_DOSE,      // User took a dose of medicine
+    TOOK_DOSE,      // User used the item
     ADDED_STOCK,    // Added new stock to inventory
-    REMOVED_EXPIRED,// Removed expired medicine
-    EDITED_INFO     // Edited medicine information
+    REMOVED_EXPIRED,// Removed expired item
+    EDITED_INFO     // Edited item information
 }
 
 // ============ TYPE CONVERTERS ============
@@ -54,123 +54,68 @@ class Converters {
     @TypeConverter
     fun toKitType(value: String?): KitType? =
         value?.let { KitType.valueOf(it) }
-
-    @TypeConverter
-    fun fromInteractionSeverity(value: InteractionSeverity?): String? = value?.name
-
-    @TypeConverter
-    fun toInteractionSeverity(value: String?): InteractionSeverity? =
-        value?.let { InteractionSeverity.valueOf(it) }
 }
 
 // ============ CABINET & MEMBER ============
 
 /**
- * Storage location for medicines (Home cabinet, Travel bag, Car kit...)
+ * Storage location for items (Home cabinet, Travel bag, Car kit...)
  */
 @Entity(tableName = "cabinets")
 data class CabinetEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val name: String,                // "Nhà chính", "Túi du lịch"
+    val name: String,
     val description: String? = null,
     val isDefault: Boolean = false,
     val sortOrder: Int = 0
 )
 
 /**
- * Family member with health information
+ * Family member or owner of items
  */
 @Entity(tableName = "members")
 data class MemberEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val name: String,                // "Bố", "Mẹ", "Bé Na"
+    val name: String,
     val yearOfBirth: Int? = null,
     val weightKg: Float? = null,
-    val notes: String? = null,       // Ghi chú chung
-    val hasLiverIssue: Boolean = false,
-    val hasKidneyIssue: Boolean = false,
-    // Health profile
-    val allergies: String? = null,           // "Penicillin,Aspirin" (comma-separated)
-    val chronicConditions: String? = null,   // "Cao huyết áp,Tiểu đường" (comma-separated)
-    val isPregnant: Boolean = false,
-    val isBreastfeeding: Boolean = false
+    val notes: String? = null
 )
 
-// ============ GROUP & DRUG REFERENCE ============
+// ============ GROUP ============
 
 /**
- * Medicine category/group (Pain relief, Blood pressure, Digestive...)
+ * Item category/group (Cleaning, Food, Tools...)
  */
 @Entity(tableName = "medicine_groups")
 data class MedicineGroupEntity(
-    @PrimaryKey val id: String,      // "pain_fever"
-    val label: String,               // "Hạ sốt – Giảm đau"
-    val iconKey: String,             // "pill", "heart", "stomach"...
-    val colorKey: String             // Map to extra colors
+    @PrimaryKey val id: String,
+    val label: String,
+    val iconKey: String,
+    val colorKey: String
 )
-
-/**
- * Drug reference/monograph information for active ingredients
- */
-@Entity(tableName = "drug_monographs")
-data class DrugMonographEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val activeIngredient: String,        // "Paracetamol"
-    val therapeuticClass: String,        // "Giảm đau – hạ sốt"
-    val indicationsSummary: String,      // Mô tả rất ngắn
-    val safetySummary: String,           // Lưu ý chung
-    val commonSideEffects: String?,      // Tác dụng phụ
-    val specialWarnings: String?,        // Thai kỳ, gan, thận...
-    val tags: String? = null,            // "Sốt;Đau đầu;Đau cơ"
-    
-    // Safety dosing rules (for Rule-based Safety Check)
-    val maxSingleDoseMg: Float? = null,      // Max mg per single dose (adults)
-    val maxDailyDoseMg: Float? = null,       // Max mg per day (adults)
-    val minIntervalHours: Float? = null,     // Min hours between doses
-    val childMaxMgPerKg: Float? = null,      // Max mg/kg for children (<12y)
-    val childMaxDailyMgPerKg: Float? = null, // Max daily mg/kg for children
-    val elderlyMaxDailyMg: Float? = null     // Reduced max for elderly (>65y)
-)
-
-/**
- * Essential medicine rules for Health Twin feature
- * Recommends medicines based on family member profiles
- */
-@Entity(tableName = "essential_medicine_rules")
-data class EssentialMedicineRuleEntity(
-    @PrimaryKey val ruleId: String,              // "child_fever", "elderly_bp"
-    val targetCondition: String,                  // "HAS_CHILD_UNDER_12", "HAS_CHRONIC:Cao huyết áp"
-    val recommendedIngredients: String,           // Comma-separated: "Paracetamol,Ibuprofen"
-    val priority: String,                         // "HIGH", "MEDIUM", "LOW"
-    val reason: String,                           // Explanation for the recommendation
-    val categoryHint: String? = null              // Optional group hint: "pain_fever"
-)
-
 
 // ============ MEDICINE & INVENTORY ============
 
 /**
- * Individual medicine item (Paracetamol 500mg, Oresol...)
+ * Individual item (e.g., Soap, Batteries...)
  */
 @Entity(
     tableName = "medicines",
-    indices = [Index("groupId"), Index("monographId")]
+    indices = [Index("groupId")]
 )
 data class MedicineEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val name: String,                    // "Paracetamol 500mg"
-    val brandName: String? = null,       // Tên thương mại
-    val form: String,                    // "Viên nén", "Siro"
-    val strength: String? = null,        // "500mg"
-    val groupId: String,                 // FK -> MedicineGroupEntity.id
-    val monographId: Long? = null,       // FK -> DrugMonographEntity.id
-    val isPrescription: Boolean = false,
-    val isForChildren: Boolean = false,
+    val name: String,
+    val brandName: String? = null,
+    val form: String,
+    val strength: String? = null,
+    val groupId: String,
     val notes: String? = null
 )
 
 /**
- * Inventory item - specific stock of a medicine in a cabinet
+ * Inventory item - specific stock of an item in a cabinet
  */
 @Entity(
     tableName = "inventory_items",
@@ -200,17 +145,17 @@ data class InventoryItemEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val medicineId: Long,
     val cabinetId: Long,
-    val ownerMemberId: Long? = null, // Thuốc riêng của 1 người
-    val quantity: Float,             // 16
-    val unit: String,                // "viên", "gói", "ml"
+    val ownerMemberId: Long? = null,
+    val quantity: Float,
+    val unit: String,
     val expiryDate: LocalDate?,
-    val locationNote: String? = null // "Ngăn trên", "Hộc trái"...
+    val locationNote: String? = null
 )
 
 // ============ USAGE LOG ============
 
 /**
- * Log of medicine usage and inventory changes
+ * Log of item usage and inventory changes
  */
 @Entity(
     tableName = "usage_logs",
@@ -221,26 +166,26 @@ data class UsageLogEntity(
     val medicineId: Long,
     val memberId: Long?,
     val actionType: UsageActionType,
-    val amount: Float?,               // +10, -2...
-    val unit: String?,                // "viên"
+    val amount: Float?,
+    val unit: String?,
     val at: LocalDateTime,
     val notes: String? = null
 )
 
-// ============ MEDICATION SCHEDULE ============
+// ============ SCHEDULE ============
 
 /**
- * Status of a medication schedule
+ * Status of a reminder schedule
  */
 enum class ScheduleStatus {
-    ACTIVE,     // Currently running
-    PAUSED,     // Temporarily paused
-    COMPLETED,  // Finished (end date reached)
-    CANCELLED   // User cancelled
+    ACTIVE,
+    PAUSED,
+    COMPLETED,
+    CANCELLED
 }
 
 /**
- * Medication schedule for reminders (e.g., "Paracetamol - 2 times/day for 7 days")
+ * Schedule for reminders (e.g., "Item A - use daily")
  */
 @Entity(
     tableName = "medication_schedules",
@@ -262,18 +207,18 @@ enum class ScheduleStatus {
 )
 data class MedicationScheduleEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val medicineId: Long,               // FK -> medicines
-    val memberId: Long?,                // For whom (null = cả nhà)
-    val dosage: Float,                  // 1, 2, 0.5...
-    val dosageUnit: String,             // "viên", "ml"
-    val timesPerDay: Int,               // 1, 2, 3...
-    val reminderTimes: String,          // JSON: ["07:00", "19:00"]
+    val medicineId: Long,
+    val memberId: Long?,
+    val dosage: Float,
+    val dosageUnit: String,
+    val timesPerDay: Int,
+    val reminderTimes: String,
     val startDate: LocalDate,
-    val endDate: LocalDate?,            // null = ongoing
+    val endDate: LocalDate?,
     val status: ScheduleStatus = ScheduleStatus.ACTIVE,
     val notes: String? = null,
     val createdAt: LocalDateTime,
-    val subtractFromInventory: Boolean = true  // Auto-deduct inventory
+    val subtractFromInventory: Boolean = true
 )
 
 // ============ EMERGENCY KIT ============
@@ -282,29 +227,29 @@ data class MedicationScheduleEntity(
  * Kit type presets
  */
 enum class KitType {
-    TRAVEL,     // Du lịch
-    CAR,        // Xe hơi
-    KIDS,       // Trẻ nhỏ
-    ELDERLY,    // Người già
-    CUSTOM      // Tùy chỉnh
+    TRAVEL,
+    CAR,
+    KIDS,
+    ELDERLY,
+    CUSTOM
 }
 
 /**
- * Emergency Kit - a collection of medicines for specific purposes
+ * Emergency Kit - a collection of items for specific purposes
  */
 @Entity(tableName = "emergency_kits")
 data class EmergencyKitEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val name: String,                   // "Kit du lịch"
+    val name: String,
     val type: KitType,
-    val iconEmoji: String = "🎒",        // Display emoji
+    val iconEmoji: String = "🎒",
     val createdAt: LocalDateTime,
     val lastCheckedAt: LocalDateTime? = null,
     val notes: String? = null
 )
 
 /**
- * Item in an emergency kit - links to medicine category or actual medicine
+ * Item in an emergency kit
  */
 @Entity(
     tableName = "kit_items",
@@ -327,38 +272,9 @@ data class EmergencyKitEntity(
 data class KitItemEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val kitId: Long,
-    val categoryLabel: String,          // "Hạ sốt", "Bù nước", "Băng gạc"
-    val medicineId: Long? = null,        // Link to actual medicine if assigned
-    val isChecked: Boolean = false,      // Packed/ready status
+    val categoryLabel: String,
+    val medicineId: Long? = null,
+    val isChecked: Boolean = false,
     val requiredQuantity: Int = 1,
     val notes: String? = null
-)
-
-// ============ DRUG INTERACTION ============
-
-/**
- * Severity levels for drug interactions
- */
-enum class InteractionSeverity {
-    HIGH,       // Tránh phối hợp - Nguy hiểm
-    MODERATE,   // Cần thận trọng - Theo dõi
-    LOW         // Tương tác nhẹ - Có thể xảy ra
-}
-
-/**
- * Drug interaction database - verified from pharmaceutical sources
- * Source: DrugBank, FDA Drug Interactions, MIMS
- */
-@Entity(
-    tableName = "drug_interactions",
-    indices = [Index("drugA"), Index("drugB")]
-)
-data class DrugInteractionEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val drugA: String,                    // Active ingredient A (e.g., "Ibuprofen")
-    val drugB: String,                    // Active ingredient B (e.g., "Aspirin")
-    val severity: InteractionSeverity,    // Mức độ nghiêm trọng
-    val description: String,              // Mô tả tương tác
-    val recommendation: String,           // Khuyến nghị xử lý
-    val source: String = "DrugBank/FDA"   // Nguồn tham khảo
 )

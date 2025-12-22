@@ -17,9 +17,8 @@ import java.time.LocalDate
  */
 enum class AddMedicineStep {
     SELECT_GROUP,      // Step 1: Select medicine group
-    SELECT_MONOGRAPH,  // Step 2: Select from drug reference or manual
-    MEDICINE_INFO,     // Step 3: Enter medicine details
-    INVENTORY_INFO     // Step 4: Enter inventory (quantity, expiry, location)
+    MEDICINE_INFO,     // Step 2: Enter medicine details
+    INVENTORY_INFO     // Step 3: Enter inventory (quantity, expiry, location)
 }
 
 /**
@@ -36,11 +35,6 @@ data class AddMedicineUiState(
     val groups: List<MedicineGroupEntity> = emptyList(),
     val selectedGroup: MedicineGroupEntity? = null,
     
-    // Step 2: Monograph
-    val monographs: List<DrugMonographEntity> = emptyList(),
-    val selectedMonograph: DrugMonographEntity? = null,
-    val isManualEntry: Boolean = true,
-    val monographSearchQuery: String = "",
     
     // Step 3: Medicine Info
     val medicineName: String = "",
@@ -68,16 +62,14 @@ data class AddMedicineUiState(
     val canGoNext: Boolean
         get() = when (currentStep) {
             AddMedicineStep.SELECT_GROUP -> selectedGroup != null
-            AddMedicineStep.SELECT_MONOGRAPH -> selectedMonograph != null || isManualEntry
             AddMedicineStep.MEDICINE_INFO -> medicineName.isNotBlank() && form.isNotBlank()
             AddMedicineStep.INVENTORY_INFO -> selectedCabinet != null && quantity.isNotBlank()
         }
     
     val stepProgress: Float
         get() = when (currentStep) {
-            AddMedicineStep.SELECT_GROUP -> 0.25f
-            AddMedicineStep.SELECT_MONOGRAPH -> 0.5f
-            AddMedicineStep.MEDICINE_INFO -> 0.75f
+            AddMedicineStep.SELECT_GROUP -> 0.33f
+            AddMedicineStep.MEDICINE_INFO -> 0.66f
             AddMedicineStep.INVENTORY_INFO -> 1f
         }
 }
@@ -124,17 +116,11 @@ class AddMedicineViewModel(
     fun goToNextStep() {
         _uiState.update { state ->
             val nextStep = when (state.currentStep) {
-                AddMedicineStep.SELECT_GROUP -> AddMedicineStep.MEDICINE_INFO // Skip Step 2
-                AddMedicineStep.SELECT_MONOGRAPH -> AddMedicineStep.MEDICINE_INFO
+                AddMedicineStep.SELECT_GROUP -> AddMedicineStep.MEDICINE_INFO
                 AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.INVENTORY_INFO
                 AddMedicineStep.INVENTORY_INFO -> AddMedicineStep.INVENTORY_INFO
             }
-            state.copy(currentStep = nextStep, isManualEntry = true)
-        }
-        
-        // Load monographs when entering step 2
-        if (_uiState.value.currentStep == AddMedicineStep.SELECT_MONOGRAPH) {
-            loadMonographs()
+            state.copy(currentStep = nextStep)
         }
     }
 
@@ -142,94 +128,19 @@ class AddMedicineViewModel(
         _uiState.update { state ->
             val prevStep = when (state.currentStep) {
                 AddMedicineStep.SELECT_GROUP -> AddMedicineStep.SELECT_GROUP
-                AddMedicineStep.SELECT_MONOGRAPH -> AddMedicineStep.SELECT_GROUP
-                AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.SELECT_GROUP // Skip Step 2
+                AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.SELECT_GROUP
                 AddMedicineStep.INVENTORY_INFO -> AddMedicineStep.MEDICINE_INFO
             }
             state.copy(currentStep = prevStep)
         }
     }
 
-    private fun loadMonographs() {
-        viewModelScope.launch {
-            database.drugMonographDao().searchMonographs("").collect { monographs ->
-                _uiState.update { it.copy(monographs = monographs) }
-            }
-        }
-    }
 
     // Step 1: Group selection
     fun selectGroup(group: MedicineGroupEntity) {
         _uiState.update { it.copy(selectedGroup = group) }
     }
 
-    // Step 2: Monograph selection
-    fun selectMonograph(monograph: DrugMonographEntity) {
-        viewModelScope.launch {
-            // Check for existing medicines with same monograph
-            val existingMedicines = database.medicineDao()
-                .getMedicinesByMonograph(monograph.id)
-            
-            if (existingMedicines.isNotEmpty()) {
-                // Show duplicate warning
-                val duplicateNames = existingMedicines.map { med ->
-                    buildString {
-                        append(med.name)
-                        med.brandName?.let { append(" ($it)") }
-                    }
-                }
-                _uiState.update { state ->
-                    state.copy(
-                        selectedMonograph = monograph,
-                        isManualEntry = false,
-                        medicineName = monograph.activeIngredient,
-                        form = "Viên nén",
-                        showDuplicateWarning = true,
-                        duplicateMedicines = duplicateNames
-                    )
-                }
-            } else {
-                // No duplicates, proceed normally
-                _uiState.update { state ->
-                    state.copy(
-                        selectedMonograph = monograph,
-                        isManualEntry = false,
-                        medicineName = monograph.activeIngredient,
-                        form = "Viên nén",
-                        showDuplicateWarning = false,
-                        duplicateMedicines = emptyList()
-                    )
-                }
-            }
-        }
-    }
-
-    fun dismissDuplicateWarning() {
-        _uiState.update { it.copy(showDuplicateWarning = false) }
-    }
-
-    fun clearMonographSelection() {
-        _uiState.update { state ->
-            state.copy(
-                selectedMonograph = null,
-                showDuplicateWarning = false,
-                duplicateMedicines = emptyList()
-            )
-        }
-    }
-
-    fun setManualEntry() {
-        _uiState.update { state ->
-            state.copy(
-                selectedMonograph = null,
-                isManualEntry = true
-            )
-        }
-    }
-
-    fun updateMonographSearch(query: String) {
-        _uiState.update { it.copy(monographSearchQuery = query) }
-    }
 
     // Step 3: Medicine Info
     fun updateMedicineName(name: String) {
@@ -299,7 +210,7 @@ class AddMedicineViewModel(
                     form = state.form,
                     strength = state.strength.ifBlank { null },
                     groupId = state.selectedGroup!!.id,
-                    monographId = state.selectedMonograph?.id,
+                    monographId = null,
                     isPrescription = state.isPrescription,
                     isForChildren = state.isForChildren,
                     notes = state.notes.ifBlank { null }

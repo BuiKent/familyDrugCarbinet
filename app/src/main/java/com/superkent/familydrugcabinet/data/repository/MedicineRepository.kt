@@ -40,11 +40,6 @@ interface MedicineRepository {
     suspend fun updateQuantity(id: Long, quantity: Float)
     suspend fun deleteInventory(item: InventoryItemEntity)
     
-    // Drug Reference
-    fun searchDrugMonographs(query: String): Flow<List<DrugMonographEntity>>
-    fun getMonographsByClass(therapeuticClass: String): Flow<List<DrugMonographEntity>>
-    fun getMonograph(id: Long): Flow<DrugMonographEntity?>
-    fun getAllTherapeuticClasses(): Flow<List<String>>
     
     // Usage Logs
     fun getTopUsedMedicines(days: Int, limit: Int = 5): Flow<List<TopUsedRow>>
@@ -67,7 +62,6 @@ class MedicineRepositoryImpl(
     private val cabinetDao: CabinetDao,
     private val memberDao: MemberDao,
     private val medicineGroupDao: MedicineGroupDao,
-    private val drugMonographDao: DrugMonographDao,
     private val medicineDao: MedicineDao,
     private val inventoryDao: InventoryDao,
     private val usageLogDao: UsageLogDao,
@@ -149,19 +143,6 @@ class MedicineRepositoryImpl(
     override suspend fun deleteInventory(item: InventoryItemEntity) =
         inventoryDao.delete(item)
 
-    // ============ DRUG REFERENCE ============
-    
-    override fun searchDrugMonographs(query: String): Flow<List<DrugMonographEntity>> =
-        drugMonographDao.searchMonographs(query)
-
-    override fun getMonographsByClass(therapeuticClass: String): Flow<List<DrugMonographEntity>> =
-        drugMonographDao.getMonographsByClass(therapeuticClass)
-
-    override fun getMonograph(id: Long): Flow<DrugMonographEntity?> =
-        drugMonographDao.getMonograph(id)
-
-    override fun getAllTherapeuticClasses(): Flow<List<String>> =
-        drugMonographDao.getAllTherapeuticClasses()
 
     // ============ USAGE LOGS ============
     

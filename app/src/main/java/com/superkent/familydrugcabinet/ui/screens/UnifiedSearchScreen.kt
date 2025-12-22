@@ -22,7 +22,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.superkent.familydrugcabinet.R
-import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
 import com.superkent.familydrugcabinet.ui.cabinet.CabinetMedicineResult
 import com.superkent.familydrugcabinet.ui.cabinet.UnifiedSearchViewModel
 import com.superkent.familydrugcabinet.ui.components.GlassCard
@@ -37,8 +36,7 @@ import com.superkent.familydrugcabinet.ui.theme.LightElectricCyan
 @Composable
 fun UnifiedSearchScreen(
     onBackClick: () -> Unit,
-    onMedicineClick: (Long) -> Unit,
-    onMonographClick: (Long) -> Unit
+    onMedicineClick: (Long) -> Unit
 ) {
     val context = LocalContext.current
     val viewModel: UnifiedSearchViewModel = viewModel(
@@ -166,26 +164,6 @@ fun UnifiedSearchScreen(
                         item { Spacer(modifier = Modifier.height(8.dp)) }
                     }
                     
-                    /* Hiding drug reference results for rebranding
-                    // Section 2: Drug Reference Results
-                    if (uiState.monographResults.isNotEmpty()) {
-                        item {
-                            SectionHeader(
-                                title = stringResource(R.string.search_from_reference),
-                                icon = Icons.AutoMirrored.Rounded.MenuBook,
-                                isDarkTheme = isDarkTheme
-                            )
-                        }
-                        
-                        items(uiState.monographResults) { monograph ->
-                            MonographItem(
-                                monograph = monograph,
-                                onClick = { onMonographClick(monograph.id) },
-                                isDarkTheme = isDarkTheme
-                            )
-                        }
-                    }
-                    */
                     
                     // No results
                     if (uiState.cabinetResults.isEmpty() && uiState.monographResults.isEmpty()) {
@@ -296,57 +274,3 @@ private fun CabinetMedicineItem(
     }
 }
 
-@Composable
-private fun MonographItem(
-    monograph: DrugMonographEntity,
-    onClick: () -> Unit,
-    isDarkTheme: Boolean
-) {
-    val textColor = if (isDarkTheme) Color.White else Color.Black
-    
-    GlassCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.MenuBook,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-                tint = Color(0xFFFFB74D) // Amber color for reference
-            )
-            
-            Spacer(modifier = Modifier.width(12.dp))
-            
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = monograph.activeIngredient,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Medium,
-                    color = textColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = monograph.indicationsSummary,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = textColor.copy(alpha = 0.7f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            
-            Icon(
-                imageVector = Icons.Rounded.ChevronRight,
-                contentDescription = null,
-                tint = textColor.copy(alpha = 0.5f)
-            )
-        }
-    }
-}

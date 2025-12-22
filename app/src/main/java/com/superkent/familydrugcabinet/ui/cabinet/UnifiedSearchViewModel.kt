@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.superkent.familydrugcabinet.data.local.AppDatabase
-import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
 import com.superkent.familydrugcabinet.data.local.entity.MedicineEntity
 import com.superkent.familydrugcabinet.data.repository.MedicineRepository
 import com.superkent.familydrugcabinet.data.repository.MedicineRepositoryImpl
@@ -31,7 +30,6 @@ data class UnifiedSearchUiState(
     val isLoading: Boolean = false,
     val searchQuery: String = "",
     val cabinetResults: List<CabinetMedicineResult> = emptyList(),
-    val monographResults: List<DrugMonographEntity> = emptyList(),
     val hasSearched: Boolean = false
 )
 
@@ -61,7 +59,6 @@ class UnifiedSearchViewModel(
                             it.copy(
                                 isLoading = false,
                                 cabinetResults = emptyList(),
-                                monographResults = emptyList(),
                                 hasSearched = false
                             )
                         }
@@ -81,13 +78,7 @@ class UnifiedSearchViewModel(
         // Search in cabinet medicines
         val cabinetFlow = repository.searchMedicines(query)
         
-        // Search in drug monographs
-        val monographFlow = repository.searchDrugMonographs(query)
-        
-        // Combine both flows
-        combine(cabinetFlow, monographFlow) { medicines, monographs ->
-            Pair(medicines, monographs)
-        }.collect { (medicines, monographs) ->
+        cabinetFlow.collect { medicines ->
             val cabinetResults = medicines.map { medicine ->
                 CabinetMedicineResult(
                     medicineId = medicine.id,
@@ -102,7 +93,6 @@ class UnifiedSearchViewModel(
                 it.copy(
                     isLoading = false,
                     cabinetResults = cabinetResults,
-                    monographResults = monographs,
                     hasSearched = true
                 )
             }

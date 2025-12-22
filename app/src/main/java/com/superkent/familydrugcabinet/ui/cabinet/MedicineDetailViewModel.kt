@@ -9,23 +9,13 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.superkent.familydrugcabinet.data.local.AppDatabase
 import com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine
-import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
-import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity
 import com.superkent.familydrugcabinet.data.local.entity.MedicineEntity
 import com.superkent.familydrugcabinet.data.local.entity.UsageActionType
 import com.superkent.familydrugcabinet.domain.repository.MedicineRepository
 import com.superkent.familydrugcabinet.data.repository.MedicineRepositoryImpl
-import com.superkent.familydrugcabinet.data.repository.SafetyRepositoryImpl
-import com.superkent.familydrugcabinet.data.repository.Mappers
-import com.superkent.familydrugcabinet.ui.model.UiSafetyWarning
-import com.superkent.familydrugcabinet.ui.model.UiDoseSafetyMessage
-import com.superkent.familydrugcabinet.ui.model.UiSafetyCheckResult
 import com.superkent.familydrugcabinet.ui.model.UiMappers
 import com.superkent.familydrugcabinet.presentation.cabinet.ExpiryStatus
 import com.superkent.familydrugcabinet.ui.components.calculateExpiryStatus
-import com.superkent.familydrugcabinet.domain.usecase.CheckDoseSafetyUseCase
-import com.superkent.familydrugcabinet.domain.usecase.CheckAllergyWarningsUseCase
-import com.superkent.familydrugcabinet.domain.usecase.CheckInteractionsUseCase
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -58,22 +48,8 @@ data class MedicineDetailUiState(
     val cabinetName: String = "",
     val ownerName: String? = null,
     
-    // Drug monograph
-    val activeIngredient: String? = null,
-    val therapeuticClass: String? = null,
-    val indicationsSummary: String? = null,
-    val safetySummary: String? = null,
-    val commonSideEffects: String? = null,
-    val specialWarnings: String? = null,
-    
     // Safety warnings for family members
     val members: List<com.superkent.familydrugcabinet.data.local.entity.MemberEntity> = emptyList(),
-    val drugMonograph: DrugMonographEntity? = null,
-    val safetyWarnings: List<UiSafetyWarning> = emptyList(),
-    val hasHighSeverityWarning: Boolean = false,
-    
-    // Drug interactions
-    val drugInteractions: List<DrugInteractionEntity> = emptyList(),
 
     val notFound: Boolean = false
 )
@@ -83,9 +59,6 @@ data class MedicineDetailUiState(
  */
 class MedicineDetailViewModel(
     private val repository: MedicineRepository,
-    private val checkDoseSafetyUseCase: CheckDoseSafetyUseCase,
-    private val checkAllergyWarningsUseCase: CheckAllergyWarningsUseCase,
-    private val checkInteractionsUseCase: CheckInteractionsUseCase,
     private val savedStateHandle: SavedStateHandle,
     private val database: AppDatabase
 ) : ViewModel() {
@@ -112,9 +85,6 @@ class MedicineDetailViewModel(
                 
                 val item = items.first()
                 val medicine = database.medicineDao().getMedicine(item.inventory.medicineId).firstOrNull()
-                val monograph = medicine?.monographId?.let { 
-                    database.drugMonographDao().getMonograph(it).firstOrNull()
-                }
                 val group = medicine?.groupId?.let {
                     database.medicineGroupDao().getGroup(it).firstOrNull()
                 }
@@ -122,37 +92,6 @@ class MedicineDetailViewModel(
                 val expiryDate = item.inventory.expiryDate
                 val expiryStatus = calculateExpiryStatus(expiryDate)
                 
-                val allWarnings = mutableListOf<UiSafetyWarning>()
-                var ownerName: String? = null
-                
-                /* Hiding medical logic for rebranding
-                if (item.inventory.ownerMemberId != null) {
-                    // Check warnings for specific owner
-                    val owner = database.memberDao().getMember(item.inventory.ownerMemberId).firstOrNull()
-                    ownerName = owner?.name
-                    if (owner != null && medicine != null) {
-                        val domainMember = Mappers.toDomain(owner)
-                        val domainMonograph = monograph?.let { Mappers.toDomain(it) }
-                        
-                        val warnings = checkAllergyWarningsUseCase.execute(
-                                domainMember, domainMonograph, monograph?.activeIngredient
-                        )
-                        allWarnings.addAll(warnings.map { UiMappers.mapToUiWarning(it) })
-                    }
-                } else {
-                    // Check warnings for all family members
-                    val members = database.memberDao().getAllMembers().firstOrNull() ?: emptyList()
-                    val domainMonograph = monograph?.let { Mappers.toDomain(it) }
-                    
-                    for (member in members) {
-                        val domainMember = Mappers.toDomain(member)
-                        val warnings = checkAllergyWarningsUseCase.execute(
-                            domainMember, domainMonograph, monograph?.activeIngredient
-                        )
-                        allWarnings.addAll(warnings.map { UiMappers.mapToUiWarning(it) })
-                    }
-                }
-                */
 
                 // Determine members list for UI
                 val uiMembers = if (item.inventory.ownerMemberId != null) {
@@ -182,70 +121,11 @@ class MedicineDetailViewModel(
                         expiryDisplay = expiryDate?.format(dateFormatter) ?: "-",
                         expiryStatus = expiryStatus,
                         locationNote = item.inventory.locationNote,
-                        ownerName = ownerName,
-                        activeIngredient = monograph?.activeIngredient,
-                        therapeuticClass = monograph?.therapeuticClass,
-                        indicationsSummary = monograph?.indicationsSummary,
-                        safetySummary = monograph?.safetySummary,
-                        commonSideEffects = monograph?.commonSideEffects,
-                        specialWarnings = monograph?.specialWarnings,
-                        safetyWarnings = allWarnings.distinctBy { "${it.messageResId}:${it.messageArgs}" },
-                        hasHighSeverityWarning = allWarnings.any { it.severity == com.superkent.familydrugcabinet.core.WarningSeverity.HIGH },
-                        members = uiMembers,
-                        drugMonograph = monograph,
-                        drugInteractions = emptyList() // Will be updated asynchronously if needed
+                        ownerName = null, // Generic member name logic removed or simplified
+                        members = uiMembers
                     )
                 }
 
-                /* Hiding drug interaction checks for rebranding
-                // Check for drug interactions if active ingredient exists
-                monograph?.activeIngredient?.let { currentIngredient ->
-                    launch {
-                        try {
-                            val allItems = database.inventoryDao().getAllInventoryWithMedicine().first()
-                            val otherIngredients = allItems
-                                .filter { it.inventory.medicineId != item.inventory.medicineId }
-                                .mapNotNull { it.activeIngredient }
-                                .distinct()
-                            
-                            if (otherIngredients.isNotEmpty()) {
-                                // Use KMP UseCase for Interactions
-                                val allIngredientsToCheck = (otherIngredients + currentIngredient).distinct()
-                                
-                                val interactions = checkInteractionsUseCase.execute(allIngredientsToCheck)
-                                
-                                // Filter for interactions involving CURRENT medicine
-                                val relevantInteractions = interactions.filter { 
-                                    it.drugA.equals(currentIngredient, ignoreCase = true) || 
-                                    it.drugB.equals(currentIngredient, ignoreCase = true)
-                                }
-                                
-                                val entityInteractions = relevantInteractions.map { domain ->
-                                    val severityEntity = when(domain.severity) {
-                                        com.superkent.familydrugcabinet.domain.model.InteractionSeverity.HIGH -> com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity.HIGH
-                                        com.superkent.familydrugcabinet.domain.model.InteractionSeverity.MODERATE -> com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity.MODERATE
-                                        com.superkent.familydrugcabinet.domain.model.InteractionSeverity.LOW -> com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity.LOW
-                                    }
-                                    
-                                    DrugInteractionEntity(
-                                        drugA = domain.drugA,
-                                        drugB = domain.drugB,
-                                        description = domain.description,
-                                        severity = severityEntity,
-                                        recommendation = domain.recommendation
-                                    )
-                                }
-                                
-                                if (entityInteractions.isNotEmpty()) {
-                                    _uiState.update { it.copy(drugInteractions = entityInteractions) }
-                                }
-                            }
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    }
-                }
-                */
             }
         }
     }
@@ -369,21 +249,9 @@ class MedicineDetailViewModel(
                         inventoryDao = database.inventoryDao()
                     )
                     
-                    val safetyRepository = SafetyRepositoryImpl(
-                         database.drugInteractionDao(), 
-                         database.drugMonographDao(),
-                         database.essentialMedicineRuleDao()
-                    )
-                    
-                    val interactionUseCase = CheckInteractionsUseCase(safetyRepository)
-                    val doseSafetyUseCase = CheckDoseSafetyUseCase()
-                    val allergyUseCase = CheckAllergyWarningsUseCase()
 
                     return MedicineDetailViewModel(
                         repository, 
-                        doseSafetyUseCase, 
-                        allergyUseCase, 
-                        interactionUseCase,
                         savedStateHandle, 
                         database
                     ) as T

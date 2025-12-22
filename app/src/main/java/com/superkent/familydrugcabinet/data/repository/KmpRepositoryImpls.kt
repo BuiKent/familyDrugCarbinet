@@ -25,9 +25,8 @@ import com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine as D
 import com.superkent.familydrugcabinet.data.local.entity.MemberEntity as DbMemberEntity
 import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity as DbCabinetEntity
 import com.superkent.familydrugcabinet.data.local.entity.InventoryItemEntity as DbInventoryEntity
-import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity as DbDrugInteractionEntity
-import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity as DbDrugMonographEntity
-import com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity as DbInteractionSeverity
+import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity as DbCabinetEntity
+import com.superkent.familydrugcabinet.data.local.entity.InventoryItemEntity as DbInventoryEntity
 
 object Mappers {
     fun toDomain(entity: DbMemberEntity): Member {
@@ -37,12 +36,8 @@ object Mappers {
             yearOfBirth = entity.yearOfBirth,
             weightKg = entity.weightKg,
             notes = entity.notes,
-            hasLiverIssue = entity.hasLiverIssue,
-            hasKidneyIssue = entity.hasKidneyIssue,
-            allergies = entity.allergies,
-            chronicConditions = entity.chronicConditions,
-            isPregnant = entity.isPregnant,
-            isBreastfeeding = entity.isBreastfeeding
+            weightKg = entity.weightKg,
+            notes = entity.notes
         )
     }
 
@@ -89,42 +84,6 @@ object Mappers {
         )
     }
     
-    fun toDomain(entity: DbDrugInteractionEntity): DrugInteraction {
-        val domainSeverity = when(entity.severity) {
-            DbInteractionSeverity.HIGH -> InteractionSeverity.HIGH
-            DbInteractionSeverity.MODERATE -> InteractionSeverity.MODERATE
-            DbInteractionSeverity.LOW -> InteractionSeverity.LOW
-        }
-        
-        return DrugInteraction(
-            id = entity.id,
-            drugA = entity.drugA,
-            drugB = entity.drugB,
-            severity = domainSeverity,
-            description = entity.description,
-            recommendation = entity.recommendation,
-            source = entity.source
-        )
-    }
-
-    fun toDomain(entity: DbDrugMonographEntity): DrugMonograph {
-        return DrugMonograph(
-            id = entity.id,
-            activeIngredient = entity.activeIngredient,
-            therapeuticClass = entity.therapeuticClass,
-            indicationsSummary = entity.indicationsSummary,
-            safetySummary = entity.safetySummary,
-            commonSideEffects = entity.commonSideEffects,
-            specialWarnings = entity.specialWarnings,
-            tags = entity.tags,
-            maxSingleDoseMg = entity.maxSingleDoseMg,
-            maxDailyDoseMg = entity.maxDailyDoseMg,
-            minIntervalHours = entity.minIntervalHours,
-            childMaxMgPerKg = entity.childMaxMgPerKg,
-            childMaxDailyMgPerKg = entity.childMaxDailyMgPerKg,
-            elderlyMaxDailyMg = entity.elderlyMaxDailyMg
-        )
-    }
     
     fun toDomain(entity: com.superkent.familydrugcabinet.data.local.entity.UsageLogEntity): UsageLog {
          return UsageLog(
@@ -139,16 +98,6 @@ object Mappers {
         )
     }
     
-    fun toDomain(entity: com.superkent.familydrugcabinet.data.local.entity.EssentialMedicineRuleEntity): EssentialMedicineRule {
-        return EssentialMedicineRule(
-            ruleId = entity.ruleId,
-            targetCondition = entity.targetCondition,
-            recommendedIngredients = entity.recommendedIngredients,
-            priority = entity.priority,
-            reason = entity.reason,
-            categoryHint = entity.categoryHint
-        )
-    }
 }
 
 // Extensions for Date Conversion
@@ -167,7 +116,6 @@ class AndroidMedicineRepository(
     private val medicineDao: MedicineDao,
     private val cabinetDao: CabinetDao,
     private val groupSummaryDao: GroupSummaryDao,
-    private val drugMonographDao: DrugMonographDao,
     private val inventoryDao: InventoryDao
 ) : MedicineRepository {
     override fun getAllMedicines(): Flow<List<InventoryWithMedicine>> {
@@ -190,20 +138,6 @@ class AndroidMedicineRepository(
         }
     }
 
-    override fun getDrugMonograph(activeIngredient: String): Flow<DrugMonograph?> {
-       return drugMonographDao.searchMonographs(activeIngredient).map { list ->
-           val entity = list.firstOrNull { it.activeIngredient.equals(activeIngredient, ignoreCase = true) }
-           entity?.let { Mappers.toDomain(it) }
-       }
-    }
-
-    override fun getDrugMonographById(id: Long): Flow<DrugMonograph?> {
-        return drugMonographDao.getMonograph(id).map { it?.let { Mappers.toDomain(it) } }
-    }
-
-    override suspend fun searchMonographs(query: String): List<DrugMonograph> {
-         return drugMonographDao.searchMonographs(query).first().map { Mappers.toDomain(it) }
-    }
 }
 
 class AndroidInventoryRepository(
@@ -267,12 +201,8 @@ class AndroidMemberRepository(
             yearOfBirth = member.yearOfBirth,
             weightKg = member.weightKg,
             notes = member.notes,
-            hasLiverIssue = member.hasLiverIssue,
-            hasKidneyIssue = member.hasKidneyIssue,
-            allergies = member.allergies,
-            chronicConditions = member.chronicConditions,
-            isPregnant = member.isPregnant,
-            isBreastfeeding = member.isBreastfeeding
+            weightKg = member.weightKg,
+            notes = member.notes
         )
         return memberDao.upsert(entity)
     }
@@ -284,12 +214,8 @@ class AndroidMemberRepository(
             yearOfBirth = member.yearOfBirth,
             weightKg = member.weightKg,
             notes = member.notes,
-            hasLiverIssue = member.hasLiverIssue,
-            hasKidneyIssue = member.hasKidneyIssue,
-            allergies = member.allergies,
-            chronicConditions = member.chronicConditions,
-            isPregnant = member.isPregnant,
-            isBreastfeeding = member.isBreastfeeding
+            weightKg = member.weightKg,
+            notes = member.notes
         )
         memberDao.delete(entity)
     }

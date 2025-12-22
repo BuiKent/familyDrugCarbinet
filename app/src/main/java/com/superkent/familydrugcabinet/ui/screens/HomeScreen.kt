@@ -45,7 +45,6 @@ fun HomeScreen(
     onAlertClick: () -> Unit = {},
     onAddMedicineClick: () -> Unit = {},
     onCabinetScanClick: () -> Unit = {},
-    onHealthTwinClick: () -> Unit = {},
     onMedicineClick: (Long) -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -112,18 +111,6 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         horizontalAlignment = Alignment.End
                     ) {
-                        /* Hiding medical feature for rebranding
-                        // Health Twin (Smart Check)
-                        SmallFloatingActionButton(
-                            onClick = {
-                                expanded = false
-                                onHealthTwinClick()
-                            },
-                            containerColor = MaterialTheme.colorScheme.tertiary
-                        ) {
-                            Icon(Icons.Rounded.Favorite, contentDescription = stringResource(R.string.home_fab_health_twin))
-                        }
-                        */
 
                         // Scan cabinet option
                         SmallFloatingActionButton(
@@ -433,7 +420,7 @@ private fun EmptyStateCard(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
-                imageVector = Icons.Rounded.MedicalServices,
+                imageVector = Icons.Rounded.Inventory2,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
                 modifier = Modifier.size(64.dp)
@@ -453,7 +440,7 @@ private fun EmptyStateCard(
             
             GlassButton(
                 onClick = onAddClick,
-                text = stringResource(R.string.home_add_first_medicine),
+                text = stringResource(R.string.home_add_first_item),
                 icon = Icons.Rounded.Add
             )
         }

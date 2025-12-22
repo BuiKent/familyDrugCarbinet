@@ -13,19 +13,14 @@ import com.superkent.familydrugcabinet.data.local.entity.*
         CabinetEntity::class,
         MemberEntity::class,
         MedicineGroupEntity::class,
-        DrugMonographEntity::class,
         MedicineEntity::class,
         InventoryItemEntity::class,
         UsageLogEntity::class,
         MedicationScheduleEntity::class,
         EmergencyKitEntity::class,
-        KitItemEntity::class,
-        DrugInteractionEntity::class,
-        EssentialMedicineRuleEntity::class,
-        MedicineNameEntity::class,
-        ParsedDrugEntity::class
+        KitItemEntity::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -34,17 +29,11 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun cabinetDao(): CabinetDao
     abstract fun memberDao(): MemberDao
     abstract fun medicineGroupDao(): MedicineGroupDao
-    abstract fun drugMonographDao(): DrugMonographDao
     abstract fun medicineDao(): MedicineDao
     abstract fun inventoryDao(): InventoryDao
     abstract fun usageLogDao(): UsageLogDao
-    abstract fun groupSummaryDao(): GroupSummaryDao
     abstract fun medicationScheduleDao(): MedicationScheduleDao
     abstract fun emergencyKitDao(): EmergencyKitDao
-    abstract fun drugInteractionDao(): DrugInteractionDao
-    abstract fun essentialMedicineRuleDao(): EssentialMedicineRuleDao
-    abstract fun medicineNameDao(): MedicineNameDao
-    abstract fun parsedDrugDao(): ParsedDrugDao
 
     companion object {
         @Volatile
