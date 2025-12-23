@@ -81,8 +81,8 @@ class MemberManagementViewModel(
                 allergies = member.allergies ?: "",
                 conditions = member.chronicConditions ?: "",
                 notes = member.notes ?: "",
-                isPregnant = member.isPregnant,
-                isBreastfeeding = member.isBreastfeeding,
+                isPregnant = member.isPregnant ?: false,
+                isBreastfeeding = member.isBreastfeeding ?: false,
                 nameErrorResId = null
             )
         }

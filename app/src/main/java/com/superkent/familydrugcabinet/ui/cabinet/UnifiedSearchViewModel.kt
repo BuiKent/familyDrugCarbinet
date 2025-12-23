@@ -18,7 +18,6 @@ import kotlinx.coroutines.launch
 data class CabinetMedicineResult(
     val medicineId: Long,
     val name: String,
-    val activeIngredient: String?,
     val groupName: String,
     val form: String
 )
@@ -83,7 +82,6 @@ class UnifiedSearchViewModel(
                 CabinetMedicineResult(
                     medicineId = medicine.id,
                     name = medicine.name,
-                    activeIngredient = null, // MedicineEntity doesn't have this field
                     groupName = medicine.groupId,
                     form = medicine.form
                 )
@@ -116,7 +114,6 @@ class UnifiedSearchViewModel(
                         cabinetDao = database.cabinetDao(),
                         memberDao = database.memberDao(),
                         medicineGroupDao = database.medicineGroupDao(),
-                        drugMonographDao = database.drugMonographDao(),
                         medicineDao = database.medicineDao(),
                         inventoryDao = database.inventoryDao(),
                         usageLogDao = database.usageLogDao(),

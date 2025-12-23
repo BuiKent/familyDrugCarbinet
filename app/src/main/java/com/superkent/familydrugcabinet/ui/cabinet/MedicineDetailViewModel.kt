@@ -8,12 +8,9 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.superkent.familydrugcabinet.data.local.AppDatabase
-import com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine
-import com.superkent.familydrugcabinet.data.local.entity.MedicineEntity
 import com.superkent.familydrugcabinet.data.local.entity.UsageActionType
 import com.superkent.familydrugcabinet.domain.repository.MedicineRepository
 import com.superkent.familydrugcabinet.data.repository.MedicineRepositoryImpl
-import com.superkent.familydrugcabinet.ui.model.UiMappers
 import com.superkent.familydrugcabinet.presentation.cabinet.ExpiryStatus
 import com.superkent.familydrugcabinet.ui.components.calculateExpiryStatus
 import kotlinx.coroutines.flow.*
@@ -34,9 +31,6 @@ data class MedicineDetailUiState(
     val strength: String? = null,
     val groupLabel: String = "",
     val groupColorKey: String = "teal",
-    val isPrescription: Boolean = false,
-    val isForChildren: Boolean = false,
-    val notes: String? = null,
     
     // Inventory info
     val quantity: Float = 0f,
@@ -47,10 +41,8 @@ data class MedicineDetailUiState(
     val locationNote: String? = null,
     val cabinetName: String = "",
     val ownerName: String? = null,
-    
-    // Safety warnings for family members
+    val notes: String? = null,
     val members: List<com.superkent.familydrugcabinet.data.local.entity.MemberEntity> = emptyList(),
-
     val notFound: Boolean = false
 )
 
@@ -112,60 +104,19 @@ class MedicineDetailViewModel(
                         strength = item.strength,
                         groupLabel = group?.label ?: item.groupLabel ?: "",
                         groupColorKey = group?.colorKey ?: item.colorKey ?: "teal",
-                        isPrescription = medicine?.isPrescription ?: false,
-                        isForChildren = medicine?.isForChildren ?: false,
-                        notes = medicine?.notes,
                         quantity = item.inventory.quantity,
                         unit = item.inventory.unit,
                         expiryDate = expiryDate,
                         expiryDisplay = expiryDate?.format(dateFormatter) ?: "-",
                         expiryStatus = expiryStatus,
                         locationNote = item.inventory.locationNote,
-                        ownerName = null, // Generic member name logic removed or simplified
+                        notes = medicine?.notes,
+                        ownerName = null,
                         members = uiMembers
                     )
                 }
-
             }
         }
-    }
-
-    suspend fun checkDoseSafety(memberId: Long?, amount: Float): UiSafetyCheckResult {
-        /* Hiding dose safety logic for rebranding
-        val member = memberId?.let { id -> uiState.value.members.find { it.id == id } }
-        val monograph = uiState.value.drugMonograph?.let { 
-             Mappers.toDomain(it)
-        }
-        
-        val domainMember = member?.let { Mappers.toDomain(it) }
-
-        val logs = if (memberId != null) {
-            val since = java.time.LocalDateTime.now().minusHours(24).toString()
-            val entityLogs = database.usageLogDao().getMemberLogsForMedicine(
-                medicineId = uiState.value.realMedicineId,
-                memberId = memberId,
-                since = since
-            )
-            // Map Entity Logs to Domain Logs
-            entityLogs.map { Mappers.toDomain(it) }
-        } else {
-            emptyList()
-        }
-        
-        val result = checkDoseSafetyUseCase.execute(
-            member = domainMember,
-            monograph = monograph,
-            proposedDoseMg = amount,
-            recentLogs = logs
-        )
-        // Map to UI Result
-        return UiSafetyCheckResult(
-            isAllowed = result.isAllowed,
-            warnings = result.warnings.map { UiMappers.mapToUiDoseMessage(it, false) },
-            errors = result.errors.map { UiMappers.mapToUiDoseMessage(it, true) }
-        )
-        */
-        return UiSafetyCheckResult(isAllowed = true, warnings = emptyList(), errors = emptyList())
     }
 
     fun logUsageDose(amount: Float, memberId: Long?, notes: String? = null) {
@@ -173,20 +124,6 @@ class MedicineDetailViewModel(
             val realMedicineId = uiState.value.realMedicineId
             if (realMedicineId == 0L) return@launch
 
-            // Usage Log is handled via generic repository in original code, but we didn't inject generic repository for logUsage properly in previous logic?
-            // Actually `repository` is instance of `MedicineRepositoryImpl` which is OLD Android repo passed in.
-            // Oh, the Factory instantiates `MedicineRepositoryImpl`.
-            // Wait, `MedicineRepositoryImpl` was the OLD name or New KMP name?
-            // In Android it's `MedicineRepositoryImpl` (Old) OR I renamed it?
-            // I created `KmpRepositoryImpls.kt` with `AndroidMedicineRepository` implementing `MedicineRepository` interface.
-            // The `repository` param in VM constructor is `MedicineRepository` interface.
-            // But `logUsage` is NOT on `MedicineRepository` interface! It is on `UsageLogRepository`.
-            // The old VM probably accessed Dao directly or had `logUsage` on `MedicineRepositoryImpl`.
-            // The `MedicineRepositoryImpl` in `data/repository` DOES NOT HAVE `logUsage` in the INTERFACE.
-            
-            // Fix: Use DAO or inject UsageLogRepository.
-            // Simplest: Use DAO directly as I have `database`.
-            
             val log = com.superkent.familydrugcabinet.data.local.entity.UsageLogEntity(
                 medicineId = realMedicineId,
                 memberId = memberId,
@@ -239,17 +176,13 @@ class MedicineDetailViewModel(
                     val savedStateHandle = extras.createSavedStateHandle()
                     val database = AppDatabase.getInstance(context)
                     
-                    // We need to provide "MedicineRepository" interface. 
-                    // `AndroidMedicineRepository` implements it.
                     val repository = com.superkent.familydrugcabinet.data.repository.AndroidMedicineRepository(
                         medicineDao = database.medicineDao(),
                         cabinetDao = database.cabinetDao(),
                         groupSummaryDao = database.groupSummaryDao(),
-                        drugMonographDao = database.drugMonographDao(),
                         inventoryDao = database.inventoryDao()
                     )
                     
-
                     return MedicineDetailViewModel(
                         repository, 
                         savedStateHandle, 

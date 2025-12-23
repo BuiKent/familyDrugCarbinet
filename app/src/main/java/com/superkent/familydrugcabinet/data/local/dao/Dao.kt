@@ -225,6 +225,37 @@ data class InventoryWithMedicine(
     val colorKey: String?
 )
 
+// ============ GROUP SUMMARY DAO ============
+
+@Dao
+interface GroupSummaryDao {
+    @Query("""
+        SELECT mg.id, mg.label, mg.iconKey, mg.colorKey,
+               COUNT(DISTINCT i.id) as totalCount,
+               SUM(CASE WHEN i.expiryDate IS NOT NULL AND i.expiryDate < :today THEN 1 ELSE 0 END) as expiredCount,
+               SUM(CASE WHEN i.expiryDate IS NOT NULL AND i.expiryDate >= :today AND i.expiryDate < :soonDate THEN 1 ELSE 0 END) as expiringSoonCount
+        FROM medicine_groups mg
+        LEFT JOIN medicines m ON m.groupId = mg.id
+        LEFT JOIN inventory_items i ON i.medicineId = m.id
+        GROUP BY mg.id
+        ORDER BY mg.label
+    """)
+    fun getGroupSummaries(today: LocalDate, soonDate: LocalDate): Flow<List<GroupSummary>>
+}
+
+/**
+ * Summary data for a medicine group
+ */
+data class GroupSummary(
+    val id: String,
+    val label: String,
+    val iconKey: String,
+    val colorKey: String,
+    val totalCount: Int,
+    val expiredCount: Int,
+    val expiringSoonCount: Int
+)
+
 // ============ USAGE LOG DAO ============
 
 @Dao

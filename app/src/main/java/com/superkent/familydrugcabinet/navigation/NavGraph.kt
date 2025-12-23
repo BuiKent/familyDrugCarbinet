@@ -129,9 +129,6 @@ fun NavGraph(
                 },
                 onAddMedicineClick = {
                     navController.navigate("add_medicine")
-                },
-                onCabinetScanClick = {
-                    navController.navigate(Screen.CabinetScan.route)
                 }
             )
         }
@@ -189,9 +186,6 @@ fun NavGraph(
                 onBackClick = { navController.popBackStack() },
                 onMedicineClick = { medicineId ->
                     navController.navigate("medicine_detail/$medicineId")
-                },
-                onMonographClick = { monographId ->
-                    // Removed for rebranding
                 }
             )
         }
@@ -231,26 +225,6 @@ fun NavGraph(
             )
         }
         
-        
-        // Schedule Screen
-        composable(Screen.Schedule.route) {
-            ScheduleScreen(
-                onAddScheduleClick = {
-                    navController.navigate(Screen.AddSchedule.route)
-                },
-                onScheduleClick = { /* Schedule detail - future enhancement */ }
-            )
-        }
-        
-        // Add Schedule Screen
-        composable(Screen.AddSchedule.route) {
-            AddScheduleScreen(
-                onBackClick = { navController.popBackStack() },
-                onSuccess = {
-                    navController.popBackStack()
-                }
-            )
-        }
         
         // History Screen
         composable(Screen.History.route) {

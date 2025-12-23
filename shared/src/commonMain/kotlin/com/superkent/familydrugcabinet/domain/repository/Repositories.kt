@@ -12,11 +12,8 @@ interface MemberRepository {
 
 interface MedicineRepository {
     fun getAllMedicines(): Flow<List<InventoryWithMedicine>>
-    fun getAllCabinets(): Flow<List<CabinetEntity>> // Added
-    fun getGroupSummaries(): Flow<List<GroupSummary>> // Added
-    fun getDrugMonograph(activeIngredient: String): Flow<DrugMonograph?>
-    fun getDrugMonographById(id: Long): Flow<DrugMonograph?>
-    suspend fun searchMonographs(query: String): List<DrugMonograph>
+    fun getAllCabinets(): Flow<List<CabinetEntity>>
+    fun getGroupSummaries(): Flow<List<GroupSummary>>
 }
 
 interface InventoryRepository {
@@ -25,10 +22,6 @@ interface InventoryRepository {
     suspend fun updateQuantity(id: Long, newQuantity: Float)
 }
 
-interface SafetyRepository {
-    fun getAllRules(): Flow<List<EssentialMedicineRule>>
-    fun getInteractionsFor(ingredients: List<String>): Flow<List<DrugInteraction>>
-}
 
 interface UsageLogRepository {
     fun getLogsForMember(memberId: Long): Flow<List<UsageLog>>

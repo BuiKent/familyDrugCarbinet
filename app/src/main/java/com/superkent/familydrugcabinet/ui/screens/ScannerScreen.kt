@@ -41,7 +41,7 @@ import java.util.concurrent.Executors
 /**
  * Data class for scanned medicine info
  */
-data class ScannedMedicineInfo(
+data class ScannedItemInfo(
     val name: String? = null,
     val strength: String? = null,
     val form: String? = null,
@@ -57,11 +57,11 @@ enum class FlashMode {
 }
 
 /**
- * Prescription scan mode
+ * Scan mode
  */
-enum class PrescriptionScanMode {
-    PRESCRIPTION, // For prescription papers (default)
-    LABEL         // For medicine label/box (beta)
+enum class InventoryScanMode {
+    LIST,         // For list papers (default)
+    LABEL         // For item label/box (beta)
 }
 
 /**
@@ -71,19 +71,19 @@ enum class PrescriptionScanMode {
 @Composable
 fun ScannerScreen(
     onBackClick: () -> Unit,
-    onScanComplete: (ScannedMedicineInfo) -> Unit
+    onScanComplete: (ScannedItemInfo) -> Unit
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val isDarkTheme = isSystemInDarkTheme()
     
-    // Scanner mode: Prescription or Label
-    var prescriptionMode by remember { mutableStateOf(PrescriptionScanMode.PRESCRIPTION) }
+    // Scanner mode: List or Label
+    var inventoryMode by remember { mutableStateOf(InventoryScanMode.LIST) }
     var scanMode by remember { mutableStateOf(ScanMode.OCR) }
     var flashMode by remember { mutableStateOf(FlashMode.OFF) }
     
     // Scanned data
-    var scannedInfo by remember { mutableStateOf<ScannedMedicineInfo?>(null) }
+    var scannedInfo by remember { mutableStateOf<ScannedItemInfo?>(null) }
     var isScanning by remember { mutableStateOf(true) }
     
     // Multi-page support (Phase 9.3)
@@ -121,7 +121,7 @@ fun ScannerScreen(
         TopAppBar(
             title = {
                 Text(
-                    text = if (prescriptionMode == PrescriptionScanMode.PRESCRIPTION)
+                    text = if (inventoryMode == InventoryScanMode.LIST)
                         stringResource(R.string.scanner_title_prescription)
                     else stringResource(R.string.scanner_title),
                     style = MaterialTheme.typography.titleLarge,
@@ -220,7 +220,7 @@ fun ScannerScreen(
                     onBarcodeScanned = { barcode ->
                         if (isScanning) {
                             isScanning = false
-                            scannedInfo = ScannedMedicineInfo(barcode = barcode)
+                            scannedInfo = ScannedItemInfo(barcode = barcode)
                         }
                     },
                     onTextScanned = { text ->
@@ -244,9 +244,9 @@ fun ScannerScreen(
                             .background(Color.Black.copy(alpha = 0.4f))
                     )
                     
-                    // Scanning frame - vertical orientation for prescriptions (A5 ratio ~1:1.414)
+                    // Scanning frame - vertical orientation for lists (A5 ratio ~1:1.414)
                     val frameWidth = 300.dp
-                    val frameHeight = if (prescriptionMode == PrescriptionScanMode.PRESCRIPTION) 420.dp else 200.dp
+                    val frameHeight = if (inventoryMode == InventoryScanMode.LIST) 420.dp else 200.dp
                     
                     Box(
                         modifier = Modifier
@@ -286,14 +286,14 @@ fun ScannerScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Mode toggle - Prescription vs Label
+                // Mode toggle - List vs Label
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     FilterChip(
-                        selected = prescriptionMode == PrescriptionScanMode.PRESCRIPTION,
+                        selected = inventoryMode == InventoryScanMode.LIST,
                         onClick = { 
-                            prescriptionMode = PrescriptionScanMode.PRESCRIPTION
+                            inventoryMode = InventoryScanMode.LIST
                             scanMode = ScanMode.OCR
                             isScanning = true
                             scannedInfo = null
@@ -301,9 +301,9 @@ fun ScannerScreen(
                         label = { Text(stringResource(R.string.scanner_mode_prescription)) }
                     )
                     FilterChip(
-                        selected = prescriptionMode == PrescriptionScanMode.LABEL,
+                        selected = inventoryMode == InventoryScanMode.LABEL,
                         onClick = { 
-                            prescriptionMode = PrescriptionScanMode.LABEL
+                            inventoryMode = InventoryScanMode.LABEL
                             scanMode = ScanMode.OCR
                             isScanning = true
                             scannedInfo = null
@@ -563,7 +563,7 @@ private fun CameraPreview(
  * Parse OCR text to extract medicine info
  * Enhanced parsing with noise filtering and improved regex patterns
  */
-private fun parseOcrText(text: String): ScannedMedicineInfo {
+private fun parseOcrText(text: String): ScannedItemInfo {
     val lines = text.lines().filter { it.isNotBlank() }
     
     // Common noise patterns to filter out (manufacturer names, instructions, etc.)
@@ -627,7 +627,7 @@ private fun parseOcrText(text: String): ScannedMedicineInfo {
     val expiryPattern = Regex("(\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{1,2}[/.-]\\d{2,4})")
     val expiryMatch = expiryPattern.find(text)?.value
     
-    return ScannedMedicineInfo(
+    return ScannedItemInfo(
         name = name?.trim()?.take(100), // Limit name length
         strength = strength?.uppercase()?.replace(" ", ""),
         form = formKey

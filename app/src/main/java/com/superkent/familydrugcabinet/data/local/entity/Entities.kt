@@ -79,7 +79,14 @@ data class MemberEntity(
     val name: String,
     val yearOfBirth: Int? = null,
     val weightKg: Float? = null,
-    val notes: String? = null
+    val notes: String? = null,
+    // Optional member attributes for UI (not used for medical logic)
+    val hasLiverIssue: Boolean? = null,
+    val hasKidneyIssue: Boolean? = null,
+    val allergies: String? = null,
+    val chronicConditions: String? = null,
+    val isPregnant: Boolean? = null,
+    val isBreastfeeding: Boolean? = null
 )
 
 // ============ GROUP ============

@@ -37,7 +37,6 @@ data class MedicineGroupUi(
 data class SearchResult(
     val inventoryId: Long,
     val name: String,
-    val activeIngredient: String?,
     val groupName: String,
     val quantity: Float,
     val unit: String

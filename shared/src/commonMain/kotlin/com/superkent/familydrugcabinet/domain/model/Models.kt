@@ -11,6 +11,7 @@ data class Member(
     val yearOfBirth: Int? = null,
     val weightKg: Float? = null,
     val notes: String? = null,
+    // Optional member attributes for UI (not used for medical logic)
     val hasLiverIssue: Boolean = false,
     val hasKidneyIssue: Boolean = false,
     val allergies: String? = null,
@@ -20,59 +21,15 @@ data class Member(
 )
 
 @Serializable
-data class DrugMonograph(
-    val id: Long = 0,
-    val activeIngredient: String,
-    val therapeuticClass: String,
-    val indicationsSummary: String,
-    val safetySummary: String,
-    val commonSideEffects: String?,
-    val specialWarnings: String?,
-    val tags: String? = null,
-    val maxSingleDoseMg: Float? = null,
-    val maxDailyDoseMg: Float? = null,
-    val minIntervalHours: Float? = null,
-    val childMaxMgPerKg: Float? = null,
-    val childMaxDailyMgPerKg: Float? = null,
-    val elderlyMaxDailyMg: Float? = null
-)
-
-@Serializable
 data class UsageLog(
     val id: Long = 0,
     val medicineId: Long,
     val memberId: Long?,
-    val actionType: String, // String instead of Enum for simpler serialization across boundaries
+    val actionType: String,
     val amount: Float?,
     val unit: String?,
     val at: LocalDateTime,
     val notes: String? = null
-)
-
-@Serializable
-data class DrugInteraction(
-    val id: Long = 0,
-    val drugA: String,
-    val drugB: String,
-    val severity: InteractionSeverity,
-    val description: String,
-    val recommendation: String,
-    val source: String = "DrugBank/FDA"
-)
-
-@Serializable
-enum class InteractionSeverity {
-    HIGH, MODERATE, LOW
-}
-
-@Serializable
-data class EssentialMedicineRule(
-    val ruleId: String,
-    val targetCondition: String,
-    val recommendedIngredients: String,
-    val priority: String,
-    val reason: String,
-    val categoryHint: String? = null
 )
 
 @Serializable
@@ -95,8 +52,7 @@ data class InventoryWithMedicine(
     val form: String,
     val strength: String?,
     val groupLabel: String?,
-    val colorKey: String?,
-    val activeIngredient: String?
+    val colorKey: String?
 )
 
 @Serializable
@@ -206,7 +162,6 @@ data class ParsedDrug(
     val id: Long = 0,
     val originalName: String,
     val normalizedName: String,
-    val activeIngredient: String? = null,
     val manufacturer: String? = null,
     val strength: String? = null,
     val formKey: String? = null,

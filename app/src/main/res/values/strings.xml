@@ -119,8 +119,8 @@
     
     <!-- Compatibility Notes -->
     <string name="drug_interaction_warning">Compatibility Note</string>
-    <string name="interaction_high">High alert - Review carefully</string>
-    <string name="interaction_moderate">Moderate - Monitor</string>
+    <string name="interaction_high">Note - Review carefully</string>
+    <string name="interaction_moderate">Note - Monitor</string>
     <string name="interaction_low">Minor note</string>
     
     <!-- HomeScreen -->
@@ -142,6 +142,7 @@
     <string name="home_empty_cabinet">Your cabinet is empty.\nStart by adding your first item!</string>
     <string name="home_empty_filter">No matching item groups found.</string>
     <string name="home_add_first_medicine">Add first item</string>
+    <string name="home_add_first_item">Add first item</string>
     
     <!-- MedicineDetailScreen -->
     <string name="detail_back">Back</string>
@@ -159,10 +160,10 @@
     <string name="detail_notes">Notes</string>
     <string name="detail_quantity">Quantity</string>
     <string name="detail_expiry_date">Expiry date</string>
-    <string name="detail_active_ingredient">Active ingredient</string>
-    <string name="detail_therapeutic_class">Therapeutic class</string>
-    <string name="detail_indications">Indications</string>
-    <string name="detail_side_effects">Side effects</string>
+    <string name="detail_active_ingredient">Main component</string>
+    <string name="detail_therapeutic_class">Category</string>
+    <string name="detail_indications">Usage</string>
+    <string name="detail_side_effects">Other notes</string>
     <string name="detail_tag_prescription">Reminder</string>
     <string name="detail_tag_children">Children</string>
     
@@ -210,6 +211,7 @@
     <string name="add_prescription">Enable reminders</string>
     <string name="add_for_children">For family use</string>
     <string name="add_notes">Notes</string>
+    <string name="add_notes_label">Notes</string>
     <string name="add_cabinet_label">Cabinet *</string>
     <string name="add_quantity_label">Quantity *</string>
     <string name="add_unit_label">Unit</string>
@@ -635,18 +637,18 @@
     <!-- Safety Messages -->
     <string name="dose_no_monograph">No usage information for this item</string>
     <string name="dose_refer_packaging">Please refer to usage instructions on packaging</string>
-    <string name="dose_exceeds_single">Exceeds recommended usage of %1$smg</string>
-    <string name="dose_exceeds_single_detail">Proposed: %1$smg. Typical: %2$smg</string>
-    <string name="dose_exceeds_daily">24h total will exceed %1$smg</string>
-    <string name="dose_exceeds_daily_detail">Already used: %1$smg. Adding: %2$smg. Typical: %3$smg</string>
-    <string name="dose_interval_short">Used %1$sh%2$sm ago</string>
-    <string name="dose_interval_wait">Wait %1$sh%2$sm more (min interval: %3$sh)</string>
-    <string name="dose_missing_weight">No weight info for %1$s</string>
-    <string name="dose_update_weight">Please update weight in member profile for accurate info</string>
-    <string name="dose_exceeds_child">Usage %1$smg exceeds %2$smg for %3$skg profile</string>
-    <string name="dose_child_limit_detail">Typical for profile: %1$smg/kg × %2$skg = %3$smg</string>
-    <string name="dose_elderly_lower">Seniors should use lower amount</string>
-    <string name="dose_elderly_max">Typical max for seniors: %1$smg/day</string>
+    <string name="dose_exceeds_single">Exceeds recommended usage</string>
+    <string name="dose_exceeds_single_detail">Proposed amount exceeds typical usage</string>
+    <string name="dose_exceeds_daily">Total will exceed typical daily limit</string>
+    <string name="dose_exceeds_daily_detail">Total usage for today reaches limit</string>
+    <string name="dose_interval_short">Used recently</string>
+    <string name="dose_interval_wait">Wait a bit longer before next use</string>
+    <string name="dose_missing_weight">No info for %1$s</string>
+    <string name="dose_update_weight">Please update profile for more info</string>
+    <string name="dose_exceeds_child">Usage exceeds typical amount for this profile</string>
+    <string name="dose_child_limit_detail">Proposed amount exceeds typical limit</string>
+    <string name="dose_elderly_lower">Seniors should use cautious amount</string>
+    <string name="dose_elderly_max">Typical max for seniors reached</string>
     
     <!-- Accessibility Content Descriptions -->
     <string name="cd_search">Search</string>

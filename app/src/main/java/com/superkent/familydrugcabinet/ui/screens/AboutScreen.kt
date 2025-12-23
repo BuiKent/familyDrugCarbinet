@@ -81,7 +81,7 @@ fun AboutScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MedicalServices,
+                        imageVector = Icons.Default.Inventory2,
                         contentDescription = null,
                         modifier = Modifier.size(80.dp),
                         tint = ElectricCyan
@@ -193,7 +193,7 @@ fun AboutScreen(
                         description = stringResource(R.string.about_feature_reference_desc)
                     )
                     FeatureRow(
-                        icon = Icons.Default.LocalHospital,
+                        icon = Icons.Default.Category,
                         title = stringResource(R.string.about_feature_kit),
                         description = stringResource(R.string.about_feature_kit_desc)
                     )

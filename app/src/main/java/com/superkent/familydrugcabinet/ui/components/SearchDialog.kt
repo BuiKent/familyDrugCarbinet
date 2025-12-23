@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -228,7 +229,7 @@ private fun SearchResultItem(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Icon(
-                imageVector = Icons.Default.Medication,
+                imageVector = Icons.Rounded.Inventory2,
                 contentDescription = null,
                 tint = ElectricCyan,
                 modifier = Modifier.size(32.dp)
@@ -241,13 +242,6 @@ private fun SearchResultItem(
                     fontWeight = FontWeight.Medium,
                     color = textColor
                 )
-                result.activeIngredient?.let { activeIngredient ->
-                    Text(
-                        text = activeIngredient,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = subTextColor
-                    )
-                }
                 Text(
                     text = "${result.groupName} • ${result.quantity.toInt()} ${result.unit}",
                     style = MaterialTheme.typography.bodySmall,

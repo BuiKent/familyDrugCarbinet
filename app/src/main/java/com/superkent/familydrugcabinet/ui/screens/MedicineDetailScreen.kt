@@ -131,8 +131,6 @@ fun MedicineDetailScreen(
                         strength = uiState.strength,
                         groupLabel = uiState.groupLabel,
                         groupColor = groupColor,
-                        isPrescription = uiState.isPrescription,
-                        isForChildren = uiState.isForChildren,
                         isDarkTheme = isDarkTheme
                     )
                     
@@ -258,8 +256,6 @@ private fun MedicineHeader(
     strength: String?,
     groupLabel: String,
     groupColor: Color,
-    isPrescription: Boolean,
-    isForChildren: Boolean,
     isDarkTheme: Boolean
 ) {
     Column(
@@ -320,12 +316,6 @@ private fun MedicineHeader(
         ) {
             TagChip(text = form, color = groupColor)
             strength?.let { TagChip(text = it, color = groupColor) }
-            if (isPrescription) {
-                TagChip(text = stringResource(R.string.detail_tag_prescription), color = Color(0xFFEF4444))
-            }
-            if (isForChildren) {
-                TagChip(text = stringResource(R.string.detail_tag_children), color = Color(0xFF06B6D4))
-            }
         }
         
         Spacer(modifier = Modifier.height(4.dp))
@@ -563,40 +553,6 @@ private fun TakeDoseDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
                 
-                // Safety Warnings
-                AnimatedVisibility(visible = safetyResult != null) {
-                    safetyResult?.let { result ->
-                        Column(modifier = Modifier.padding(top = 8.dp)) {
-                            // Errors
-                            result.errors.forEach { error ->
-                                val errorText = if (error.messageArgs.isEmpty()) {
-                                    stringResource(error.messageResId)
-                                } else {
-                                    stringResource(error.messageResId, *error.messageArgs.toTypedArray())
-                                }
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Rounded.Cancel, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(errorText, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                                }
-                            }
-                            // Warnings
-                            result.warnings.forEach { warning ->
-                                val warningText = if (warning.messageArgs.isEmpty()) {
-                                    stringResource(warning.messageResId)
-                                } else {
-                                    stringResource(warning.messageResId, *warning.messageArgs.toTypedArray())
-                                }
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Rounded.Warning, null, tint = Color(0xFFF59E0B), modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(warningText, color = Color(0xFFF59E0B), style = MaterialTheme.typography.bodySmall)
-                                }
-                            }
-                        }
-                    }
-                }
-                
                 Spacer(modifier = Modifier.height(12.dp))
                 OutlinedTextField(
                     value = notes,
@@ -609,17 +565,15 @@ private fun TakeDoseDialog(
             }
         },
         confirmButton = {
-            val hasErrors = safetyResult?.errors?.isNotEmpty() == true
             Button(
                 onClick = {
                     val qty = amountStr.toFloatOrNull() ?: 0f
                     if (qty > 0 && qty <= currentQuantity) {
                         onConfirm(qty, selectedMemberId, notes.ifBlank { null })
                     }
-                },
-                enabled = !hasErrors // Block if dangerous
+                }
             ) {
-                Text(if (hasErrors) stringResource(R.string.dialog_unsafe) else stringResource(R.string.dialog_confirm))
+                Text(stringResource(R.string.dialog_confirm))
             }
         },
         dismissButton = {

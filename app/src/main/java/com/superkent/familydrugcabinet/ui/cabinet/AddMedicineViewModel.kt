@@ -41,8 +41,6 @@ data class AddMedicineUiState(
     val brandName: String = "",
     val form: String = "Viên nén",
     val strength: String = "",
-    val isPrescription: Boolean = false,
-    val isForChildren: Boolean = false,
     val notes: String = "",
     
     // Step 4: Inventory Info
@@ -159,14 +157,6 @@ class AddMedicineViewModel(
         _uiState.update { it.copy(strength = strength) }
     }
 
-    fun updateIsPrescription(isPrescription: Boolean) {
-        _uiState.update { it.copy(isPrescription = isPrescription) }
-    }
-
-    fun updateIsForChildren(isForChildren: Boolean) {
-        _uiState.update { it.copy(isForChildren = isForChildren) }
-    }
-
     fun updateNotes(notes: String) {
         _uiState.update { it.copy(notes = notes) }
     }
@@ -210,9 +200,6 @@ class AddMedicineViewModel(
                     form = state.form,
                     strength = state.strength.ifBlank { null },
                     groupId = state.selectedGroup!!.id,
-                    monographId = null,
-                    isPrescription = state.isPrescription,
-                    isForChildren = state.isForChildren,
                     notes = state.notes.ifBlank { null }
                 )
                 
@@ -263,7 +250,6 @@ class AddMedicineViewModel(
                         cabinetDao = database.cabinetDao(),
                         memberDao = database.memberDao(),
                         medicineGroupDao = database.medicineGroupDao(),
-                        drugMonographDao = database.drugMonographDao(),
                         medicineDao = database.medicineDao(),
                         inventoryDao = database.inventoryDao(),
                         usageLogDao = database.usageLogDao(),

@@ -175,7 +175,6 @@ class HistoryViewModel(
                         cabinetDao = database.cabinetDao(),
                         memberDao = database.memberDao(),
                         medicineGroupDao = database.medicineGroupDao(),
-                        drugMonographDao = database.drugMonographDao(),
                         medicineDao = database.medicineDao(),
                         inventoryDao = database.inventoryDao(),
                         usageLogDao = database.usageLogDao(),

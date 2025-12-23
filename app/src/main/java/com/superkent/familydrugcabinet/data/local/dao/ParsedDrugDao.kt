@@ -14,7 +14,7 @@ interface ParsedDrugDao {
     @Query("SELECT * FROM parsed_drugs ORDER BY scanCount DESC, lastSeenAt DESC")
     fun getAllParsedDrugs(): Flow<List<ParsedDrugEntity>>
     
-    @Query("SELECT * FROM parsed_drugs WHERE normalizedName LIKE '%' || :query || '%' OR activeIngredient LIKE '%' || :query || '%' ORDER BY scanCount DESC LIMIT 20")
+    @Query("SELECT * FROM parsed_drugs WHERE normalizedName LIKE '%' || :query || '%' ORDER BY scanCount DESC LIMIT 20")
     suspend fun searchByName(query: String): List<ParsedDrugEntity>
     
     @Query("SELECT * FROM parsed_drugs WHERE normalizedName = :normalizedName LIMIT 1")

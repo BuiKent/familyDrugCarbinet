@@ -81,18 +81,6 @@ val bottomNavItems = listOf(
         unselectedIcon = Icons.Outlined.Home
     ),
     BottomNavItem(
-        screen = Screen.Schedule,
-        labelResId = R.string.nav_schedule,
-        selectedIcon = Icons.Filled.Alarm,
-        unselectedIcon = Icons.Outlined.Alarm
-    ),
-    BottomNavItem(
-        screen = Screen.Scanner,
-        labelResId = R.string.nav_scan,
-        selectedIcon = Icons.Filled.CameraAlt,
-        unselectedIcon = Icons.Outlined.CameraAlt
-    ),
-    BottomNavItem(
         screen = Screen.History,
         labelResId = R.string.nav_history,
         selectedIcon = Icons.Filled.History,

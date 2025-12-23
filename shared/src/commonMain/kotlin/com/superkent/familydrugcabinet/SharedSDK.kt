@@ -14,17 +14,10 @@ class SharedSDK(
     val memberRepository: MemberRepository,
     val medicineRepository: MedicineRepository,
     val inventoryRepository: InventoryRepository,
-    val safetyRepository: SafetyRepository,
     val usageLogRepository: UsageLogRepository,
-    val settingsRepository: SettingsRepository // Added
+    val settingsRepository: SettingsRepository
 ) {
     private val scope = CoroutineScope(Dispatchers.Main)
-
-    // UseCases - ready to be consumed by ViewModels (Android) or Views (iOS)
-    val checkDoseSafety = CheckDoseSafetyUseCase()
-    val checkAllergyWarnings = CheckAllergyWarningsUseCase()
-    val analyzeHealthTwin = AnalyzeHealthTwinUseCase()
-    val checkInteractions = CheckInteractionsUseCase(safetyRepository)
     
     // ViewModels - lazy to prevent recreation on each access
     val cabinetViewModel: SharedCabinetViewModel by lazy {

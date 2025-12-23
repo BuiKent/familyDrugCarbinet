@@ -4,7 +4,6 @@ import com.superkent.familydrugcabinet.data.local.dao.*
 import com.superkent.familydrugcabinet.domain.model.*
 import com.superkent.familydrugcabinet.domain.repository.InventoryRepository
 import com.superkent.familydrugcabinet.domain.repository.MedicineRepository
-import com.superkent.familydrugcabinet.domain.repository.SafetyRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flowOf
@@ -25,8 +24,6 @@ import com.superkent.familydrugcabinet.data.local.dao.InventoryWithMedicine as D
 import com.superkent.familydrugcabinet.data.local.entity.MemberEntity as DbMemberEntity
 import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity as DbCabinetEntity
 import com.superkent.familydrugcabinet.data.local.entity.InventoryItemEntity as DbInventoryEntity
-import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity as DbCabinetEntity
-import com.superkent.familydrugcabinet.data.local.entity.InventoryItemEntity as DbInventoryEntity
 
 object Mappers {
     fun toDomain(entity: DbMemberEntity): Member {
@@ -36,8 +33,12 @@ object Mappers {
             yearOfBirth = entity.yearOfBirth,
             weightKg = entity.weightKg,
             notes = entity.notes,
-            weightKg = entity.weightKg,
-            notes = entity.notes
+            hasLiverIssue = entity.hasLiverIssue ?: false,
+            hasKidneyIssue = entity.hasKidneyIssue ?: false,
+            allergies = entity.allergies,
+            chronicConditions = entity.chronicConditions,
+            isPregnant = entity.isPregnant ?: false,
+            isBreastfeeding = entity.isBreastfeeding ?: false
         )
     }
 
@@ -79,8 +80,7 @@ object Mappers {
             form = dto.form,
             strength = dto.strength,
             groupLabel = dto.groupLabel,
-            colorKey = dto.colorKey,
-            activeIngredient = dto.activeIngredient
+            colorKey = dto.colorKey
         )
     }
     
@@ -162,25 +162,6 @@ class AndroidInventoryRepository(
     }
 }
 
-class SafetyRepositoryImpl(
-    private val drugInteractionDao: DrugInteractionDao,
-    private val drugMonographDao: DrugMonographDao,
-    private val essentialMedicineRuleDao: EssentialMedicineRuleDao
-) : SafetyRepository {
-    override fun getAllRules(): Flow<List<EssentialMedicineRule>> {
-        return essentialMedicineRuleDao.getAllRules().map { list ->
-            list.map { Mappers.toDomain(it) }
-        }
-    }
-
-    override fun getInteractionsFor(ingredients: List<String>): Flow<List<DrugInteraction>> {
-        if (ingredients.isEmpty()) return flowOf(emptyList())
-        return drugInteractionDao.getInteractionsForMultiple(ingredients).map { list ->
-            list.map { Mappers.toDomain(it) }
-        }
-    }
-}
-
 class AndroidMemberRepository(
     private val memberDao: MemberDao
 ) : com.superkent.familydrugcabinet.domain.repository.MemberRepository {
@@ -201,8 +182,12 @@ class AndroidMemberRepository(
             yearOfBirth = member.yearOfBirth,
             weightKg = member.weightKg,
             notes = member.notes,
-            weightKg = member.weightKg,
-            notes = member.notes
+            hasLiverIssue = member.hasLiverIssue,
+            hasKidneyIssue = member.hasKidneyIssue,
+            allergies = member.allergies,
+            chronicConditions = member.chronicConditions,
+            isPregnant = member.isPregnant,
+            isBreastfeeding = member.isBreastfeeding
         )
         return memberDao.upsert(entity)
     }
@@ -214,8 +199,12 @@ class AndroidMemberRepository(
             yearOfBirth = member.yearOfBirth,
             weightKg = member.weightKg,
             notes = member.notes,
-            weightKg = member.weightKg,
-            notes = member.notes
+            hasLiverIssue = member.hasLiverIssue,
+            hasKidneyIssue = member.hasKidneyIssue,
+            allergies = member.allergies,
+            chronicConditions = member.chronicConditions,
+            isPregnant = member.isPregnant,
+            isBreastfeeding = member.isBreastfeeding
         )
         memberDao.delete(entity)
     }
@@ -514,7 +503,6 @@ class AndroidParsedDrugRepository(
             id = drug.id,
             originalName = drug.originalName,
             normalizedName = drug.normalizedName,
-            activeIngredient = drug.activeIngredient,
             manufacturer = drug.manufacturer,
             strength = drug.strength,
             formKey = drug.formKey,
@@ -542,7 +530,6 @@ class AndroidParsedDrugRepository(
             id = entity.id,
             originalName = entity.originalName,
             normalizedName = entity.normalizedName,
-            activeIngredient = entity.activeIngredient,
             manufacturer = entity.manufacturer,
             strength = entity.strength,
             formKey = entity.formKey,

@@ -16,7 +16,6 @@ import java.time.LocalDateTime
     tableName = "parsed_drugs",
     indices = [
         Index("normalizedName"),
-        Index("activeIngredient"),
         Index("manufacturer")
     ]
 )
@@ -30,8 +29,6 @@ data class ParsedDrugEntity(
     // Normalized name for matching (lowercase, trimmed)
     val normalizedName: String,
     
-    // Detected active ingredient (if matched)
-    val activeIngredient: String? = null,
     
     // Detected manufacturer
     val manufacturer: String? = null,
@@ -75,7 +72,6 @@ data class ParsedDrugEntity(
             return ParsedDrugEntity(
                 originalName = med.name,
                 normalizedName = med.name.lowercase().trim(),
-                activeIngredient = med.activeIngredient,
                 strength = med.strength,
                 formKey = med.form,
                 confidenceScore = med.confidence,

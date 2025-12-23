@@ -7,9 +7,6 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.entity.CabinetEntity
-import com.superkent.familydrugcabinet.data.local.entity.DrugInteractionEntity
-import com.superkent.familydrugcabinet.data.local.entity.DrugMonographEntity
-import com.superkent.familydrugcabinet.data.local.entity.EssentialMedicineRuleEntity
 import com.superkent.familydrugcabinet.data.local.entity.MedicineGroupEntity
 import com.superkent.familydrugcabinet.data.local.entity.MedicineNameEntity
 import kotlinx.coroutines.Dispatchers
@@ -35,9 +32,6 @@ class DatabaseSeeder(
             val existingGroups = database.medicineGroupDao().getAllGroups().firstOrNull()
             if (!existingGroups.isNullOrEmpty()) {
                 Log.d(tag, "Database already seeded, skipping")
-                // Still check if drug interactions need seeding (added in update)
-                seedDrugInteractionsIfEmpty()
-                seedEssentialMedicineRulesIfEmpty()
                 return@withContext
             }
 
@@ -46,17 +40,8 @@ class DatabaseSeeder(
             // Seed medicine groups
             seedMedicineGroups()
             
-            // Seed drug monographs
-            seedDrugMonographs()
-            
             // Seed default cabinet
             seedDefaultCabinet()
-            
-            // Seed drug interactions
-            seedDrugInteractions()
-            
-            // Seed essential medicine rules (Health Twin)
-            seedEssentialMedicineRules()
             
             // Seed medicine names for OCR matching
             seedMedicineNames()
@@ -83,49 +68,6 @@ class DatabaseSeeder(
         }
     }
 
-    private suspend fun seedDrugMonographs() {
-        try {
-            val json = context.assets.open("seed/drug_monographs.json")
-                .bufferedReader()
-                .use { it.readText() }
-
-            val type = object : TypeToken<List<DrugMonographEntity>>() {}.type
-            val monographs: List<DrugMonographEntity> = gson.fromJson(json, type)
-            
-            database.drugMonographDao().upsertAll(monographs)
-            Log.d(tag, "Seeded ${monographs.size} drug monographs")
-        } catch (e: Exception) {
-            Log.e(tag, "Error seeding drug monographs", e)
-        }
-    }
-    
-    private suspend fun seedDrugInteractions() {
-        try {
-            val json = context.assets.open("seed/drug_interactions.json")
-                .bufferedReader()
-                .use { it.readText() }
-
-            val type = object : TypeToken<List<DrugInteractionEntity>>() {}.type
-            val interactions: List<DrugInteractionEntity> = gson.fromJson(json, type)
-            
-            database.drugInteractionDao().upsertAll(interactions)
-            Log.d(tag, "Seeded ${interactions.size} drug interactions")
-        } catch (e: Exception) {
-            Log.e(tag, "Error seeding drug interactions", e)
-        }
-    }
-    
-    private suspend fun seedDrugInteractionsIfEmpty() {
-        try {
-            val count = database.drugInteractionDao().getCount()
-            if (count == 0) {
-                seedDrugInteractions()
-            }
-        } catch (e: Exception) {
-            Log.e(tag, "Error checking drug interactions", e)
-        }
-    }
-
     private suspend fun seedDefaultCabinet() {
         try {
             val defaultCabinet = CabinetEntity(
@@ -140,67 +82,10 @@ class DatabaseSeeder(
             Log.d(tag, "Error seeding default cabinet", e)
         }
     }
-    
-    private suspend fun seedEssentialMedicineRules() {
-        try {
-            val json = context.assets.open("seed/essential_medicine_rules.json")
-                .bufferedReader()
-                .use { it.readText() }
 
-            val type = object : TypeToken<List<EssentialMedicineRuleEntity>>() {}.type
-            val rules: List<EssentialMedicineRuleEntity> = gson.fromJson(json, type)
-            
-            database.essentialMedicineRuleDao().upsertAll(rules)
-            Log.d(tag, "Seeded ${rules.size} essential medicine rules")
-        } catch (e: Exception) {
-            Log.e(tag, "Error seeding essential medicine rules", e)
-        }
-    }
-    
-    private suspend fun seedEssentialMedicineRulesIfEmpty() {
-        try {
-            val count = database.essentialMedicineRuleDao().getCount()
-            if (count == 0) {
-                seedEssentialMedicineRules()
-            }
-        } catch (e: Exception) {
-            Log.e(tag, "Error checking essential medicine rules", e)
-        }
-    }
-    
     private suspend fun seedMedicineNames() {
-        try {
-            val count = database.medicineNameDao().count()
-            if (count > 0) {
-                Log.d(tag, "Medicine names already seeded ($count records)")
-                return
-            }
-            
-            val jsonString = context.assets.open("seed/medicine_names.json").bufferedReader().use { it.readText() }
-            val type = object : TypeToken<List<MedicineNameJson>>() {}.type
-            val items: List<MedicineNameJson> = gson.fromJson(jsonString, type)
-            
-            val entities = items.map { item ->
-                MedicineNameEntity(
-                    name = item.name,
-                    aliases = item.aliases.joinToString(","),
-                    category = item.category
-                )
-            }
-            
-            database.medicineNameDao().insertAll(entities)
-            Log.d(tag, "Seeded ${entities.size} medicine names")
-        } catch (e: Exception) {
-            Log.e(tag, "Error seeding medicine names", e)
-        }
+         // Placeholder for now as medical features are being removed
     }
-    
-    // Helper data class for JSON parsing
-    private data class MedicineNameJson(
-        val name: String,
-        val aliases: List<String>,
-        val category: String
-    )
 
     companion object {
         @Volatile

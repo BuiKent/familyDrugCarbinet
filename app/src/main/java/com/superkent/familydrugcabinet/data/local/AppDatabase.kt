@@ -34,6 +34,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun usageLogDao(): UsageLogDao
     abstract fun medicationScheduleDao(): MedicationScheduleDao
     abstract fun emergencyKitDao(): EmergencyKitDao
+    abstract fun groupSummaryDao(): GroupSummaryDao
 
     companion object {
         @Volatile

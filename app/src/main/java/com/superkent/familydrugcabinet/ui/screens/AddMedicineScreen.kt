@@ -57,49 +57,6 @@ fun AddMedicineScreen(
         }
     }
     
-    // Duplicate warning dialog
-    if (uiState.showDuplicateWarning) {
-        AlertDialog(
-            onDismissRequest = { viewModel.dismissDuplicateWarning() },
-            icon = {
-                Icon(
-                    imageVector = Icons.Rounded.Warning,
-                    contentDescription = null,
-                    tint = Color(0xFFF59E0B)
-                )
-            },
-            title = {
-                Text(stringResource(R.string.add_duplicate_title))
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.add_duplicate_message))
-                    uiState.duplicateMedicines.forEach { medicine ->
-                        Text(
-                            text = "• $medicine",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.add_duplicate_confirm_question),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.Gray
-                    )
-                }
-            },
-            confirmButton = {
-                Button(onClick = { viewModel.dismissDuplicateWarning() }) {
-                    Text(stringResource(R.string.add_duplicate_continue))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { viewModel.clearMonographSelection() }) {
-                    Text(stringResource(R.string.add_duplicate_choose_other))
-                }
-            }
-        )
-    }
     
     GlassScaffold(
         topBar = {
@@ -107,7 +64,6 @@ fun AddMedicineScreen(
                 title = {
                     val stepTitle = when (uiState.currentStep) {
                         AddMedicineStep.SELECT_GROUP -> stringResource(R.string.add_step_group)
-                        AddMedicineStep.SELECT_MONOGRAPH -> stringResource(R.string.add_step_monograph)
                         AddMedicineStep.MEDICINE_INFO -> stringResource(R.string.add_step_info)
                         AddMedicineStep.INVENTORY_INFO -> stringResource(R.string.add_step_inventory)
                     }
@@ -192,16 +148,6 @@ fun AddMedicineScreen(
                         groups = uiState.groups,
                         selectedGroup = uiState.selectedGroup,
                         onGroupSelect = { viewModel.selectGroup(it) },
-                        isDarkTheme = isDarkTheme
-                    )
-                    AddMedicineStep.SELECT_MONOGRAPH -> Step2SelectMonograph(
-                        monographs = uiState.monographs,
-                        selectedMonograph = uiState.selectedMonograph,
-                        isManualEntry = uiState.isManualEntry,
-                        searchQuery = uiState.monographSearchQuery,
-                        onSearchChange = { viewModel.updateMonographSearch(it) },
-                        onMonographSelect = { viewModel.selectMonograph(it) },
-                        onManualEntry = { viewModel.setManualEntry() },
                         isDarkTheme = isDarkTheme
                     )
                     AddMedicineStep.MEDICINE_INFO -> Step3MedicineInfo(
@@ -337,118 +283,6 @@ private fun Step1SelectGroup(
 }
 
 @Composable
-private fun Step2SelectMonograph(
-    monographs: List<DrugMonographEntity>,
-    selectedMonograph: DrugMonographEntity?,
-    isManualEntry: Boolean,
-    searchQuery: String,
-    onSearchChange: (String) -> Unit,
-    onMonographSelect: (DrugMonographEntity) -> Unit,
-    onManualEntry: () -> Unit,
-    isDarkTheme: Boolean
-) {
-    Column {
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = onSearchChange,
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.add_search_ingredient)) },
-            leadingIcon = { Icon(Icons.Rounded.Search, null) },
-            singleLine = true,
-            shape = RoundedCornerShape(12.dp)
-        )
-        
-        Spacer(modifier = Modifier.height(12.dp))
-        
-        // Manual entry option
-        BlurredGlassCard(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
-            borderColor = if (isManualEntry) MaterialTheme.colorScheme.primary else Color.Transparent,
-            onClick = onManualEntry
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Edit,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.width(12.dp))
-                Column {
-                    Text(
-                        text = stringResource(R.string.add_manual_entry),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Medium,
-                        color = if (isDarkTheme) Color.White else Color.Black
-                    )
-                    Text(
-                        text = stringResource(R.string.add_manual_entry_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (isDarkTheme) Color.White.copy(alpha = 0.6f)
-                               else Color.Black.copy(alpha = 0.5f)
-                    )
-                }
-                if (isManualEntry) {
-                    Spacer(modifier = Modifier.weight(1f))
-                    Icon(Icons.Rounded.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
-        
-        Spacer(modifier = Modifier.height(12.dp))
-        
-        // Monograph list
-        val filtered = monographs.filter {
-            searchQuery.isBlank() || 
-            it.activeIngredient.contains(searchQuery, ignoreCase = true)
-        }
-        
-        LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(filtered) { monograph ->
-                val isSelected = selectedMonograph?.id == monograph.id
-                
-                BlurredGlassCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    borderColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                    onClick = { onMonographSelect(monograph) }
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = monograph.activeIngredient,
-                                style = MaterialTheme.typography.titleSmall,
-                                color = if (isDarkTheme) Color.White else Color.Black
-                            )
-                            Text(
-                                text = monograph.therapeuticClass,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                        if (isSelected) {
-                            Icon(Icons.Rounded.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun Step3MedicineInfo(
     viewModel: AddMedicineViewModel,
     uiState: com.superkent.familydrugcabinet.ui.cabinet.AddMedicineUiState,
@@ -539,39 +373,10 @@ private fun Step3MedicineInfo(
             shape = RoundedCornerShape(12.dp)
         )
         
-        /* Hiding medical fields for rebranding
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable { viewModel.updateIsPrescription(!uiState.isPrescription) }
-            ) {
-                Checkbox(
-                    checked = uiState.isPrescription,
-                    onCheckedChange = { viewModel.updateIsPrescription(it) }
-                )
-                Text(stringResource(R.string.add_prescription), color = if (isDarkTheme) Color.White else Color.Black)
-            }
-            
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable { viewModel.updateIsForChildren(!uiState.isForChildren) }
-            ) {
-                Checkbox(
-                    checked = uiState.isForChildren,
-                    onCheckedChange = { viewModel.updateIsForChildren(it) }
-                )
-                Text(stringResource(R.string.add_for_children), color = if (isDarkTheme) Color.White else Color.Black)
-            }
-        }
-        */
-        
         OutlinedTextField(
             value = uiState.notes,
             onValueChange = { viewModel.updateNotes(it) },
-            label = { Text(stringResource(R.string.add_notes)) },
+            label = { Text(stringResource(R.string.add_notes_label)) },
             modifier = Modifier.fillMaxWidth(),
             minLines = 2,
             shape = RoundedCornerShape(12.dp)

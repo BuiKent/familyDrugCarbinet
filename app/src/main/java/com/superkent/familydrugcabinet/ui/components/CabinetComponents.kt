@@ -697,7 +697,6 @@ fun GlassCabinet(
 data class MedicineRowUi(
     val id: Long,
     val name: String,
-    val activeIngredient: String?,
     val expiryDisplay: String,
     val expiryStatus: ExpiryStatus,
     val quantityDisplay: String,
@@ -737,14 +736,6 @@ fun MedicineRowCard(
                         fontWeight = FontWeight.Medium,
                         color = if (isDarkTheme) Color.White else Color.Black
                     )
-                    medicine.activeIngredient?.let {
-                        Text(
-                            text = stringResource(R.string.cabinet_active_ingredient, it),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = if (isDarkTheme) Color.White.copy(alpha = 0.6f) 
-                                   else Color.Black.copy(alpha = 0.5f)
-                        )
-                    }
                 }
                 
                 Column(horizontalAlignment = Alignment.End) {

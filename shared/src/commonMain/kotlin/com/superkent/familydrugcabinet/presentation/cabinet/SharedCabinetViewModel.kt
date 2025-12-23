@@ -191,14 +191,12 @@ class SharedCabinetViewModel(
              coroutineScope.launch {
                  val allItems = inventoryRepository.getAllInventory().first() // or use cached
                  val filtered = allItems.filter { 
-                     it.medicineName.contains(query, ignoreCase = true) ||
-                     (it.activeIngredient?.contains(query, ignoreCase = true) == true)
+                     it.medicineName.contains(query, ignoreCase = true)
                  }
                  _searchResults.value = filtered.map { 
                      SearchResult(
                          inventoryId = it.inventory.id,
                          name = it.medicineName,
-                         activeIngredient = it.activeIngredient,
                          groupName = it.groupLabel ?: "",
                          quantity = it.inventory.quantity,
                          unit = it.inventory.unit

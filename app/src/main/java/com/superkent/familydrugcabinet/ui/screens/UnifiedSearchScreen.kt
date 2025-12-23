@@ -166,7 +166,7 @@ fun UnifiedSearchScreen(
                     
                     
                     // No results
-                    if (uiState.cabinetResults.isEmpty() && uiState.monographResults.isEmpty()) {
+                    if (uiState.cabinetResults.isEmpty()) {
                         item {
                             Box(
                                 modifier = Modifier

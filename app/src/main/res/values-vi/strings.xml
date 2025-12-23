@@ -8,7 +8,7 @@
     
     <!-- Bottom Navigation -->
     <string name="nav_home">Trang chủ</string>
-    <string name="nav_schedule">Lịch uống</string>
+    <string name="nav_schedule">Lịch dùng</string>
     <string name="nav_history">Lịch sử</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="nav_scan">Quét</string>
@@ -31,10 +31,10 @@
     <string name="onboarding_feature3_title">Chia sẻ ghi chú</string>
     <string name="onboarding_feature3_desc">Chia sẻ hướng dẫn sử dụng cho cả nhà</string>
     <string name="onboarding_notifications_title">Thông báo</string>
-    <string name="onboarding_notifications_desc">Bật thông báo để nhận nhắc nhở bổ sung thuốc và mẹo sức khoẻ. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
+    <string name="onboarding_notifications_desc">Bật thông báo để nhận nhắc nhở bổ sung và mẹo hay. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
     <string name="onboarding_notifications_default">Thông báo được bật sẵn trên phiên bản Android này.</string>
     <string name="onboarding_ready_title">Sẵn sàng bắt đầu?</string>
-    <string name="onboarding_ready_desc">Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!</string>
+    <string name="onboarding_ready_desc">Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ đồ ngay bây giờ!</string>
     
     <!-- Premium Screen -->
     <string name="premium_thank_you">Cảm ơn bạn!</string>
@@ -142,6 +142,7 @@
     <string name="home_empty_cabinet">Tủ đồ đang trống. Bắt đầu bằng việc thêm món đồ đầu tiên!</string>
     <string name="home_empty_filter">Không tìm thấy nhóm sản phẩm phù hợp.</string>
     <string name="home_add_first_medicine">Thêm sản phẩm đầu tiên</string>
+    <string name="home_add_first_item">Thêm sản phẩm đầu tiên</string>
     
     <!-- ItemDetailScreen -->
     <string name="detail_back">Quay lại</string>
@@ -162,7 +163,7 @@
     <string name="detail_active_ingredient">Thành phần chính</string>
     <string name="detail_therapeutic_class">Phân loại</string>
     <string name="detail_indications">Công dụng</string>
-    <string name="detail_side_effects">Lưu ý phụ</string>
+    <string name="detail_side_effects">Ghi chú kèm theo</string>
     <string name="detail_tag_prescription">Lời nhắc</string>
     <string name="detail_tag_children">Gia đình</string>
     
@@ -587,12 +588,12 @@
     <string name="kit_item_sleep">Sản phẩm hỗ trợ giấc ngủ</string>
     
     <!-- Safety Warnings (AllergyWarningHelper) -->
-    <string name="warning_allergy">⚠️ %1$s có thể dị ứng với %2$s</string>
-    <string name="warning_pregnancy">⚠️ Thuốc này cần thận trọng khi mang thai</string>
-    <string name="warning_breastfeeding">⚠️ Thuốc này cần thận trọng khi cho con bú</string>
-    <string name="warning_liver">⚠️ %1$s có vấn đề về gan - cần thận trọng</string>
-    <string name="warning_kidney">⚠️ %1$s có vấn đề về thận - cần thận trọng</string>
-    <string name="warning_chronic_condition">⚠️ Lưu ý: %1$s có bệnh nền \"%2$s\"</string>
+    <string name="warning_allergy">⚠️ %1$s có thể không hợp với %2$s</string>
+    <string name="warning_pregnancy">⚠️ Sản phẩm này cần thận trọng khi mang thai</string>
+    <string name="warning_breastfeeding">⚠️ Sản phẩm này cần thận trọng khi cho con bú</string>
+    <string name="warning_liver">⚠️ %1$s có tình trạng đặc biệt - cần thận trọng</string>
+    <string name="warning_kidney">⚠️ %1$s có tình trạng đặc biệt - cần thận trọng</string>
+    <string name="warning_chronic_condition">⚠️ Lưu ý: %1$s có tình trạng \"%2$s\"</string>
     
     <!-- Compatibility Severity -->
     <string name="severity_high">Cần lưu ý - Xem xét kỹ</string>
@@ -631,23 +632,23 @@
     
     <!-- Default Cabinet -->
     <string name="default_cabinet_name">Nhà chính</string>
-    <string name="default_cabinet_description">Tủ thuốc gia đình</string>
+    <string name="default_cabinet_description">Tủ đồ gia đình</string>
     
     <!-- Safety Messages -->
     <string name="dose_no_monograph">Không có thông tin lượng dùng cho sản phẩm này</string>
     <string name="dose_refer_packaging">Vui lòng tham khảo hướng dẫn sử dụng trên bao bì</string>
-    <string name="dose_exceeds_single">Vượt quá lượng dùng khuyến cáo %1$smg/lần</string>
-    <string name="dose_exceeds_single_detail">Đề xuất: %1$smg. Thông thường: %2$smg</string>
-    <string name="dose_exceeds_daily">Tổng lượng 24h sẽ vượt %1$smg</string>
-    <string name="dose_exceeds_daily_detail">Đã dùng: %1$smg. Đề xuất thêm: %2$smg. Thông thường: %3$smg</string>
-    <string name="dose_interval_short">Mới dùng cách đây %1$sh%2$sm</string>
-    <string name="dose_interval_wait">Nên đợi thêm %1$sh%2$sm nữa (khoảng cách tối thiểu: %3$sh)</string>
-    <string name="dose_missing_weight">Chưa có thông tin cân nặng của %1$s</string>
-    <string name="dose_update_weight">Vui lòng cập nhật cân nặng trong hồ sơ để có thông tin chính xác</string>
-    <string name="dose_exceeds_child">Lượng dùng %1$smg vượt quá %2$smg cho hồ sơ %3$skg</string>
-    <string name="dose_child_limit_detail">Thông thường cho hồ sơ: %1$smg/kg × %2$skg = %3$smg</string>
-    <string name="dose_elderly_lower">Người cao tuổi nên dùng lượng thấp hơn</string>
-    <string name="dose_elderly_max">Lượng dùng thông thường cho người cao tuổi: %1$smg/ngày</string>
+    <string name="dose_exceeds_single">Vượt quá lượng dùng khuyến cáo</string>
+    <string name="dose_exceeds_single_detail">Lượng dùng đề xuất vượt mức thông thường</string>
+    <string name="dose_exceeds_daily">Tổng lượng dùng trong ngày sẽ vượt mức thông thường</string>
+    <string name="dose_exceeds_daily_detail">Số lượng dùng cho hôm nay đã đạt giới hạn</string>
+    <string name="dose_interval_short">Mới dùng gần đây</string>
+    <string name="dose_interval_wait">Nên đợi thêm một chút trước lần dùng tới</string>
+    <string name="dose_missing_weight">Chưa có thông tin của %1$s</string>
+    <string name="dose_update_weight">Vui lòng cập nhật hồ sơ để có thông tin chính xác</string>
+    <string name="dose_exceeds_child">Lượng dùng vượt quá mức thông thường cho hồ sơ này</string>
+    <string name="dose_child_limit_detail">Lượng dùng đề xuất vượt giới hạn thông thường</string>
+    <string name="dose_elderly_lower">Người cao tuổi nên thận trọng với lượng dùng</string>
+    <string name="dose_elderly_max">Đã đạt mức dùng thông thường cho người cao tuổi</string>
     
     <!-- Accessibility Content Descriptions -->
     <string name="cd_search">Tìm kiếm</string>
