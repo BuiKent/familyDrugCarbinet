@@ -116,8 +116,8 @@
     <string name="monograph_safety">Safety Note</string>
     
     <!-- Legal URLs -->
-    <string name="privacy_policy_url">https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html</string>
-    <string name="terms_of_service_url">https://superkentbui-web.github.io/drugcarbinet_privacy/terms_of_use_en.html</string>
+    <string name="privacy_policy_url">https://superkentbui-web.github.io/tuthuocgiadinh/privacy_policy_en.html</string>
+    <string name="terms_of_service_url">https://superkentbui-web.github.io/tuthuocgiadinh/terms_of_use_en.html</string>
     
     <!-- Drug Interaction -->
     <string name="drug_interaction_warning">Cảnh báo tương tác thuốc</string>
