@@ -19,27 +19,30 @@
     <string name="history_title">Danh sách lịch sử</string>
     
     <!-- Onboarding Screen -->
-    <string name="onboarding_welcome">Chào mừng đến với\nTủ đồ gia đình</string>
+    <string name="onboarding_welcome">Chào mừng đến với\nTủ thuốc gia đình</string>
     <string name="onboarding_get_started">Bắt đầu</string>
-    <string name="onboarding_app_name">Tủ đồ gia đình</string>
-    <string name="onboarding_description">Sắp xếp các món đồ cho cả nhà, theo dõi tồn kho và lưu thông tin quan trọng ở một nơi.</string>
+    <string name="onboarding_app_name">Tủ thuốc gia đình</string>
+    <string name="onboarding_description">Sắp xếp thuốc cho cả nhà, theo dõi tồn kho và nhận nhắc nhở đúng giờ.</string>
     <string name="onboarding_features_title">Tính năng chính</string>
-    <string name="onboarding_feature1_title">Sắp xếp đồ dùng</string>
-    <string name="onboarding_feature1_desc">Phân loại các vật dụng, nhu yếu phẩm theo từng thành viên</string>
-    <string name="onboarding_feature2_title">Nhắc hết hàng</string>
-    <string name="onboarding_feature2_desc">Báo trước khi các món thiết yếu sắp hết</string>
-    <string name="onboarding_feature3_title">Chia sẻ ghi chú</string>
-    <string name="onboarding_feature3_desc">Chia sẻ hướng dẫn sử dụng cho cả nhà</string>
+    <string name="onboarding_feature1_title">Sắp xếp thuốc</string>
+    <string name="onboarding_feature1_desc">Phân loại thuốc và vật dụng y tế theo từng thành viên</string>
+    <string name="onboarding_feature2_title">Nhắc lịch uống</string>
+    <string name="onboarding_feature2_desc">Nhận thông báo nhắc nhở khi đến giờ uống thuốc</string>
+    <string name="onboarding_feature3_title">Chia sẻ an toàn</string>
+    <string name="onboarding_feature3_desc">Xem thông tin thuốc và chia sẻ ghi chú an toàn cho cả nhà</string>
     <string name="onboarding_notifications_title">Thông báo</string>
-    <string name="onboarding_notifications_desc">Bật thông báo để nhận nhắc nhở bổ sung và mẹo hay. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
+    <string name="onboarding_notifications_desc">Bật thông báo để nhận nhắc nhở uống thuốc và mẹo hay. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
     <string name="onboarding_notifications_default">Thông báo được bật sẵn trên phiên bản Android này.</string>
     <string name="onboarding_ready_title">Sẵn sàng bắt đầu?</string>
-    <string name="onboarding_ready_desc">Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ đồ ngay bây giờ!</string>
+    <string name="onboarding_ready_desc">Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!</string>
+    <string name="onboarding_agreement_full">Bằng cách tiếp tục, bạn đồng ý với %1$s và %2$s</string>
+    <string name="onboarding_privacy_policy">Chính sách bảo mật</string>
+    <string name="onboarding_terms_of_service">Điều khoản dịch vụ</string>
     
     <!-- Premium Screen -->
     <string name="premium_thank_you">Cảm ơn bạn!</string>
     <string name="premium_unlocked">Bạn đã mở khóa Premium trọn đời</string>
-    <string name="premium_enjoy">Tận hưởng Tủ đồ gia đình không quảng cáo với mọi tính năng cao cấp!</string>
+    <string name="premium_enjoy">Tận hưởng Tủ thuốc gia đình không quảng cáo với mọi tính năng cao cấp!</string>
     <string name="premium_unlock">Mở khóa Premium</string>
     <string name="premium_lifetime">Premium trọn đời</string>
     <string name="premium_one_time">Thanh toán một lần, dùng mãi</string>
@@ -99,13 +102,13 @@
     <string name="settings_terms_of_service_desc">Điều khoản và điều kiện</string>
     
     <!-- Footer -->
-    <string name="footer_copyright">© 2025 Tủ đồ gia đình</string>
+    <string name="footer_copyright">© 2025 Tủ thuốc gia đình</string>
     <string name="footer_rights">Bản quyền đã được bảo lưu.</string>
     <string name="footer_version">Phiên bản %1$s (%2$d)</string>
     
     <!-- Share Dialog -->
-    <string name="share_subject">Tủ đồ gia đình – Tiện ích cho cả nhà</string>
-    <string name="share_text">Xem thử Tủ đồ gia đình – Tiện ích cho cả nhà!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_subject">Tủ thuốc gia đình – Sức khỏe cho cả nhà</string>
+    <string name="share_text">Xem thử Tủ thuốc gia đình – Sức khỏe cho cả nhà!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_via">Chia sẻ qua</string>
     
     <!-- General Disclaimer -->
@@ -124,34 +127,34 @@
     <string name="interaction_low">Tương tác nhẹ</string>
     
     <!-- HomeScreen -->
-    <string name="home_title">Tủ đồ gia đình</string>
-    <string name="home_search">Tìm sản phẩm</string>
+    <string name="home_title">Tủ thuốc gia đình</string>
+    <string name="home_search">Tìm thuốc</string>
     <string name="home_alerts">Cảnh báo</string>
     <string name="home_fab_health_twin">Gợi ý thông minh</string>
-    <string name="home_fab_scan_cabinet">Quét đồ dùng</string>
+    <string name="home_fab_scan_cabinet">Quét tủ thuốc</string>
     <string name="home_fab_add_manual">Thêm thủ công</string>
     <string name="home_fab_close">Đóng</string>
-    <string name="home_fab_add_medicine">Thêm sản phẩm</string>
+    <string name="home_fab_add_medicine">Thêm thuốc</string>
     <string name="home_filter_all">Tất cả</string>
     <string name="home_filter_expiring_soon">⚠ Sắp hết hạn</string>
     <string name="home_filter_adults">Người lớn</string>
     <string name="home_filter_children">Trẻ em</string>
     <string name="home_filter_otc">OTC</string>
-    <string name="home_filter_prescription">Nhắc nhở</string>
+    <string name="home_filter_prescription">Đơn thuốc</string>
     <string name="home_cabinet_all">🏠 Tất cả tủ</string>
-    <string name="home_empty_cabinet">Tủ đồ đang trống. Bắt đầu bằng việc thêm món đồ đầu tiên!</string>
-    <string name="home_empty_filter">Không tìm thấy nhóm sản phẩm phù hợp.</string>
-    <string name="home_add_first_medicine">Thêm sản phẩm đầu tiên</string>
-    <string name="home_add_first_item">Thêm sản phẩm đầu tiên</string>
+    <string name="home_empty_cabinet">Tủ thuốc đang trống. Bắt đầu bằng việc thêm liều thuốc đầu tiên!</string>
+    <string name="home_empty_filter">Không tìm thấy nhóm thuốc phù hợp.</string>
+    <string name="home_add_first_medicine">Thêm thuốc đầu tiên</string>
+    <string name="home_add_first_item">Thêm thuốc đầu tiên</string>
     
     <!-- ItemDetailScreen -->
     <string name="detail_back">Quay lại</string>
     <string name="detail_edit">Chỉnh sửa</string>
-    <string name="detail_not_found">Không tìm thấy sản phẩm</string>
-    <string name="detail_inventory">Tồn kho</string>
-    <string name="detail_take_dose">Sử dụng</string>
+    <string name="detail_not_found">Không tìm thấy thuốc</string>
+    <string name="detail_inventory">Tủ thuốc</string>
+    <string name="detail_take_dose">Uống thuốc</string>
     <string name="detail_add_stock">Thêm</string>
-    <string name="detail_drug_info">Thông tin sản phẩm</string>
+    <string name="detail_drug_info">Thông tin thuốc</string>
     <string name="detail_view_monograph">Xem chi tiết cẩm nang</string>
     <string name="detail_family_warnings">Ghi chú cho gia đình</string>
     <string name="detail_drug_interactions">Ghi chú tương thích</string>
@@ -186,54 +189,54 @@
     <string name="dialog_add_confirm">Thêm</string>
     
     <!-- AddItemScreen -->
-    <string name="add_step_group">Chọn nhóm sản phẩm</string>
+    <string name="add_step_group">Chọn nhóm thuốc</string>
     <string name="add_step_monograph">Chọn thành phần chính</string>
-    <string name="add_step_info">Thông tin sản phẩm</string>
-    <string name="add_step_inventory">Thông tin tồn kho</string>
+    <string name="add_step_info">Thông tin thuốc</string>
+    <string name="add_step_inventory">Thông tin tủ thuốc</string>
     <string name="add_back">Quay lại</string>
-    <string name="add_scan">Quét mã/tên sản phẩm</string>
+    <string name="add_scan">Quét mã/tên thuốc</string>
     <string name="add_step_indicator">Bước %1$d/4</string>
-    <string name="add_save">Lưu sản phẩm</string>
+    <string name="add_save">Lưu thuốc</string>
     <string name="add_continue">Tiếp tục</string>
-    <string name="add_duplicate_title">Sản phẩm cùng thành phần đã có</string>
-    <string name="add_duplicate_message">Trong tủ đồ đã có sản phẩm cùng thành phần:</string>
-    <string name="add_duplicate_confirm_question">Bạn vẫn muốn tiếp tục thêm sản phẩm này?</string>
-    <string name="add_duplicate_continue">Tiếp tục thêm</string>
-    <string name="add_duplicate_choose_other">Chọn sản phẩm khác</string>
+    <string name="add_duplicate_title">Thuốc cùng thành phần đã có</string>
+    <string name="add_duplicate_message">Trong tủ thuốc đã có thuốc cùng thành phần:</string>
+    <string name="add_duplicate_confirm_question">Bạn vẫn muốn tiếp tục thêm thuốc này?</string>
+    <string name="add_duplicate_continue">Tiếp tục thêm thuốc</string>
+    <string name="add_duplicate_choose_other">Chọn thuốc khác</string>
     <string name="add_search_ingredient">Tìm thành phần…</string>
     <string name="add_manual_entry">Nhập thủ công</string>
     <string name="add_manual_entry_desc">Không chọn từ cẩm nang</string>
-    <string name="add_scan_box">📷 Quét hộp sản phẩm</string>
-    <string name="add_name_label">Tên sản phẩm *</string>
-    <string name="add_brand_label">Nhãn hiệu</string>
-    <string name="add_form_label">Dạng sản phẩm *</string>
-    <string name="add_strength_label">Thông số (vd: 500mg)</string>
+    <string name="add_scan_box">📷 Quét hộp thuốc</string>
+    <string name="add_name_label">Tên thuốc *</string>
+    <string name="add_brand_label">Nhãn hiệu (VD: Hapacol, Panadol...)</string>
+    <string name="add_form_label">Dạng thuốc *</string>
+    <string name="add_strength_label">Hàm lượng (vd: 500mg)</string>
     <string name="add_prescription">Bật lời nhắc</string>
     <string name="add_for_children">Cho cả nhà</string>
     <string name="add_notes">Ghi chú</string>
-    <string name="add_cabinet_label">Tủ đồ *</string>
+    <string name="add_cabinet_label">Tủ thuốc *</string>
     <string name="add_quantity_label">Số lượng *</string>
     <string name="add_unit_label">Đơn vị</string>
     <string name="add_expiry_label">Hạn kiểm tra</string>
     <string name="add_select_date">Chọn ngày</string>
     <string name="add_location_label">Vị trí (vd: Ngăn trên, Hộc trái)</string>
-    <string name="add_owner_label">Sản phẩm của ai? (không bắt buộc)</string>
+    <string name="add_owner_label">Thuốc của ai? (không bắt buộc)</string>
     <string name="add_owner_family">Cả nhà</string>
     <string name="dialog_ok">OK</string>
     
     <!-- EditMedicineScreen -->
-    <string name="edit_title">Chỉnh sửa sản phẩm</string>
+    <string name="edit_title">Chỉnh sửa thuốc</string>
     <string name="edit_back">Quay lại</string>
     <string name="edit_delete">Xóa</string>
-    <string name="edit_not_found">Không tìm thấy sản phẩm</string>
-    <string name="edit_medicine_name">Tên sản phẩm</string>
+    <string name="edit_not_found">Không tìm thấy thuốc</string>
+    <string name="edit_medicine_name">Tên thuốc</string>
     <string name="edit_quantity">Số lượng</string>
     <string name="edit_expiry">Hạn sử dụng</string>
     <string name="edit_location">Vị trí lưu trữ</string>
     <string name="edit_location_placeholder">Ví dụ: Ngăn tủ phía trên</string>
     <string name="edit_save">Lưu thay đổi</string>
-    <string name="edit_delete_title">Xóa sản phẩm?</string>
-    <string name="edit_delete_message">Bạn có chắc muốn xóa \"%1$s\" khỏi tủ đồ?</string>
+    <string name="edit_delete_title">Xóa thuốc?</string>
+    <string name="edit_delete_message">Bạn có chắc muốn xóa \"%1$s\" khỏi tủ thuốc?</string>
     <string name="edit_delete_confirm">Xóa</string>
     
     <!-- ScheduleScreen -->
@@ -247,7 +250,7 @@
     <string name="schedule_for">Cho: %1$s</string>
     <string name="schedule_times_day">%1$dx/ngày</string>
     <string name="schedule_day_progress">Ngày %1$d/%2$d</string>
-    <string name="schedule_mark_taken">Đã hoàn thành</string>
+    <string name="schedule_mark_taken">Đã uống thuốc</string>
     <string name="schedule_status_active">Đang dùng</string>
     <string name="schedule_status_paused">Tạm dừng</string>
     <string name="schedule_status_completed">Hoàn thành</string>
@@ -255,20 +258,20 @@
     
     <!-- HistoryScreen -->
     <string name="history_expiring_soon">Sắp hết hạn</string>
-    <string name="history_top_used">Sản phẩm hay dùng</string>
+    <string name="history_top_used">Thuốc hay dùng</string>
     <string name="history_recent_actions">Hoạt động gần đây</string>
     <string name="history_expired">Đã hết hạn</string>
     <string name="history_days_left_1">Còn 1 ngày</string>
     <string name="history_days_left">Còn %1$d ngày</string>
     <string name="history_expiry_date">Hạn: %1$s</string>
-    <string name="history_used_times">Đã dùng %1$d lần</string>
+    <string name="history_used_times">Đã uống %1$d lần</string>
     <string name="history_empty_title">Chưa có dữ liệu</string>
-    <string name="history_empty_desc">Bắt đầu thêm và sử dụng sản phẩm để xem thống kê</string>
+    <string name="history_empty_desc">Bắt đầu thêm và uống thuốc để xem thống kê</string>
     
     <!-- MemberManagementScreen -->
     <string name="member_title">Thành viên gia đình</string>
     <string name="member_add">Thêm thành viên</string>
-    <string name="member_empty">Chưa có thành viên nào.\nHãy thêm thành viên để quản lý hiệu quả hơn.</string>
+    <string name="member_empty">Chưa có thành viên nào.\nHãy thêm thành viên để quản lý thuốc hiệu quả hơn.</string>
     <string name="member_born_year">Sinh năm %1$d</string>
     <string name="member_weight">%1$.1fkg</string>
     <string name="member_delete">Xóa</string>
@@ -291,7 +294,7 @@
     <string name="health_twin_back">Quay lại</string>
     <string name="health_twin_urgent">⚠️ Cần mua ngay</string>
     <string name="health_twin_other">📋 Gợi ý khác</string>
-    <string name="health_twin_empty">Thêm thành viên gia đình để nhận gợi ý sản phẩm phù hợp</string>
+    <string name="health_twin_empty">Thêm thành viên gia đình để nhận gợi ý thuốc phù hợp</string>
     <string name="health_twin_score_title">Điểm chuẩn bị tủ đồ</string>
     <string name="health_twin_fulfilled">Đã có</string>
     <string name="health_twin_partial">Một phần</string>
@@ -308,28 +311,28 @@
     <string name="group_title_default">Nhóm sản phẩm</string>
     <string name="group_back">Quay lại</string>
     <string name="group_sort">Sắp xếp</string>
-    <string name="group_add">Thêm sản phẩm</string>
+    <string name="group_add">Thêm thuốc</string>
     <string name="group_sort_expiry_asc">Sắp hết hạn trước</string>
     <string name="group_sort_expiry_desc">Còn hạn lâu trước</string>
     <string name="group_sort_name_asc">Tên A-Z</string>
     <string name="group_sort_name_desc">Tên Z-A</string>
     <string name="group_sort_qty_asc">Số lượng ít nhất</string>
     <string name="group_sort_qty_desc">Số lượng nhiều nhất</string>
-    <string name="group_empty_title">Chưa có sản phẩm trong nhóm</string>
-    <string name="group_empty_desc">Thêm sản phẩm vào \"%1$s\" để bắt đầu quản lý</string>
-    <string name="group_add_first">Thêm sản phẩm đầu tiên</string>
+    <string name="group_empty_title">Chưa có thuốc trong nhóm</string>
+    <string name="group_empty_desc">Thêm thuốc vào \"%1$s\" để bắt đầu quản lý</string>
+    <string name="group_add_first">Thêm thuốc đầu tiên</string>
     <string name="group_stats_total">Tổng số</string>
     <string name="group_stats_expiring">Sắp hết hạn</string>
     <string name="group_stats_expired">Đã hết hạn</string>
     
     <!-- AddScheduleScreen -->
-    <string name="add_schedule_step_medicine">Chọn sản phẩm</string>
+    <string name="add_schedule_step_medicine">Chọn thuốc</string>
     <string name="add_schedule_step_dosage">Số lượng &amp; tần suất</string>
     <string name="add_schedule_step_duration">Thời gian dùng</string>
     <string name="add_schedule_back">Quay lại</string>
     <string name="add_schedule_step_indicator">Bước %1$d/3</string>
-    <string name="add_schedule_no_medicine">Chưa có sản phẩm trong tủ</string>
-    <string name="add_schedule_add_first">Thêm sản phẩm vào tủ trước khi tạo lịch</string>
+    <string name="add_schedule_no_medicine">Chưa có thuốc trong tủ</string>
+    <string name="add_schedule_add_first">Thêm thuốc vào tủ trước khi tạo lịch</string>
     <string name="add_schedule_remaining">%1$s • %2$d %3$s còn</string>
     <string name="add_schedule_dosage_label">Sử dụng mỗi lần</string>
     <string name="add_schedule_quantity">Số lượng</string>
@@ -345,18 +348,18 @@
     <string name="add_schedule_days_count">Số ngày dùng</string>
     <string name="add_schedule_n_days">%1$d ngày</string>
     <string name="add_schedule_days_input">Hoặc nhập số ngày</string>
-    <string name="add_schedule_subtract_title">Tự động trừ số lượng trong tủ</string>
-    <string name="add_schedule_subtract_desc">Khi đánh dấu đã dùng, số lượng sản phẩm sẽ tự động giảm</string>
+    <string name="add_schedule_subtract_title">Tự động trừ số lượng thuốc trong tủ</string>
+    <string name="add_schedule_subtract_desc">Khi đánh dấu đã uống, số lượng thuốc sẽ tự động giảm</string>
     <string name="add_schedule_notes">Ghi chú (không bắt buộc)</string>
     <string name="add_schedule_create">Tạo lịch sử dụng</string>
     <string name="add_schedule_continue">Tiếp tục</string>
     
     <!-- Product Guide Screen -->
-    <string name="drug_ref_title">Cẩm nang sản phẩm</string>
+    <string name="drug_ref_title">Cẩm nang thuốc</string>
     <string name="drug_ref_back">Quay lại</string>
-    <string name="drug_ref_search_hint">Tìm tên, loại sản phẩm…</string>
+    <string name="drug_ref_search_hint">Tìm tên, loại thuốc…</string>
     <string name="drug_ref_clear">Xóa</string>
-    <string name="drug_ref_count">%1$d sản phẩm</string>
+    <string name="drug_ref_count">%1$d thuốc</string>
     <string name="drug_ref_no_results">Không tìm thấy kết quả</string>
     
     <!-- EmergencyKitsScreen -->
@@ -368,16 +371,16 @@
     <string name="kit_created">Tạo: %1$s</string>
     <string name="kit_checked">Kiểm tra: %1$s</string>
     <string name="kit_delete">Xóa kit</string>
-    <string name="kit_add_item">Thêm item</string>
+    <string name="kit_add_item">Thêm thuốc</string>
     <string name="kit_progress">Tiến độ chuẩn bị</string>
     <string name="kit_mark_checked">Đánh dấu đã kiểm tra</string>
-    <string name="kit_empty_items">Chưa có item nào. Thêm mới!</string>
+    <string name="kit_empty_items">Chưa có thuốc nào. Thêm mới!</string>
     <string name="kit_create_title">Tạo túi cấp cứu</string>
     <string name="kit_select_type">Chọn loại kit:</string>
     <string name="kit_name">Tên kit</string>
     <string name="kit_create">Tạo</string>
-    <string name="kit_add_item_title">Thêm item</string>
-    <string name="kit_item_name">Tên sản phẩm/vật dụng</string>
+    <string name="kit_add_item_title">Thêm thuốc</string>
+    <string name="kit_item_name">Tên thuốc/vật dụng</string>
     <string name="kit_add">Thêm</string>
     <string name="kit_delete_title">Xóa kit?</string>
     <string name="kit_delete_message">Bạn có chắc muốn xóa \"%1$s\"? Hành động này không thể hoàn tác.</string>
@@ -389,19 +392,19 @@
     <string name="scan_cabinet_permission">Cần quyền truy cập camera</string>
     <string name="scan_cabinet_grant">Cấp quyền</string>
     <string name="scan_cabinet_scanning">Đang quét tủ thuốc…</string>
-    <string name="scan_cabinet_detected">Phát hiện (%1$d)</string>
-    <string name="scan_cabinet_rescan">Quét lại</string>
-    <string name="scan_cabinet_no_results">Không phát hiện sản phẩm nào</string>
+    <string name="scan_cabinet_detected">Thuốc được tìm thấy (%1$d)</string>
+    <string name="scan_cabinet_rescan">Quét lại tủ thuốc</string>
+    <string name="scan_cabinet_no_results">Không phát hiện loại thuốc nào</string>
     <string name="scan_cabinet_add">Thêm vào tủ</string>
     
     <!-- ScannerScreen -->
-    <string name="scanner_title">Quét sản phẩm</string>
+    <string name="scanner_title">Quét thuốc</string>
     <string name="scanner_back">Quay lại</string>
     <string name="scanner_permission">Cần quyền truy cập camera</string>
-    <string name="scanner_permission_desc">Cho phép ứng dụng truy cập camera để quét sản phẩm</string>
+    <string name="scanner_permission_desc">Cho phép ứng dụng truy cập camera để quét thuốc</string>
     <string name="scanner_grant">Cấp quyền</string>
     <string name="scanner_hint_barcode">Đưa mã vạch vào khung</string>
-    <string name="scanner_hint_text">Đưa tên sản phẩm vào khung</string>
+    <string name="scanner_hint_text">Đưa tên thuốc vào khung</string>
     <string name="scanner_mode_text">📝 Quét chữ</string>
     <string name="scanner_mode_barcode">📊 Mã vạch</string>
     <string name="scanner_result">Kết quả quét</string>
@@ -413,11 +416,11 @@
     <string name="scanner_use">Sử dụng</string>
     
     <!-- Phase 9: Enhanced Scanner -->
-    <string name="scanner_title_prescription">Quét Danh Sách</string>
-    <string name="scanner_hint_prescription">Đặt toàn bộ danh sách vào khung, đảm bảo đủ sáng</string>
-    <string name="scanner_hint_label">Đưa nhãn sản phẩm vào khung</string>
-    <string name="scanner_mode_prescription">📋 Danh sách</string>
-    <string name="scanner_mode_label">🏷️ Nhãn sản phẩm (Beta)</string>
+    <string name="scanner_title_prescription">Quét Đơn Thuốc</string>
+    <string name="scanner_hint_prescription">Đặt toàn bộ đơn thuốc vào khung, đảm bảo đủ sáng</string>
+    <string name="scanner_hint_label">Đưa nhãn thuốc vào khung</string>
+    <string name="scanner_mode_prescription">📋 Đơn thuốc</string>
+    <string name="scanner_mode_label">🏷️ Nhãn thuốc (Beta)</string>
     <string name="scanner_flash_off">Tắt đèn</string>
     <string name="scanner_flash_on">Bật đèn</string>
     <string name="scanner_flash_auto">Tự động</string>
@@ -426,37 +429,37 @@
     <string name="scanner_add_page">+ Thêm trang nữa</string>
     <string name="scanner_continue_reading">Tiếp tục đọc</string>
     <string name="scanner_pages_count">Đã quét %1$d trang</string>
-    <string name="scanner_privacy_notice">Dữ liệu chỉ lưu trên máy của bạn</string>
-    <string name="scanner_permission_explain">Ứng dụng cần quyền camera để quét sản phẩm. Chúng tôi không quay video hay lưu hình khi chưa có sự đồng ý.</string>
+    <string name="scanner_privacy_notice">Dữ liệu thuốc chỉ lưu trên máy bạn</string>
+    <string name="scanner_permission_explain">Ứng dụng cần quyền camera để quét thuốc. Chúng tôi không quay video hay lưu hình khi chưa có sự đồng ý.</string>
     <string name="scanner_no_text">Không phát hiện chữ trong ảnh</string>
     <string name="scanner_blurry_image">Ảnh hơi mờ. Bạn có muốn chụp lại không?</string>
     <string name="scanner_low_confidence">Độ tin cậy thấp. Vui lòng kiểm tra kỹ.</string>
     <string name="scanner_partial_image">Ảnh có thể chưa chứa đủ đơn thuốc</string>
     
     <!-- List Review Screen -->
-    <string name="review_title">Xem lại Danh Mục</string>
-    <string name="review_prescription_info">Thông tin vật dụng</string>
+    <string name="review_title">Xem lại Đơn Thuốc</string>
+    <string name="review_prescription_info">Thông tin thuốc</string>
     <string name="review_doctor">Nguồn: %1$s</string>
     <string name="review_clinic">Địa điểm: %1$s</string>
     <string name="review_date">Ngày: %1$s</string>
     <string name="review_patient">Của: %1$s</string>
-    <string name="review_diagnosis">Phân loại: %1$s</string>
-    <string name="review_medications">Sản phẩm (%1$d)</string>
+    <string name="review_diagnosis">Chẩn đoán: %1$s</string>
+    <string name="review_medications">Thuốc trong đơn (%1$d)</string>
     <string name="review_confidence">Độ tin cậy: %1$d%%</string>
     <string name="review_confidence_high">Độ tin cậy cao</string>
     <string name="review_confidence_medium">Trung bình - cần kiểm tra</string>
     <string name="review_confidence_low">Thấp - cần xem lại</string>
     <string name="review_edit">Sửa</string>
     <string name="review_delete">Xóa</string>
-    <string name="review_add_medicine">+ Thêm sản phẩm bị sót</string>
-    <string name="review_save_all">Lưu tất cả vào tủ</string>
+    <string name="review_add_medicine">+ Thêm thuốc bị sót</string>
+    <string name="review_save_all">Lưu tất cả vào tủ thuốc</string>
     <string name="review_retake">Chụp lại</string>
     <string name="review_dosage">%1$s, %2$s</string>
     <string name="review_duration">trong %1$s</string>
     <string name="review_instructions">Ghi chú: %1$s</string>
     
-    <!-- ItemDetailsScreen -->
-    <string name="monograph_default_title">Chi tiết sản phẩm</string>
+    <!-- MedicineDetailsScreen -->
+    <string name="monograph_default_title">Chi tiết thuốc</string>
     <string name="monograph_back">Quay lại</string>
     <string name="monograph_not_found">Không tìm thấy thông tin</string>
     <string name="monograph_indications">Sử dụng</string>
@@ -468,31 +471,31 @@
     <!-- AboutScreen -->
     <string name="about_title">Về ứng dụng</string>
     <string name="about_back">Quay lại</string>
-    <string name="about_app_name">Tủ Đồ Gia Đình</string>
+    <string name="about_app_name">Tủ Thuốc Gia Đình</string>
     <string name="about_version">Phiên bản %1$s</string>
     <string name="about_description_title">Mô tả</string>
-    <string name="about_description">Ứng dụng quản lý tủ đồ gia đình giúp bạn:\n• Quản lý sản phẩm và theo dõi hạn dùng\n• Nhắc nhở sử dụng đúng giờ\n• Tra cứu thông tin sản phẩm\n• Tạo bộ kit cấp cứu du lịch</string>
+    <string name="about_description">Ứng dụng quản lý tủ thuốc gia đình giúp bạn:\n• Quản lý thuốc và theo dõi hạn dùng\n• Nhắc nhở uống thuốc đúng giờ\n• Tra cứu thông tin thuốc\n• Tạo bộ kit cấp cứu du lịch</string>
     <string name="about_disclaimer_title">Tuyên bố miễn trừ trách nhiệm</string>
     <string name="about_disclaimer">Thông tin trong ứng dụng chỉ mang tính chất tham khảo. Không thay thế lời khuyên của chuyên gia. Luôn tham vấn chuyên gia khi có nhu cầu đặc biệt.</string>
     <string name="about_data_source">Dữ liệu tham khảo chỉ mang tính chất thông tin.</string>
     <string name="about_features_title">Tính năng chính</string>
-    <string name="about_feature_cabinet">Quản lý tủ đồ</string>
+    <string name="about_feature_cabinet">Quản lý tủ thuốc</string>
     <string name="about_feature_cabinet_desc">Theo dõi số lượng, hạn dùng</string>
-    <string name="about_feature_reminder">Nhắc nhở thông minh</string>
-    <string name="about_feature_reminder_desc">Đặt lịch sử dụng</string>
-    <string name="about_feature_reference">Cẩm nang sản phẩm</string>
-    <string name="about_feature_reference_desc">Tra cứu thông tin sản phẩm</string>
-    <string name="about_feature_kit">Kit cấp cứu</string>
-    <string name="about_feature_kit_desc">Chuẩn bị vật dụng du lịch</string>
+    <string name="about_feature_reminder">Nhắc thuốc thông minh</string>
+    <string name="about_feature_reminder_desc">Đặt lịch uống thuốc</string>
+    <string name="about_feature_reference">Cẩm nang thuốc</string>
+    <string name="about_feature_reference_desc">Tra cứu thông tin thuốc</string>
+    <string name="about_feature_kit">Kit thuốc cấp cứu</string>
+    <string name="about_feature_kit_desc">Chuẩn bị thuốc du lịch</string>
     <string name="about_developer">Phát triển bởi</string>
     <string name="about_copyright">© 2024 SuperKent. All rights reserved.</string>
     <!-- MedicineDetailScreen -->
     <string name="interaction_with">Tương tác với: %1$s</string>
-    <string name="add_medicine">Thêm sản phẩm</string>
+    <string name="add_medicine">Thêm thuốc</string>
     <string name="already_have">Đã có: %1$s</string>
     
     <!-- CabinetComponents -->
-    <string name="cabinet_medicines_count">%1$d món</string>
+    <string name="cabinet_medicines_count">%1$d loại thuốc</string>
     <string name="cabinet_expiring_soon">%1$d thông báo</string>
     <string name="cabinet_expired">%1$d hết hạn</string>
     <string name="cabinet_view_detail">Xem chi tiết</string>
@@ -503,9 +506,9 @@
     
     <!-- SearchDialog -->
     <!-- SearchDialog -->
-    <string name="search_title">Tìm kiếm sản phẩm</string>
+    <string name="search_title">Tìm kiếm thuốc</string>
     <string name="search_close">Đóng</string>
-    <string name="search_placeholder">Nhập tên sản phẩm/thành phần</string>
+    <string name="search_placeholder">Nhập tên thuốc/thành phần</string>
     <string name="search_clear">Xóa</string>
     <string name="search_hint">Nhập từ khóa để tìm kiếm</string>
     <string name="search_no_results">Không tìm thấy kết quả</string>
@@ -532,7 +535,7 @@
     <string name="group_kids">Thuốc cho trẻ em</string>
     
     <!-- Button Labels -->
-    <string name="btn_save_medicine">Lưu sản phẩm</string>
+    <string name="btn_save_medicine">Lưu thuốc</string>
     <string name="btn_continue">Tiếp tục</string>
     
     <!-- Cabinet/Location Names -->
@@ -540,10 +543,10 @@
     <string name="cabinet_family_cabinet">Tủ đồ gia đình</string>
     
     <!-- Unified Search Screen -->
-    <string name="search_unified_placeholder">Tìm sản phẩm hoặc thành phần…</string>
-    <string name="search_unified_hint">Tìm sản phẩm trong tủ hoặc tra cứu cẩm nang</string>
-    <string name="search_in_cabinet">Trong tủ của bạn (%1$d)</string>
-    <string name="search_from_reference">Tra cứu từ Cẩm nang</string>
+    <string name="search_unified_placeholder">Tìm thuốc hoặc thành phần…</string>
+    <string name="search_unified_hint">Tìm thuốc trong tủ hoặc tra cứu cẩm nang</string>
+    <string name="search_in_cabinet">Thuốc trong tủ của bạn (%1$d)</string>
+    <string name="search_from_reference">Tra cứu từ Cẩm nang thuốc</string>
     
     <!-- Kit Types -->
     <string name="kit_type_travel_title">Kit du lịch</string>
@@ -571,21 +574,21 @@
     <string name="kit_item_gauze">Băng gạc</string>
     <string name="kit_item_alcohol">Cồn vệ sinh</string>
     <string name="kit_item_scissors">Kéo nhỏ</string>
-    <string name="kit_item_kids_fever_syrup">Siro hạ nhiệt bé</string>
-    <string name="kit_item_kids_diarrhea">Sản phẩm tiêu hóa bé</string>
-    <string name="kit_item_ors">Sản phẩm bù nước</string>
+    <string name="kit_item_kids_fever_syrup">Siro hạ sốt bé</string>
+    <string name="kit_item_kids_diarrhea">Thuốc tiêu hóa bé</string>
+    <string name="kit_item_ors">Oresol bù nước</string>
     <string name="kit_item_nasal_drops">Nước nhỏ mũi</string>
-    <string name="kit_item_diaper_cream">Kem cho bé</string>
-    <string name="kit_item_kids_cough">Siro ho bé</string>
+    <string name="kit_item_diaper_cream">Kem hăm cho bé</string>
+    <string name="kit_item_kids_cough">Siro ho cho bé</string>
     <string name="kit_item_thermometer">Nhiệt kế</string>
-    <string name="kit_item_blood_pressure">Sản phẩm huyết áp</string>
-    <string name="kit_item_diabetes">Sản phẩm đường huyết</string>
-    <string name="kit_item_stomach">Sản phẩm dạ dày</string>
-    <string name="kit_item_joint">Sản phẩm xương khớp</string>
-    <string name="kit_item_heart">Sản phẩm tim mạch</string>
+    <string name="kit_item_blood_pressure">Thuốc huyết áp</string>
+    <string name="kit_item_diabetes">Thuốc đường huyết</string>
+    <string name="kit_item_stomach">Thuốc dạ dày</string>
+    <string name="kit_item_joint">Medicine xương khớp</string>
+    <string name="kit_item_heart">Thuốc tim mạch</string>
     <string name="kit_item_muscle_balm">Dầu xoa bóp</string>
     <string name="kit_item_bp_monitor">Máy đo</string>
-    <string name="kit_item_sleep">Sản phẩm hỗ trợ giấc ngủ</string>
+    <string name="kit_item_sleep">Thuốc hỗ trợ giấc ngủ</string>
     
     <!-- Safety Warnings (AllergyWarningHelper) -->
     <string name="warning_allergy">⚠️ %1$s có thể không hợp với %2$s</string>
@@ -635,7 +638,7 @@
     <string name="default_cabinet_description">Tủ đồ gia đình</string>
     
     <!-- Safety Messages -->
-    <string name="dose_no_monograph">Không có thông tin lượng dùng cho sản phẩm này</string>
+    <string name="dose_no_monograph">Không có thông tin liều dùng cho thuốc này</string>
     <string name="dose_refer_packaging">Vui lòng tham khảo hướng dẫn sử dụng trên bao bì</string>
     <string name="dose_exceeds_single">Vượt quá lượng dùng khuyến cáo</string>
     <string name="dose_exceeds_single_detail">Lượng dùng đề xuất vượt mức thông thường</string>

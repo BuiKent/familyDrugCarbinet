@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App name - fixed, do not translate -->
-    <string name="app_name" translatable="false">Family Cabinet</string>
+    <string name="app_name" translatable="false">Family Drug Cabinet</string>
 </resources>

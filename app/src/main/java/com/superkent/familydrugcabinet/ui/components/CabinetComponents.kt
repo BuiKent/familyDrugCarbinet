@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -182,7 +183,7 @@ fun SummaryCard(
 @Composable
 fun getGroupIcon(iconKey: String): ImageVector {
     return when (iconKey) {
-        "pill" -> Icons.Rounded.Inventory2
+        "pill" -> Icons.Rounded.Medication
         "heart" -> Icons.Rounded.Favorite
         "stomach" -> Icons.Rounded.Restaurant
         "allergy" -> Icons.Rounded.AcUnit
@@ -192,7 +193,7 @@ fun getGroupIcon(iconKey: String): ImageVector {
         "first_aid" -> Icons.Rounded.LocalHospital
         "skin" -> Icons.Rounded.Face
         "teddy" -> Icons.Rounded.ChildCare
-        else -> Icons.Rounded.Inventory2
+        else -> Icons.Rounded.Medication
     }
 }
 

@@ -263,18 +263,14 @@ fun OnboardingScreen(
                          verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         // Terms agreement text (clickable)
-                        val fullText = if (currentLanguage == "vi") {
-                            "Bằng cách tiếp tục, bạn đồng ý với Chính sách bảo mật và Điều khoản dịch vụ"
-                        } else {
-                            "By continuing, you agree to our Privacy Policy and Terms of Service"
-                        }
-                        val privacyText = if (currentLanguage == "vi") "Chính sách bảo mật" else "Privacy Policy"
-                        val termsText = if (currentLanguage == "vi") "Điều khoản dịch vụ" else "Terms of Service"
+                        val privacyText = stringResource(R.string.onboarding_privacy_policy)
+                        val termsText = stringResource(R.string.onboarding_terms_of_service)
+                        val fullText = stringResource(R.string.onboarding_agreement_full, privacyText, termsText)
                         
                         val privacyStart = fullText.indexOf(privacyText)
-                        val privacyEnd = privacyStart + privacyText.length
+                        val privacyEnd = if (privacyStart >= 0) privacyStart + privacyText.length else 0
                         val termsStart = fullText.indexOf(termsText)
-                        val termsEnd = termsStart + termsText.length
+                        val termsEnd = if (termsStart >= 0) termsStart + termsText.length else 0
                         
                         val privacyUrl = stringResource(R.string.privacy_policy_url)
                         val termsUrl = stringResource(R.string.terms_of_service_url)

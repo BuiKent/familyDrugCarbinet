@@ -19,27 +19,30 @@
     <string name="history_title">History List</string>
     
     <!-- Onboarding Screen -->
-    <string name="onboarding_welcome">Welcome to\nHome Cabinet</string>
+    <string name="onboarding_welcome">Welcome to\nFamily Drug Cabinet</string>
     <string name="onboarding_get_started">Get Started</string>
-    <string name="onboarding_app_name">Home Cabinet</string>
-    <string name="onboarding_description">Organize your family\'s items, track stock, and keep important info together in one place.</string>
+    <string name="onboarding_app_name">Family Drug Cabinet</string>
+    <string name="onboarding_description">Organize your family\'s medications, track stock, and receive on-time reminders.</string>
     <string name="onboarding_features_title">Key Features</string>
-    <string name="onboarding_feature1_title">Organize Items</string>
-    <string name="onboarding_feature1_desc">Sort various household items and supplies by family member</string>
-    <string name="onboarding_feature2_title">Stock Reminders</string>
-    <string name="onboarding_feature2_desc">Get alerts before essentials run out</string>
-    <string name="onboarding_feature3_title">Share Notes</string>
-    <string name="onboarding_feature3_desc">Share usage notes with your family</string>
+    <string name="onboarding_feature1_title">Organize Medicines</string>
+    <string name="onboarding_feature1_desc">Sort medications and healthcare supplies by family member</string>
+    <string name="onboarding_feature2_title">Medication Alerts</string>
+    <string name="onboarding_feature2_desc">Receive timely alerts for your dosing schedules</string>
+    <string name="onboarding_feature3_title">Safety Sharing</string>
+    <string name="onboarding_feature3_desc">Access medicine info and sharing safety notes with family</string>
     <string name="onboarding_notifications_title">Notifications</string>
-    <string name="onboarding_notifications_desc">Allow notifications to get refill reminders and health tips. You can change this anytime in Settings.</string>
+    <string name="onboarding_notifications_desc">Allow notifications to get medication reminders and health tips. You can change this anytime in Settings.</string>
     <string name="onboarding_notifications_default">Notifications are enabled by default on this Android version.</string>
     <string name="onboarding_ready_title">Ready to Start?</string>
-    <string name="onboarding_ready_desc">Rate the app to support development, or start organizing your cabinet right away!</string>
+    <string name="onboarding_ready_desc">Rate the app to support development, or start organizing your drug cabinet right away!</string>
+    <string name="onboarding_agreement_full">By continuing, you agree to our %1$s and %2$s</string>
+    <string name="onboarding_privacy_policy">Privacy Policy</string>
+    <string name="onboarding_terms_of_service">Terms of Service</string>
     
     <!-- Premium Screen -->
     <string name="premium_thank_you">Thank You!</string>
     <string name="premium_unlocked">You\'ve unlocked Lifetime Premium</string>
-    <string name="premium_enjoy">Enjoy Family Cabinet ad-free with all premium features!</string>
+    <string name="premium_enjoy">Enjoy Family Drug Cabinet ad-free with all premium features!</string>
     <string name="premium_unlock">Unlock Premium</string>
     <string name="premium_lifetime">Lifetime Premium</string>
     <string name="premium_one_time">One-time payment, use forever</string>
@@ -99,13 +102,13 @@
     <string name="settings_terms_of_service_desc">Terms and conditions</string>
     
     <!-- Footer -->
-    <string name="footer_copyright">© 2025 Home Cabinet</string>
+    <string name="footer_copyright">© 2025 Family Drug Cabinet</string>
     <string name="footer_rights">All rights reserved.</string>
     <string name="footer_version">Version %1$s (%2$d)</string>
     
     <!-- Share Dialog -->
-    <string name="share_subject">Home Cabinet – For your home</string>
-    <string name="share_text">Check out Home Cabinet – For your home!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_subject">Family Drug Cabinet – For your health</string>
+    <string name="share_text">Check out Family Drug Cabinet – For your health!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_via">Share via</string>
     
     <!-- General Disclaimer -->
@@ -124,35 +127,35 @@
     <string name="interaction_low">Minor note</string>
     
     <!-- HomeScreen -->
-    <string name="home_title">Home Cabinet</string>
-    <string name="home_search">Search item</string>
+    <string name="home_title">Family Drug Cabinet</string>
+    <string name="home_search">Search medicine</string>
     <string name="home_alerts">Alerts</string>
     <string name="home_fab_health_twin">Smart Suggestions</string>
-    <string name="home_fab_scan_cabinet">Scan items</string>
+    <string name="home_fab_scan_cabinet">Scan cabinet</string>
     <string name="home_fab_add_manual">Add manually</string>
     <string name="home_fab_close">Close</string>
-    <string name="home_fab_add_medicine">Add item</string>
+    <string name="home_fab_add_medicine">Add medicine</string>
     <string name="home_filter_all">All</string>
     <string name="home_filter_expiring_soon">⚠ Expiring soon</string>
     <string name="home_filter_adults">Adults</string>
     <string name="home_filter_children">Children</string>
     <string name="home_filter_otc">OTC</string>
-    <string name="home_filter_prescription">Reminders</string>
+    <string name="home_filter_prescription">Prescription</string>
     <string name="home_cabinet_all">🏠 All cabinets</string>
-    <string name="home_empty_cabinet">Your cabinet is empty.\nStart by adding your first item!</string>
-    <string name="home_empty_filter">No matching item groups found.</string>
-    <string name="home_add_first_medicine">Add first item</string>
-    <string name="home_add_first_item">Add first item</string>
+    <string name="home_empty_cabinet">Your cabinet is empty.\nStart by adding your first medicine!</string>
+    <string name="home_empty_filter">No matching medicine groups found.</string>
+    <string name="home_add_first_medicine">Add first medicine</string>
+    <string name="home_add_first_item">Add first medicine</string>
     
     <!-- MedicineDetailScreen -->
     <string name="detail_back">Back</string>
     <string name="detail_edit">Edit</string>
-    <string name="detail_not_found">Item not found</string>
-    <string name="detail_inventory">Inventory</string>
-    <string name="detail_take_dose">Use item</string>
+    <string name="detail_not_found">Medicine not found</string>
+    <string name="detail_inventory">Cabinet</string>
+    <string name="detail_take_dose">Use medicine</string>
     <string name="detail_add_stock">Add</string>
-    <string name="detail_drug_info">Item Information</string>
-    <string name="detail_view_monograph">View item details</string>
+    <string name="detail_drug_info">Medicine Information</string>
+    <string name="detail_view_monograph">View medicine details</string>
     <string name="detail_family_warnings">Family Notes</string>
     <string name="detail_drug_interactions">Compatibility notes</string>
     <string name="detail_interaction_with">Interaction with: %1$s</string>
@@ -186,28 +189,28 @@
     <string name="dialog_add_confirm">Add</string>
     
     <!-- AddMedicineScreen -->
-    <string name="add_step_group">Select item group</string>
+    <string name="add_step_group">Select medicine group</string>
     <string name="add_step_monograph">Select main component</string>
-    <string name="add_step_info">Item information</string>
-    <string name="add_step_inventory">Inventory information</string>
+    <string name="add_step_info">Medicine information</string>
+    <string name="add_step_inventory">Storage information</string>
     <string name="add_back">Back</string>
-    <string name="add_scan">Scan item</string>
+    <string name="add_scan">Scan medicine</string>
     <string name="add_step_indicator">Step %1$d/4</string>
-    <string name="add_save">Save item</string>
+    <string name="add_save">Save medicine</string>
     <string name="add_continue">Continue</string>
     <string name="add_duplicate_title">Duplicate component</string>
-    <string name="add_duplicate_message">Your cabinet already has an item with the same component:</string>
-    <string name="add_duplicate_confirm_question">Do you still want to add this item?</string>
-    <string name="add_duplicate_continue">Continue adding</string>
+    <string name="add_duplicate_message">Your cabinet already has a medicine with the same component:</string>
+    <string name="add_duplicate_confirm_question">Do you still want to add this medicine?</string>
+    <string name="add_duplicate_continue">Continue adding medicine</string>
     <string name="add_duplicate_choose_other">Choose another</string>
     <string name="add_search_ingredient">Search component…</string>
     <string name="add_manual_entry">Manual entry</string>
     <string name="add_manual_entry_desc">Not selecting from product guide</string>
-    <string name="add_scan_box">📷 Scan item box</string>
-    <string name="add_name_label">Item name *</string>
+    <string name="add_scan_box">📷 Scan medicine box</string>
+    <string name="add_name_label">Medicine name *</string>
     <string name="add_brand_label">Brand name</string>
-    <string name="add_form_label">Item form *</string>
-    <string name="add_strength_label">Spec (e.g., 500mg)</string>
+    <string name="add_form_label">Medicine form *</string>
+    <string name="add_strength_label">Strength (e.g., 500mg)</string>
     <string name="add_prescription">Enable reminders</string>
     <string name="add_for_children">For family use</string>
     <string name="add_notes">Notes</string>
@@ -218,22 +221,22 @@
     <string name="add_expiry_label">Check date</string>
     <string name="add_select_date">Select date</string>
     <string name="add_location_label">Location (e.g., Top shelf, Left drawer)</string>
-    <string name="add_owner_label">Item for whom? (optional)</string>
+    <string name="add_owner_label">Medicine for whom? (optional)</string>
     <string name="add_owner_family">Family</string>
     <string name="dialog_ok">OK</string>
     
     <!-- EditMedicineScreen -->
-    <string name="edit_title">Edit item</string>
+    <string name="edit_title">Edit medicine</string>
     <string name="edit_back">Back</string>
     <string name="edit_delete">Delete</string>
-    <string name="edit_not_found">Item not found</string>
-    <string name="edit_medicine_name">Item name</string>
+    <string name="edit_not_found">Medicine not found</string>
+    <string name="edit_medicine_name">Medicine name</string>
     <string name="edit_quantity">Quantity</string>
     <string name="edit_expiry">Expiry date</string>
     <string name="edit_location">Storage location</string>
     <string name="edit_location_placeholder">Example: Top cabinet shelf</string>
     <string name="edit_save">Save changes</string>
-    <string name="edit_delete_title">Delete item?</string>
+    <string name="edit_delete_title">Delete medicine?</string>
     <string name="edit_delete_message">Are you sure you want to delete \"%1$s\" from your cabinet?</string>
     <string name="edit_delete_confirm">Delete</string>
     
@@ -309,28 +312,28 @@
     <string name="group_title_default">Item group</string>
     <string name="group_back">Back</string>
     <string name="group_sort">Sort</string>
-    <string name="group_add">Add item</string>
+    <string name="group_add">Add medicine</string>
     <string name="group_sort_expiry_asc">Expiring soon first</string>
     <string name="group_sort_expiry_desc">Valid long first</string>
     <string name="group_sort_name_asc">Name A-Z</string>
     <string name="group_sort_name_desc">Name Z-A</string>
     <string name="group_sort_qty_asc">Least quantity</string>
     <string name="group_sort_qty_desc">Most quantity</string>
-    <string name="group_empty_title">No items in group</string>
-    <string name="group_empty_desc">Add item to \"%1$s\" to start managing</string>
-    <string name="group_add_first">Add first item</string>
+    <string name="group_empty_title">No medicine in group</string>
+    <string name="group_empty_desc">Add medicine to \"%1$s\" to start managing</string>
+    <string name="group_add_first">Add first medicine</string>
     <string name="group_stats_total">Total</string>
     <string name="group_stats_expiring">Expiring soon</string>
     <string name="group_stats_expired">Expired</string>
     
     <!-- AddScheduleScreen -->
-    <string name="add_schedule_step_medicine">Select item</string>
+    <string name="add_schedule_step_medicine">Select medicine</string>
     <string name="add_schedule_step_dosage">Quantity &amp; frequency</string>
     <string name="add_schedule_step_duration">Duration</string>
     <string name="add_schedule_back">Back</string>
     <string name="add_schedule_step_indicator">Step %1$d/3</string>
-    <string name="add_schedule_no_medicine">No items in cabinet</string>
-    <string name="add_schedule_add_first">Add items to cabinet before creating schedule</string>
+    <string name="add_schedule_no_medicine">No medicines in cabinet</string>
+    <string name="add_schedule_add_first">Add medicines to cabinet before creating schedule</string>
     <string name="add_schedule_remaining">%1$s • %2$d %3$s left</string>
     <string name="add_schedule_dosage_label">Quantity each time</string>
     <string name="add_schedule_quantity">Quantity</string>
@@ -346,19 +349,19 @@
     <string name="add_schedule_days_count">Number of days</string>
     <string name="add_schedule_n_days">%1$d days</string>
     <string name="add_schedule_days_input">Or enter days</string>
-    <string name="add_schedule_subtract_title">Auto subtract from cabinet</string>
-    <string name="add_schedule_subtract_desc">When marked as used, item quantity will auto decrease</string>
+    <string name="add_schedule_subtract_title">Auto subtract from inventory</string>
+    <string name="add_schedule_subtract_desc">When marked as taken, medicine quantity will auto decrease</string>
     <string name="add_schedule_notes">Notes (optional)</string>
     <string name="add_schedule_create">Create usage schedule</string>
     <string name="add_schedule_continue">Continue</string>
     
     <!-- Product Guide Screen -->
-    <string name="drug_ref_title">Product Guide</string>
+    <string name="drug_ref_title">Medicine Reference</string>
     <string name="drug_ref_back">Back</string>
-    <string name="drug_ref_search_hint">Search items, types…</string>
+    <string name="drug_ref_search_hint">Search medicines, types…</string>
     <string name="drug_ref_clear">Clear</string>
-    <string name="drug_ref_count">%1$d items</string>
-    <string name="drug_ref_no_results">No results found</string>
+    <string name="drug_ref_count">%1$d medicines</string>
+    <string name="drug_ref_no_results">No medicines found</string>
     
     <!-- EmergencyKitsScreen -->
     <string name="kit_title">🎒 Emergency Kits</string>
@@ -369,40 +372,40 @@
     <string name="kit_created">Created: %1$s</string>
     <string name="kit_checked">Checked: %1$s</string>
     <string name="kit_delete">Delete kit</string>
-    <string name="kit_add_item">Add item</string>
+    <string name="kit_add_item">Add medicine</string>
     <string name="kit_progress">Preparation progress</string>
     <string name="kit_mark_checked">Mark as checked</string>
-    <string name="kit_empty_items">No items yet. Add some!</string>
+    <string name="kit_empty_items">No medicines yet. Add some!</string>
     <string name="kit_create_title">Create emergency kit</string>
     <string name="kit_select_type">Select kit type:</string>
     <string name="kit_name">Kit name</string>
     <string name="kit_create">Create</string>
-    <string name="kit_add_item_title">Add item</string>
-    <string name="kit_item_name">Item name</string>
+    <string name="kit_add_item_title">Add medicine</string>
+    <string name="kit_item_name">Medicine/Item name</string>
     <string name="kit_add">Add</string>
     <string name="kit_delete_title">Delete kit?</string>
     <string name="kit_delete_message">Are you sure you want to delete \"%1$s\"? This action cannot be undone.</string>
     <string name="kit_delete_confirm">Delete</string>
     
     <!-- CabinetScanScreen -->
-    <string name="scan_cabinet_title">📷 Scan Items</string>
+    <string name="scan_cabinet_title">📷 Scan Cabinet</string>
     <string name="scan_cabinet_back">Back</string>
     <string name="scan_cabinet_permission">Camera permission required</string>
     <string name="scan_cabinet_grant">Grant permission</string>
     <string name="scan_cabinet_scanning">Scanning cabinet…</string>
-    <string name="scan_cabinet_detected">Detected (%1$d)</string>
+    <string name="scan_cabinet_detected">Medications found (%1$d)</string>
     <string name="scan_cabinet_rescan">Rescan</string>
-    <string name="scan_cabinet_no_results">No items detected</string>
+    <string name="scan_cabinet_no_results">No medications detected</string>
     <string name="scan_cabinet_add">Add to cabinet</string>
     
     <!-- ScannerScreen -->
-    <string name="scanner_title">Scan items</string>
+    <string name="scanner_title">Scan Medications</string>
     <string name="scanner_back">Back</string>
     <string name="scanner_permission">Camera permission required</string>
-    <string name="scanner_permission_desc">Please allow the app to access the camera to scan items</string>
+    <string name="scanner_permission_desc">Please allow the app to access the camera to scan medications</string>
     <string name="scanner_grant">Grant permission</string>
     <string name="scanner_hint_barcode">Position barcode in frame</string>
-    <string name="scanner_hint_text">Position item name in frame</string>
+    <string name="scanner_hint_text">Position medication name in frame</string>
     <string name="scanner_mode_text">📝 Scan text</string>
     <string name="scanner_mode_barcode">📊 Barcode</string>
     <string name="scanner_result">Scan result</string>
@@ -414,11 +417,11 @@
     <string name="scanner_use">Use</string>
     
     <!-- Phase 9: Enhanced Scanner -->
-    <string name="scanner_title_prescription">Scan List</string>
-    <string name="scanner_hint_prescription">Place entire list in frame, ensure good lighting</string>
-    <string name="scanner_hint_label">Position item label in frame</string>
-    <string name="scanner_mode_prescription">📋 List</string>
-    <string name="scanner_mode_label">🏷️ Label (Beta)</string>
+    <string name="scanner_title_prescription">Scan Prescription</string>
+    <string name="scanner_hint_prescription">Place entire prescription in frame, ensure good lighting</string>
+    <string name="scanner_hint_label">Position medicine label in frame</string>
+    <string name="scanner_mode_prescription">📋 Prescription</string>
+    <string name="scanner_mode_label">🏷️ Medicine Label (Beta)</string>
     <string name="scanner_flash_off">Flash Off</string>
     <string name="scanner_flash_on">Flash On</string>
     <string name="scanner_flash_auto">Flash Auto</string>
@@ -427,37 +430,37 @@
     <string name="scanner_add_page">+ Add another page</string>
     <string name="scanner_continue_reading">Continue reading</string>
     <string name="scanner_pages_count">%1$d page(s) scanned</string>
-    <string name="scanner_privacy_notice">Your item data is stored locally on your device only</string>
-    <string name="scanner_permission_explain">The app needs camera access to scan items. We do not record video or save images without your consent.</string>
+    <string name="scanner_privacy_notice">Your medicine data is stored locally on your device only</string>
+    <string name="scanner_permission_explain">The app needs camera access to scan medications. We do not record video or save images without your consent.</string>
     <string name="scanner_no_text">No text detected in image</string>
     <string name="scanner_blurry_image">Image appears blurry. Would you like to retake?</string>
     <string name="scanner_low_confidence">Low confidence scan. Please review carefully.</string>
     <string name="scanner_partial_image">Image may not contain entire list</string>
     
     <!-- List Review Screen -->
-    <string name="review_title">Review List</string>
-    <string name="review_prescription_info">Item Info</string>
+    <string name="review_title">Review Prescription</string>
+    <string name="review_prescription_info">Medicine Info</string>
     <string name="review_doctor">Source: %1$s</string>
     <string name="review_clinic">Source: %1$s</string>
     <string name="review_date">Date: %1$s</string>
     <string name="review_patient">For: %1$s</string>
-    <string name="review_diagnosis">Category: %1$s</string>
-    <string name="review_medications">Items (%1$d)</string>
+    <string name="review_diagnosis">Diagnosis: %1$s</string>
+    <string name="review_medications">Medications (%1$d)</string>
     <string name="review_confidence">Confidence: %1$d%%</string>
     <string name="review_confidence_high">High confidence</string>
     <string name="review_confidence_medium">Medium - please verify</string>
     <string name="review_confidence_low">Low - needs review</string>
     <string name="review_edit">Edit</string>
     <string name="review_delete">Delete</string>
-    <string name="review_add_medicine">+ Add missed item</string>
+    <string name="review_add_medicine">+ Add missed medicine</string>
     <string name="review_save_all">Save All to Cabinet</string>
     <string name="review_retake">Retake Photo</string>
     <string name="review_dosage">%1$s, %2$s</string>
     <string name="review_duration">for %1$s</string>
     <string name="review_instructions">Note: %1$s</string>
     
-    <!-- ItemDetailsScreen -->
-    <string name="monograph_default_title">Item details</string>
+    <!-- MedicineDetailsScreen -->
+    <string name="monograph_default_title">Medicine details</string>
     <string name="monograph_back">Back</string>
     <string name="monograph_not_found">Information not found</string>
     <string name="monograph_indications">Usage</string>
@@ -469,31 +472,31 @@
     <!-- AboutScreen -->
     <string name="about_title">About</string>
     <string name="about_back">Back</string>
-    <string name="about_app_name">Home Cabinet</string>
+    <string name="about_app_name">Family Drug Cabinet</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_description_title">Description</string>
-    <string name="about_description">App to manage family items helps you:\n• Manage items and track check dates\n• Remind to use items on time\n• Look up item information\n• Create emergency kits</string>
+    <string name="about_description">App to manage family medications helps you:\n• Manage medicines and track expiry dates\n• Remind to take medicines on time\n• Look up medicine information\n• Create emergency kits</string>
     <string name="about_disclaimer_title">Disclaimer</string>
     <string name="about_disclaimer">Information in this app is for reference only. Does not replace professional advice. Always consult a professional for critical needs.</string>
     <string name="about_data_source">Reference data for informational purposes.</string>
     <string name="about_features_title">Key features</string>
-    <string name="about_feature_cabinet">Cabinet management</string>
+    <string name="about_feature_cabinet">Medicine management</string>
     <string name="about_feature_cabinet_desc">Track quantity, check dates</string>
     <string name="about_feature_reminder">Smart reminders</string>
-    <string name="about_feature_reminder_desc">Set usage schedules</string>
-    <string name="about_feature_reference">Product guide</string>
-    <string name="about_feature_reference_desc">Look up item information</string>
+    <string name="about_feature_reminder_desc">Set medication schedules</string>
+    <string name="about_feature_reference">Medicine reference</string>
+    <string name="about_feature_reference_desc">Look up medicine information</string>
     <string name="about_feature_kit">Emergency kit</string>
-    <string name="about_feature_kit_desc">Prepare travel items</string>
+    <string name="about_feature_kit_desc">Prepare travel medicines</string>
     <string name="about_developer">Developed by</string>
     <string name="about_copyright">© 2024 SuperKent. All rights reserved.</string>
     <!-- MedicineDetailScreen -->
     <string name="interaction_with">Interacts with: %1$s</string>
-    <string name="add_medicine">Add item</string>
+    <string name="add_medicine">Add medicine</string>
     <string name="already_have">Already have: %1$s</string>
     
     <!-- CabinetComponents -->
-    <string name="cabinet_medicines_count">%1$d items</string>
+    <string name="cabinet_medicines_count">%1$d medicines</string>
     <string name="cabinet_expiring_soon">%1$d alert</string>
     <string name="cabinet_expired">%1$d expired</string>
     <string name="cabinet_view_detail">View detail</string>
@@ -503,9 +506,9 @@
     <string name="cabinet_active_ingredient">Main component: %1$s</string>
     
     <!-- SearchDialog -->
-    <string name="search_title">Search item</string>
+    <string name="search_title">Search medicine</string>
     <string name="search_close">Close</string>
-    <string name="search_placeholder">Enter item name or component…</string>
+    <string name="search_placeholder">Enter medicine name or component…</string>
     <string name="search_clear">Clear</string>
     <string name="search_hint">Enter keyword to search</string>
     <string name="search_no_results">No results found</string>
@@ -532,7 +535,7 @@
     <string name="group_kids">Family Care</string>
     
     <!-- Button Labels -->
-    <string name="btn_save_medicine">Save Item</string>
+    <string name="btn_save_medicine">Save Medicine</string>
     <string name="btn_continue">Continue</string>
     
     <!-- Cabinet/Location Names -->
@@ -540,10 +543,10 @@
     <string name="cabinet_family_cabinet">Family Cabinet</string>
     
     <!-- Unified Search Screen -->
-    <string name="search_unified_placeholder">Search item name or component…</string>
-    <string name="search_unified_hint">Search for items in your cabinet or guide</string>
-    <string name="search_in_cabinet">In your cabinet (%1$d)</string>
-    <string name="search_from_reference">From Product Guide</string>
+    <string name="search_unified_placeholder">Search medicine name or component…</string>
+    <string name="search_unified_hint">Search for medicines in your cabinet or reference</string>
+    <string name="search_in_cabinet">Medicines in cabinet (%1$d)</string>
+    <string name="search_from_reference">From Medicine Reference</string>
     
     <!-- Kit Types -->
     <string name="kit_type_travel_title">Travel Kit</string>
@@ -558,34 +561,34 @@
     <string name="kit_type_custom_desc">Create your own list</string>
     
     <!-- Kit Items -->
-    <string name="kit_item_fever_reducer">Cooling item</string>
-    <string name="kit_item_diarrhea">Digestive item</string>
-    <string name="kit_item_motion_sickness">Travel item</string>
-    <string name="kit_item_allergy">Skin care item</string>
+    <string name="kit_item_fever_reducer">Fever reducer</string>
+    <string name="kit_item_diarrhea">Diarrhea medicine</string>
+    <string name="kit_item_motion_sickness">Motion sickness medicine</string>
+    <string name="kit_item_allergy">Allergy medicine</string>
     <string name="kit_item_bandages">Bandages</string>
     <string name="kit_item_balm">Balm</string>
-    <string name="kit_item_antiseptic">Cleaning solution</string>
-    <string name="kit_item_insect_repellent">Insect spray</string>
+    <string name="kit_item_antiseptic">Antiseptic</string>
+    <string name="kit_item_insect_repellent">Insect repellent</string>
     <string name="kit_item_eye_drops">Eye drops</string>
-    <string name="kit_item_pain_reliever">Pain relief item</string>
+    <string name="kit_item_pain_reliever">Pain reliever</string>
     <string name="kit_item_gauze">Gauze</string>
     <string name="kit_item_alcohol">Cleaning alcohol</string>
     <string name="kit_item_scissors">Small scissors</string>
-    <string name="kit_item_kids_fever_syrup">Kid cooling syrup</string>
-    <string name="kit_item_kids_diarrhea">Kid digestive item</string>
-    <string name="kit_item_ors">Hydration item</string>
+    <string name="kit_item_kids_fever_syrup">Kid fever syrup</string>
+    <string name="kit_item_kids_diarrhea">Kid diarrhea medicine</string>
+    <string name="kit_item_ors">ORS / Hydration</string>
     <string name="kit_item_nasal_drops">Nasal drops</string>
-    <string name="kit_item_diaper_cream">Cream for baby</string>
+    <string name="kit_item_diaper_cream">Diaper cream</string>
     <string name="kit_item_kids_cough">Kid cough syrup</string>
     <string name="kit_item_thermometer">Thermometer</string>
-    <string name="kit_item_blood_pressure">Blood pressure item</string>
-    <string name="kit_item_diabetes">Blood sugar item</string>
-    <string name="kit_item_stomach">Stomach item</string>
-    <string name="kit_item_joint">Joint care item</string>
-    <string name="kit_item_heart">Heart care item</string>
+    <string name="kit_item_blood_pressure">Blood pressure medicine</string>
+    <string name="kit_item_diabetes">Diabetes medicine</string>
+    <string name="kit_item_stomach">Stomach medicine</string>
+    <string name="kit_item_joint">Joint care medicine</string>
+    <string name="kit_item_heart">Heart medicine</string>
     <string name="kit_item_muscle_balm">Muscle balm</string>
-    <string name="kit_item_bp_monitor">Pulse monitor</string>
-    <string name="kit_item_sleep">Sleep support item</string>
+    <string name="kit_item_bp_monitor">BP monitor</string>
+    <string name="kit_item_sleep">Sleep aid medicine</string>
     
     <!-- Safety Warnings (AllergyWarningHelper) -->
     <string name="warning_allergy">⚠️ %1$s may be allergic to %2$s</string>
@@ -635,7 +638,7 @@
     <string name="default_cabinet_description">Home Cabinet</string>
     
     <!-- Safety Messages -->
-    <string name="dose_no_monograph">No usage information for this item</string>
+    <string name="dose_no_monograph">No usage information for this medicine</string>
     <string name="dose_refer_packaging">Please refer to usage instructions on packaging</string>
     <string name="dose_exceeds_single">Exceeds recommended usage</string>
     <string name="dose_exceeds_single_detail">Proposed amount exceeds typical usage</string>

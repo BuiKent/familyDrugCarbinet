@@ -9,7 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.rounded.MedicalInformation
 import androidx.compose.material.icons.automirrored.rounded.Notes
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -139,7 +139,7 @@ fun MedicineDetailScreen(
                     // Inventory Section
                     SectionCard(
                         title = stringResource(R.string.detail_inventory),
-                        icon = Icons.Rounded.Inventory,
+                        icon = Icons.Rounded.MedicalInformation,
                         isDarkTheme = isDarkTheme
                     ) {
                         InventoryInfo(
