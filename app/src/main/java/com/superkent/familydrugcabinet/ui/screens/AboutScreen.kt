@@ -7,6 +7,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -81,7 +82,7 @@ fun AboutScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MedicalServices,
+                        imageVector = Icons.Rounded.Medication,
                         contentDescription = null,
                         modifier = Modifier.size(80.dp),
                         tint = ElectricCyan
@@ -178,22 +179,17 @@ fun AboutScreen(
                     )
                     
                     FeatureRow(
-                        icon = Icons.Default.Inventory2,
+                        icon = Icons.Rounded.Inventory2,
                         title = stringResource(R.string.about_feature_cabinet),
                         description = stringResource(R.string.about_feature_cabinet_desc)
                     )
                     FeatureRow(
-                        icon = Icons.Default.Notifications,
+                        icon = Icons.Rounded.Notifications,
                         title = stringResource(R.string.about_feature_reminder),
                         description = stringResource(R.string.about_feature_reminder_desc)
                     )
                     FeatureRow(
-                        icon = Icons.Default.Book,
-                        title = stringResource(R.string.about_feature_reference),
-                        description = stringResource(R.string.about_feature_reference_desc)
-                    )
-                    FeatureRow(
-                        icon = Icons.Default.LocalHospital,
+                        icon = Icons.Rounded.MedicalServices,
                         title = stringResource(R.string.about_feature_kit),
                         description = stringResource(R.string.about_feature_kit_desc)
                     )

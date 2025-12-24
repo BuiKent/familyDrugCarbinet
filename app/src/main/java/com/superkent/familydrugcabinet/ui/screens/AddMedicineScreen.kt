@@ -94,7 +94,7 @@ fun AddMedicineScreen(
                 }
             },
             dismissButton = {
-                OutlinedButton(onClick = { viewModel.clearMonographSelection() }) {
+                OutlinedButton(onClick = { viewModel.clearIngredientSelection() }) {
                     Text(stringResource(R.string.add_duplicate_choose_other))
                 }
             }
@@ -107,7 +107,7 @@ fun AddMedicineScreen(
                 title = {
                     val stepTitle = when (uiState.currentStep) {
                         AddMedicineStep.SELECT_GROUP -> stringResource(R.string.add_step_group)
-                        AddMedicineStep.SELECT_MONOGRAPH -> stringResource(R.string.add_step_monograph)
+                        AddMedicineStep.SELECT_INGREDIENT -> stringResource(R.string.add_step_ingredient)
                         AddMedicineStep.MEDICINE_INFO -> stringResource(R.string.add_step_info)
                         AddMedicineStep.INVENTORY_INFO -> stringResource(R.string.add_step_inventory)
                     }
@@ -194,13 +194,13 @@ fun AddMedicineScreen(
                         onGroupSelect = { viewModel.selectGroup(it) },
                         isDarkTheme = isDarkTheme
                     )
-                    AddMedicineStep.SELECT_MONOGRAPH -> Step2SelectMonograph(
-                        monographs = uiState.monographs,
-                        selectedMonograph = uiState.selectedMonograph,
+                    AddMedicineStep.SELECT_INGREDIENT -> Step2SelectIngredient(
+                        ingredients = uiState.ingredients,
+                        selectedIngredient = uiState.selectedIngredient,
                         isManualEntry = uiState.isManualEntry,
-                        searchQuery = uiState.monographSearchQuery,
-                        onSearchChange = { viewModel.updateMonographSearch(it) },
-                        onMonographSelect = { viewModel.selectMonograph(it) },
+                        searchQuery = uiState.ingredientSearchQuery,
+                        onSearchChange = { viewModel.updateIngredientSearch(it) },
+                        onIngredientSelect = { viewModel.selectIngredient(it) },
                         onManualEntry = { viewModel.setManualEntry() },
                         isDarkTheme = isDarkTheme
                     )
@@ -337,13 +337,13 @@ private fun Step1SelectGroup(
 }
 
 @Composable
-private fun Step2SelectMonograph(
-    monographs: List<DrugMonographEntity>,
-    selectedMonograph: DrugMonographEntity?,
+private fun Step2SelectIngredient(
+    ingredients: List<DrugMonographEntity>,
+    selectedIngredient: DrugMonographEntity?,
     isManualEntry: Boolean,
     searchQuery: String,
     onSearchChange: (String) -> Unit,
-    onMonographSelect: (DrugMonographEntity) -> Unit,
+    onIngredientSelect: (DrugMonographEntity) -> Unit,
     onManualEntry: () -> Unit,
     isDarkTheme: Boolean
 ) {
@@ -402,8 +402,8 @@ private fun Step2SelectMonograph(
         
         Spacer(modifier = Modifier.height(12.dp))
         
-        // Monograph list
-        val filtered = monographs.filter {
+        // Ingredient list
+        val filtered = ingredients.filter {
             searchQuery.isBlank() || 
             it.activeIngredient.contains(searchQuery, ignoreCase = true)
         }
@@ -411,14 +411,14 @@ private fun Step2SelectMonograph(
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(filtered) { monograph ->
-                val isSelected = selectedMonograph?.id == monograph.id
+            items(filtered) { ingredient ->
+                val isSelected = selectedIngredient?.id == ingredient.id
                 
                 BlurredGlassCard(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     borderColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                    onClick = { onMonographSelect(monograph) }
+                    onClick = { onIngredientSelect(ingredient) }
                 ) {
                     Row(
                         modifier = Modifier
@@ -428,12 +428,12 @@ private fun Step2SelectMonograph(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = monograph.activeIngredient,
+                                text = ingredient.activeIngredient,
                                 style = MaterialTheme.typography.titleSmall,
                                 color = if (isDarkTheme) Color.White else Color.Black
                             )
                             Text(
-                                text = monograph.therapeuticClass,
+                                text = ingredient.therapeuticClass,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.primary
                             )

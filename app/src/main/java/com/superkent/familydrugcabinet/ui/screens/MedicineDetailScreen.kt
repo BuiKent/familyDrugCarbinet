@@ -39,8 +39,7 @@ import com.superkent.familydrugcabinet.ui.model.UiSafetyCheckResult
 fun MedicineDetailScreen(
     inventoryId: Long,
     onBackClick: () -> Unit,
-    onEditClick: () -> Unit,
-    onDrugReferenceClick: () -> Unit
+    onEditClick: () -> Unit
 ) {
     val context = LocalContext.current
     val viewModel: MedicineDetailViewModel = viewModel(
@@ -194,37 +193,6 @@ fun MedicineDetailScreen(
                         }
                     }
                     
-                    // Drug Info Section (if monograph available)
-                    if (uiState.activeIngredient != null) {
-                        Spacer(modifier = Modifier.height(12.dp))
-                        
-                        SectionCard(
-                            title = stringResource(R.string.detail_drug_info),
-                            icon = Icons.Rounded.Info,
-                            isDarkTheme = isDarkTheme
-                        ) {
-                            DrugInfo(
-                                activeIngredient = uiState.activeIngredient,
-                                therapeuticClass = uiState.therapeuticClass,
-                                indicationsSummary = uiState.indicationsSummary,
-                                isDarkTheme = isDarkTheme
-                            )
-                            
-                            Spacer(modifier = Modifier.height(12.dp))
-                            
-                            TextButton(
-                                onClick = onDrugReferenceClick,
-                                modifier = Modifier.align(Alignment.End)
-                            ) {
-                                Text(stringResource(R.string.detail_view_monograph))
-                                Icon(
-                                    Icons.Rounded.ChevronRight,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    }
                     
                     // Family Member Safety Warnings (Allergy, Pregnancy, etc.)
                     if (uiState.safetyWarnings.isNotEmpty()) {
@@ -282,106 +250,7 @@ fun MedicineDetailScreen(
                         }
                     }
                     
-                    // Drug Interactions Warning
-                    if (uiState.drugInteractions.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(12.dp))
-                        
-                        val hasHigh = com.superkent.familydrugcabinet.ui.model.UiMappers.hasHighSeverityInteraction(uiState.drugInteractions)
-                        val headerColor = if (hasHigh) Color(0xFFEF4444) else Color(0xFFF59E0B)
-                        
-                        SectionCard(
-                            title = stringResource(R.string.detail_drug_interactions),
-                            icon = Icons.Rounded.Warning,
-                            iconColor = headerColor,
-                            isDarkTheme = isDarkTheme
-                        ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                uiState.drugInteractions.forEach { interaction ->
-                                    val severityColor = Color(com.superkent.familydrugcabinet.ui.model.UiMappers.getSeverityColor(interaction.severity))
-                                    val severityTextResId = com.superkent.familydrugcabinet.ui.model.UiMappers.getSeverityTextResId(interaction.severity)
-                                    val severityText = stringResource(severityTextResId)
-                                    val otherDrug = if (interaction.drugA.equals(uiState.activeIngredient, ignoreCase = true)) interaction.drugB else interaction.drugA
-                                    
-                                    Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = severityColor.copy(alpha = 0.1f)
-                                    ) {
-                                        Column(modifier = Modifier.padding(12.dp)) {
-                                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                                Icon(
-                                                    imageVector = Icons.Rounded.Warning,
-                                                    contentDescription = null,
-                                                    tint = severityColor,
-                                                    modifier = Modifier.size(16.dp)
-                                                )
-                                                Spacer(modifier = Modifier.width(8.dp))
-                                                Text(
-                                                    text = severityText.uppercase(),
-                                                    style = MaterialTheme.typography.labelSmall,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = severityColor
-                                                )
-                                            }
-                                            
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            
-                                            Text(
-                                                text = stringResource(R.string.interaction_with, otherDrug),
-                                                style = MaterialTheme.typography.titleSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = if (isDarkTheme) Color.White else Color.Black
-                                            )
-                                            
-                                            Spacer(modifier = Modifier.height(2.dp))
-                                            
-                                            Text(
-                                                text = interaction.description,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = if (isDarkTheme) Color.White.copy(alpha = 0.9f) else Color.Black.copy(alpha = 0.8f)
-                                            )
-                                            
-                                            Spacer(modifier = Modifier.height(6.dp))
-                                            
-                                            Row(verticalAlignment = Alignment.Top) {
-                                                 Icon(
-                                                     imageVector = Icons.Rounded.Info,
-                                                     contentDescription = null,
-                                                     tint = if (isDarkTheme) Color.White.copy(alpha = 0.6f) else Color.Black.copy(alpha = 0.6f),
-                                                     modifier = Modifier.size(14.dp)
-                                                 )
-                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                 Text(
-                                                    text = interaction.recommendation,
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                    fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                                                    color = if (isDarkTheme) Color.White.copy(alpha = 0.7f) else Color.Black.copy(alpha = 0.6f)
-                                                 )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
 
-                    // Safety Section
-                    if (uiState.safetySummary != null || uiState.specialWarnings != null) {
-                        Spacer(modifier = Modifier.height(12.dp))
-                        
-                        SectionCard(
-                            title = stringResource(R.string.detail_safety_notes),
-                            icon = Icons.Rounded.Warning,
-                            iconColor = Color(0xFFF59E0B),
-                            isDarkTheme = isDarkTheme
-                        ) {
-                            SafetyInfo(
-                                safetySummary = uiState.safetySummary,
-                                commonSideEffects = uiState.commonSideEffects,
-                                specialWarnings = uiState.specialWarnings,
-                                isDarkTheme = isDarkTheme
-                            )
-                        }
-                    }
                     
                     // Notes Section
                     if (!uiState.notes.isNullOrBlank()) {

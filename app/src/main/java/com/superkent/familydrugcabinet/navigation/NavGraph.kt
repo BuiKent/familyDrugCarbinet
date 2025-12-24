@@ -132,9 +132,6 @@ fun NavGraph(
                 },
                 onCabinetScanClick = {
                     navController.navigate(Screen.CabinetScan.route)
-                },
-                onHealthTwinClick = {
-                    navController.navigate("health_twin")
                 }
             )
         }
@@ -168,9 +165,6 @@ fun NavGraph(
                 onBackClick = { navController.popBackStack() },
                 onEditClick = { 
                     navController.navigate("edit_medicine/$inventoryId")
-                },
-                onDrugReferenceClick = {
-                    navController.navigate("drug_reference")
                 }
             )
         }
@@ -188,51 +182,17 @@ fun NavGraph(
             )
         }
         
-        // Health Twin Screen
-        composable("health_twin") {
-            HealthTwinScreen(
-                onBackClick = { navController.popBackStack() },
-                onAddMedicineClick = {
-                    // Navigate to add medicine
-                    navController.navigate("add_medicine")
-                }
-            )
-        }
 
-        // Unified Search Screen (combines cabinet search + drug reference)
+        // Unified Search Screen (only cabinet search now)
         composable("unified_search") {
             UnifiedSearchScreen(
                 onBackClick = { navController.popBackStack() },
                 onMedicineClick = { medicineId ->
                     navController.navigate("medicine_detail/$medicineId")
-                },
-                onMonographClick = { monographId ->
-                    navController.navigate("drug_monograph/$monographId")
                 }
             )
         }
         
-        // Drug Reference Screen (kept for deep linking / settings access)
-        composable("drug_reference") {
-            DrugReferenceScreen(
-                onBackClick = { navController.popBackStack() },
-                onMonographClick = { monographId ->
-                    navController.navigate("drug_monograph/$monographId")
-                }
-            )
-        }
-        
-        // Drug Monograph Detail Screen
-        composable(
-            route = "drug_monograph/{monographId}",
-            arguments = listOf(navArgument("monographId") { type = NavType.LongType })
-        ) { backStackEntry ->
-            val monographId = backStackEntry.arguments?.getLong("monographId") ?: 0L
-            DrugMonographDetailScreen(
-                monographId = monographId,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
         
         // Add Medicine Screen
         composable("add_medicine") {

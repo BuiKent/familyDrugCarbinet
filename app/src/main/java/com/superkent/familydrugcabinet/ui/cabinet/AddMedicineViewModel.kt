@@ -17,7 +17,7 @@ import java.time.LocalDate
  */
 enum class AddMedicineStep {
     SELECT_GROUP,      // Step 1: Select medicine group
-    SELECT_MONOGRAPH,  // Step 2: Select from drug reference or manual
+    SELECT_INGREDIENT, // Step 2: Select from active ingredients or manual
     MEDICINE_INFO,     // Step 3: Enter medicine details
     INVENTORY_INFO     // Step 4: Enter inventory (quantity, expiry, location)
 }
@@ -36,11 +36,11 @@ data class AddMedicineUiState(
     val groups: List<MedicineGroupEntity> = emptyList(),
     val selectedGroup: MedicineGroupEntity? = null,
     
-    // Step 2: Monograph
-    val monographs: List<DrugMonographEntity> = emptyList(),
-    val selectedMonograph: DrugMonographEntity? = null,
+    // Step 2: Ingredient
+    val ingredients: List<DrugMonographEntity> = emptyList(),
+    val selectedIngredient: DrugMonographEntity? = null,
     val isManualEntry: Boolean = false,
-    val monographSearchQuery: String = "",
+    val ingredientSearchQuery: String = "",
     
     // Step 3: Medicine Info
     val medicineName: String = "",
@@ -68,7 +68,7 @@ data class AddMedicineUiState(
     val canGoNext: Boolean
         get() = when (currentStep) {
             AddMedicineStep.SELECT_GROUP -> selectedGroup != null
-            AddMedicineStep.SELECT_MONOGRAPH -> selectedMonograph != null || isManualEntry
+            AddMedicineStep.SELECT_INGREDIENT -> selectedIngredient != null || isManualEntry
             AddMedicineStep.MEDICINE_INFO -> medicineName.isNotBlank() && form.isNotBlank()
             AddMedicineStep.INVENTORY_INFO -> selectedCabinet != null && quantity.isNotBlank()
         }
@@ -76,7 +76,7 @@ data class AddMedicineUiState(
     val stepProgress: Float
         get() = when (currentStep) {
             AddMedicineStep.SELECT_GROUP -> 0.25f
-            AddMedicineStep.SELECT_MONOGRAPH -> 0.5f
+            AddMedicineStep.SELECT_INGREDIENT -> 0.5f
             AddMedicineStep.MEDICINE_INFO -> 0.75f
             AddMedicineStep.INVENTORY_INFO -> 1f
         }
@@ -124,17 +124,17 @@ class AddMedicineViewModel(
     fun goToNextStep() {
         _uiState.update { state ->
             val nextStep = when (state.currentStep) {
-                AddMedicineStep.SELECT_GROUP -> AddMedicineStep.SELECT_MONOGRAPH
-                AddMedicineStep.SELECT_MONOGRAPH -> AddMedicineStep.MEDICINE_INFO
+                AddMedicineStep.SELECT_GROUP -> AddMedicineStep.SELECT_INGREDIENT
+                AddMedicineStep.SELECT_INGREDIENT -> AddMedicineStep.MEDICINE_INFO
                 AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.INVENTORY_INFO
                 AddMedicineStep.INVENTORY_INFO -> AddMedicineStep.INVENTORY_INFO
             }
             state.copy(currentStep = nextStep)
         }
         
-        // Load monographs when entering step 2
-        if (_uiState.value.currentStep == AddMedicineStep.SELECT_MONOGRAPH) {
-            loadMonographs()
+        // Load ingredients when entering step 2
+        if (_uiState.value.currentStep == AddMedicineStep.SELECT_INGREDIENT) {
+            loadIngredients()
         }
     }
 
@@ -142,18 +142,18 @@ class AddMedicineViewModel(
         _uiState.update { state ->
             val prevStep = when (state.currentStep) {
                 AddMedicineStep.SELECT_GROUP -> AddMedicineStep.SELECT_GROUP
-                AddMedicineStep.SELECT_MONOGRAPH -> AddMedicineStep.SELECT_GROUP
-                AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.SELECT_MONOGRAPH
+                AddMedicineStep.SELECT_INGREDIENT -> AddMedicineStep.SELECT_GROUP
+                AddMedicineStep.MEDICINE_INFO -> AddMedicineStep.SELECT_INGREDIENT
                 AddMedicineStep.INVENTORY_INFO -> AddMedicineStep.MEDICINE_INFO
             }
             state.copy(currentStep = prevStep)
         }
     }
 
-    private fun loadMonographs() {
+    private fun loadIngredients() {
         viewModelScope.launch {
-            database.drugMonographDao().searchMonographs("").collect { monographs ->
-                _uiState.update { it.copy(monographs = monographs) }
+            database.drugMonographDao().searchMonographs("").collect { ingredients ->
+                _uiState.update { it.copy(ingredients = ingredients) }
             }
         }
     }
@@ -163,12 +163,12 @@ class AddMedicineViewModel(
         _uiState.update { it.copy(selectedGroup = group) }
     }
 
-    // Step 2: Monograph selection
-    fun selectMonograph(monograph: DrugMonographEntity) {
+    // Step 2: Ingredient selection
+    fun selectIngredient(ingredient: DrugMonographEntity) {
         viewModelScope.launch {
-            // Check for existing medicines with same monograph
+            // Check for existing medicines with same ingredient
             val existingMedicines = database.medicineDao()
-                .getMedicinesByMonograph(monograph.id)
+                .getMedicinesByMonograph(ingredient.id)
             
             if (existingMedicines.isNotEmpty()) {
                 // Show duplicate warning
@@ -180,9 +180,9 @@ class AddMedicineViewModel(
                 }
                 _uiState.update { state ->
                     state.copy(
-                        selectedMonograph = monograph,
+                        selectedIngredient = ingredient,
                         isManualEntry = false,
-                        medicineName = monograph.activeIngredient,
+                        medicineName = ingredient.activeIngredient,
                         form = "Viên nén",
                         showDuplicateWarning = true,
                         duplicateMedicines = duplicateNames
@@ -192,9 +192,9 @@ class AddMedicineViewModel(
                 // No duplicates, proceed normally
                 _uiState.update { state ->
                     state.copy(
-                        selectedMonograph = monograph,
+                        selectedIngredient = ingredient,
                         isManualEntry = false,
-                        medicineName = monograph.activeIngredient,
+                        medicineName = ingredient.activeIngredient,
                         form = "Viên nén",
                         showDuplicateWarning = false,
                         duplicateMedicines = emptyList()
@@ -208,10 +208,10 @@ class AddMedicineViewModel(
         _uiState.update { it.copy(showDuplicateWarning = false) }
     }
 
-    fun clearMonographSelection() {
+    fun clearIngredientSelection() {
         _uiState.update { state ->
             state.copy(
-                selectedMonograph = null,
+                selectedIngredient = null,
                 showDuplicateWarning = false,
                 duplicateMedicines = emptyList()
             )
@@ -221,14 +221,14 @@ class AddMedicineViewModel(
     fun setManualEntry() {
         _uiState.update { state ->
             state.copy(
-                selectedMonograph = null,
+                selectedIngredient = null,
                 isManualEntry = true
             )
         }
     }
 
-    fun updateMonographSearch(query: String) {
-        _uiState.update { it.copy(monographSearchQuery = query) }
+    fun updateIngredientSearch(query: String) {
+        _uiState.update { it.copy(ingredientSearchQuery = query) }
     }
 
     // Step 3: Medicine Info
@@ -299,7 +299,7 @@ class AddMedicineViewModel(
                     form = state.form,
                     strength = state.strength.ifBlank { null },
                     groupId = state.selectedGroup!!.id,
-                    monographId = state.selectedMonograph?.id,
+                    monographId = state.selectedIngredient?.id,
                     isPrescription = state.isPrescription,
                     isForChildren = state.isForChildren,
                     notes = state.notes.ifBlank { null }

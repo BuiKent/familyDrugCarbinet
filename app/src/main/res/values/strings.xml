@@ -19,10 +19,10 @@
     <string name="history_title">History List</string>
     
     <!-- Onboarding Screen -->
-    <string name="onboarding_welcome">Welcome to\nTủ thuốc tại gia</string>
+    <string name="onboarding_welcome">Welcome to\nFamily Drug Cabinet</string>
     <string name="onboarding_get_started">Get Started</string>
-    <string name="onboarding_app_name">Tủ thuốc tại gia</string>
-    <string name="onboarding_description">Organize your family\'s medicines, track stock, and keep important health info together in one place.</string>
+    <string name="onboarding_app_name">Family Drug Cabinet</string>
+    <string name="onboarding_description">Organize your family\'s medicines, track stock, and manage your cabinet in one place.</string>
     <string name="onboarding_features_title">Key Features</string>
     <string name="onboarding_feature1_title">Organize Medicines</string>
     <string name="onboarding_feature1_desc">Sort pills, syrups, and supplies by family member</string>
@@ -39,7 +39,7 @@
     <!-- Premium Screen -->
     <string name="premium_thank_you">Thank You!</string>
     <string name="premium_unlocked">You\'ve unlocked Lifetime Premium</string>
-    <string name="premium_enjoy">Enjoy Tủ thuốc tại gia ad-free with all premium features!</string>
+    <string name="premium_enjoy">Enjoy Family Drug Cabinet ad-free with all premium features!</string>
     <string name="premium_unlock">Unlock Premium</string>
     <string name="premium_lifetime">Lifetime Premium</string>
     <string name="premium_one_time">One-time payment, use forever</string>
@@ -90,7 +90,7 @@
     <string name="settings_rate_app">Rate App</string>
     <string name="settings_rate_app_desc">Leave a review on Google Play</string>
     <string name="settings_share_app">Share App</string>
-    <string name="settings_share_app_desc">Tell your friends about Tủ thuốc tại gia</string>
+    <string name="settings_share_app_desc">Tell your friends about Family Drug Cabinet</string>
     <string name="settings_about">About</string>
     <string name="settings_about_desc">App information and version</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
@@ -99,19 +99,19 @@
     <string name="settings_terms_of_service_desc">Terms and conditions</string>
     
     <!-- Footer -->
-    <string name="footer_copyright">© 2025 Tủ thuốc tại gia</string>
+    <string name="footer_copyright">© 2025 Family Drug Cabinet</string>
     <string name="footer_rights">All rights reserved.</string>
     <string name="footer_version">Version %1$s (%2$d)</string>
     
     <!-- Share Dialog -->
-    <string name="share_subject">Tủ thuốc tại gia – Sức khoẻ cả nhà</string>
-    <string name="share_text">Check out Tủ thuốc tại gia – Sức khoẻ cả nhà!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_subject">Family Drug Cabinet – Health Management</string>
+    <string name="share_text">Check out Family Drug Cabinet – Your medication manager!\n\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_via">Share via</string>
     
     <!-- Medical Disclaimer -->
-    <string name="medical_disclaimer_title">Tuyên bố từ chối trách nhiệm y tế</string>
-    <string name="medical_disclaimer">Thông tin trong ứng dụng chỉ mang tính chất tham khảo. Không thay thế chẩn đoán, điều trị của bác sĩ hoặc dược sĩ. Luôn tham vấn chuyên gia y tế trước khi sử dụng thuốc.</string>
-    <string name="disclaimer_source">Dữ liệu dược phẩm tham khảo từ DrugBank, FDA, MIMS Vietnam.</string>
+    <string name="medical_disclaimer_title">Medical Disclaimer</string>
+    <string name="medical_disclaimer">The information in this app is for management and storage purposes only. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</string>
+    <string name="monograph_safety">Safety Note</string>
     
     <!-- Legal URLs -->
     <string name="privacy_policy_url">https://superkentbui-web.github.io/drugcarbinet_privacy/privacy_policy_en.html</string>
@@ -127,7 +127,6 @@
     <string name="home_title">Family Medicine Cabinet</string>
     <string name="home_search">Search medicine</string>
     <string name="home_alerts">Alerts</string>
-    <string name="home_fab_health_twin">Health Twin</string>
     <string name="home_fab_scan_cabinet">Scan cabinet</string>
     <string name="home_fab_add_manual">Add manually</string>
     <string name="home_fab_close">Close</string>
@@ -150,12 +149,7 @@
     <string name="detail_inventory">Inventory</string>
     <string name="detail_take_dose">Take dose</string>
     <string name="detail_add_stock">Add</string>
-    <string name="detail_drug_info">Drug Information</string>
-    <string name="detail_view_monograph">View drug monograph</string>
-    <string name="detail_family_warnings">Family Warnings</string>
-    <string name="detail_drug_interactions">Potential Drug Interactions</string>
     <string name="detail_interaction_with">Interaction with: %1$s</string>
-    <string name="detail_safety_notes">Safety Notes</string>
     <string name="detail_notes">Notes</string>
     <string name="detail_quantity">Quantity</string>
     <string name="detail_expiry_date">Expiry date</string>
@@ -165,6 +159,7 @@
     <string name="detail_side_effects">Side effects</string>
     <string name="detail_tag_prescription">Prescription</string>
     <string name="detail_tag_children">Children</string>
+    <string name="detail_family_warnings">Family Member Notes</string>
     
     <!-- TakeDoseDialog -->
     <string name="dialog_take_title">Take %1$s</string>
@@ -186,7 +181,7 @@
     
     <!-- AddMedicineScreen -->
     <string name="add_step_group">Select medicine group</string>
-    <string name="add_step_monograph">Select active ingredient</string>
+    <string name="add_step_ingredient">Select active ingredient</string>
     <string name="add_step_info">Medicine information</string>
     <string name="add_step_inventory">Inventory information</string>
     <string name="add_back">Back</string>
@@ -285,23 +280,6 @@
     <string name="member_breastfeeding">Currently breastfeeding</string>
     <string name="member_save">Save</string>
     
-    <!-- HealthTwinScreen -->
-    <string name="health_twin_title">Health Twin</string>
-    <string name="health_twin_back">Back</string>
-    <string name="health_twin_urgent">⚠️ Buy immediately</string>
-    <string name="health_twin_other">📋 Other suggestions</string>
-    <string name="health_twin_empty">Add family members to receive suitable medicine recommendations</string>
-    <string name="health_twin_score_title">Medicine Cabinet Health Score</string>
-    <string name="health_twin_fulfilled">Have</string>
-    <string name="health_twin_partial">Partial</string>
-    <string name="health_twin_missing">Missing</string>
-    <string name="health_twin_priority_high">🔴 Important</string>
-    <string name="health_twin_priority_medium">🟡 Should have</string>
-    <string name="health_twin_priority_low">🟢 Optional</string>
-    <string name="health_twin_status_fulfilled">✓ Have</string>
-    <string name="health_twin_status_partial">◐ Partial</string>
-    <string name="health_twin_status_missing">✗ Need to buy</string>
-    <string name="health_twin_need_buy">Need to buy:</string>
     
     <!-- GroupCabinetScreen -->
     <string name="group_title_default">Medicine group</string>
@@ -350,13 +328,6 @@
     <string name="add_schedule_create">Create medication schedule</string>
     <string name="add_schedule_continue">Continue</string>
     
-    <!-- DrugReferenceScreen -->
-    <string name="drug_ref_title">Drug Reference</string>
-    <string name="drug_ref_back">Back</string>
-    <string name="drug_ref_search_hint">Search ingredients, indications…</string>
-    <string name="drug_ref_clear">Clear</string>
-    <string name="drug_ref_count">%1$d active ingredients</string>
-    <string name="drug_ref_no_results">No results found</string>
     
     <!-- EmergencyKitsScreen -->
     <string name="kit_title">🎒 Emergency Kits</string>
@@ -454,33 +425,22 @@
     <string name="review_duration">for %1$s</string>
     <string name="review_instructions">Note: %1$s</string>
     
-    <!-- DrugMonographDetailScreen -->
-    <string name="monograph_default_title">Drug details</string>
-    <string name="monograph_back">Back</string>
-    <string name="monograph_not_found">Information not found</string>
-    <string name="monograph_indications">Indications</string>
-    <string name="monograph_safety">General notes</string>
-    <string name="monograph_side_effects">Common side effects</string>
-    <string name="monograph_warnings">Special warnings</string>
-    <string name="monograph_disclaimer">This information is for reference only. Always consult a doctor or pharmacist before using medication.</string>
     
     <!-- AboutScreen -->
     <string name="about_title">About</string>
     <string name="about_back">Back</string>
     <string name="about_app_name">Family Drug Cabinet</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_description_title">Description</string>
-    <string name="about_description">App to manage family medicine cabinet helps you:\n• Manage medicines and track expiry dates\n• Remind to take medicine on time\n• Look up safe drug information\n• Create emergency travel kits</string>
+    <string name="about_description_title">About Family Drug Cabinet</string>
+    <string name="about_description">Manage your family medicine cabinet easily:\n• Track medicine quantities and expiry dates\n• Set smart reminders for medication schedules\n• Organize your medicine chest efficiently\n• Create emergency travel kits</string>
+    <string name="about_disclaimer">This app helps you manage your family\'s medication inventory and reminders. It does not provide medical advice or drug monographs.</string>
+    <string name="about_data_source">Data is stored locally on your device.</string>
     <string name="about_disclaimer_title">Disclaimer</string>
-    <string name="about_disclaimer">Information in this app is for reference only. Does not replace diagnosis or treatment by a doctor or pharmacist. Always consult a healthcare professional before using medication.</string>
-    <string name="about_data_source">Reference data sources: DrugBank, FDA, MIMS Vietnam.</string>
     <string name="about_features_title">Key features</string>
     <string name="about_feature_cabinet">Cabinet management</string>
     <string name="about_feature_cabinet_desc">Track quantity, expiry dates</string>
     <string name="about_feature_reminder">Smart reminders</string>
     <string name="about_feature_reminder_desc">Set medication schedules</string>
-    <string name="about_feature_reference">Drug reference</string>
-    <string name="about_feature_reference_desc">Look up drug information</string>
     <string name="about_feature_kit">Emergency kit</string>
     <string name="about_feature_kit_desc">Prepare travel medicines</string>
     <string name="about_developer">Developed by</string>
@@ -505,6 +465,7 @@
     <string name="search_close">Close</string>
     <string name="search_placeholder">Enter medicine name or active ingredient…</string>
     <string name="search_clear">Clear</string>
+    <string name="drug_ref_clear">Clear</string>
     <string name="search_hint">Enter keyword to search</string>
     <string name="search_no_results">No results found</string>
     
@@ -538,10 +499,9 @@
     <string name="cabinet_family_cabinet">Family Medicine Cabinet</string>
     
     <!-- Unified Search Screen -->
-    <string name="search_unified_placeholder">Search medicine name or ingredient…</string>
-    <string name="search_unified_hint">Search for medicines in your cabinet or drug reference</string>
+    <string name="search_unified_placeholder">Search medicine name…</string>
+    <string name="search_unified_hint">Search for medicines in your cabinet</string>
     <string name="search_in_cabinet">In your cabinet (%1$d)</string>
-    <string name="search_from_reference">From Drug Reference</string>
     
     <!-- Kit Types -->
     <string name="kit_type_travel_title">Travel Kit</string>
@@ -598,16 +558,6 @@
     <string name="severity_moderate">Use with caution - Monitor</string>
     <string name="severity_low">Minor interaction</string>
     
-    <!-- Health Twin Conditions -->
-    <string name="condition_everyone">Whole family</string>
-    <string name="condition_child_under_6">Has child under 6 years</string>
-    <string name="condition_child_under_12">Has child under 12 years</string>
-    <string name="condition_elderly_over_60">Has elderly member (>60)</string>
-    <string name="condition_pregnant">Has pregnant member</string>
-    <string name="condition_breastfeeding">Has breastfeeding mother</string>
-    <string name="condition_liver_issue">Has member with liver disease</string>
-    <string name="condition_kidney_issue">Has member with kidney disease</string>
-    <string name="condition_chronic_prefix">Has member with %1$s</string>
     
     <!-- Scanner Form Keywords -->
     <string name="form_tablet">Tablet</string>

@@ -31,7 +31,6 @@ data class UnifiedSearchUiState(
     val isLoading: Boolean = false,
     val searchQuery: String = "",
     val cabinetResults: List<CabinetMedicineResult> = emptyList(),
-    val monographResults: List<DrugMonographEntity> = emptyList(),
     val hasSearched: Boolean = false
 )
 
@@ -61,7 +60,6 @@ class UnifiedSearchViewModel(
                             it.copy(
                                 isLoading = false,
                                 cabinetResults = emptyList(),
-                                monographResults = emptyList(),
                                 hasSearched = false
                             )
                         }
@@ -81,13 +79,9 @@ class UnifiedSearchViewModel(
         // Search in cabinet medicines
         val cabinetFlow = repository.searchMedicines(query)
         
-        // Search in drug monographs
-        val monographFlow = repository.searchDrugMonographs(query)
-        
-        // Combine both flows
-        combine(cabinetFlow, monographFlow) { medicines, monographs ->
+        combine(cabinetFlow, flowOf(emptyList<DrugMonographEntity>())) { medicines, monographs ->
             Pair(medicines, monographs)
-        }.collect { (medicines, monographs) ->
+        }.collect { (medicines, _) ->
             val cabinetResults = medicines.map { medicine ->
                 CabinetMedicineResult(
                     medicineId = medicine.id,
@@ -102,7 +96,6 @@ class UnifiedSearchViewModel(
                 it.copy(
                     isLoading = false,
                     cabinetResults = cabinetResults,
-                    monographResults = monographs,
                     hasSearched = true
                 )
             }
