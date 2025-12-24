@@ -25,6 +25,7 @@ import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.data.local.dao.TopUsedRow
 import com.superkent.familydrugcabinet.ui.cabinet.*
 import com.superkent.familydrugcabinet.ui.components.*
+import com.superkent.familydrugcabinet.ui.theme.LocalBottomBarPadding
 
 /**
  * History Screen - Usage analytics and timeline
@@ -40,6 +41,8 @@ fun HistoryScreen(
     )
     val uiState by viewModel.uiState.collectAsState()
     val isDarkTheme = isSystemInDarkTheme()
+    
+    val bottomPadding = LocalBottomBarPadding.current
     
     GlassScaffold(
         topBar = {
@@ -79,7 +82,7 @@ fun HistoryScreen(
                     start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
                     top = paddingValues.calculateTopPadding() + 8.dp,
                     end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
-                    bottom = 130.dp
+                    bottom = bottomPadding.total + 8.dp
                 ),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {

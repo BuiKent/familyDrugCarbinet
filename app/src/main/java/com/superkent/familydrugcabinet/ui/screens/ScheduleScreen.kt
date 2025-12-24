@@ -23,6 +23,7 @@ import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
 import androidx.compose.ui.res.stringResource
 import com.superkent.familydrugcabinet.R
+import com.superkent.familydrugcabinet.ui.theme.LocalBottomBarPadding
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -42,6 +43,8 @@ fun ScheduleScreen(
     )
     val uiState by viewModel.uiState.collectAsState()
     val isDarkTheme = isSystemInDarkTheme()
+    
+    val bottomPadding = LocalBottomBarPadding.current
     
     GlassScaffold(
         topBar = {
@@ -64,7 +67,7 @@ fun ScheduleScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onAddScheduleClick,
-                modifier = Modifier.padding(bottom = 140.dp),
+                modifier = Modifier.padding(bottom = bottomPadding.total + 16.dp),
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
                 Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.schedule_add))
@@ -117,7 +120,7 @@ fun ScheduleScreen(
                         start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
                         top = paddingValues.calculateTopPadding(),
                         end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
-                        bottom = 130.dp  // Space for bottom nav + banner
+                        bottom = bottomPadding.total + 8.dp
                     ),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {

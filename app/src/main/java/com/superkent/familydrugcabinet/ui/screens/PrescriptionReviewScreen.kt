@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.superkent.familydrugcabinet.R
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
+import com.superkent.familydrugcabinet.ui.theme.LocalBottomBarPadding
 import com.superkent.familydrugcabinet.ocr.PrescriptionParser.ParsedPrescription
 import com.superkent.familydrugcabinet.ocr.PrescriptionParser.ParsedMedication
 
@@ -49,6 +50,8 @@ fun PrescriptionReviewScreen(
     val averageConfidence = if (medications.isNotEmpty()) {
         (medications.map { it.confidence }.average() * 100).toInt()
     } else 0
+    
+    val bottomPadding = LocalBottomBarPadding.current
     
     GlassScaffold(
         topBar = {
@@ -166,7 +169,12 @@ fun PrescriptionReviewScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
+                        .padding(
+                            start = 16.dp,
+                            top = 16.dp,
+                            end = 16.dp,
+                            bottom = bottomPadding.adHeight + 16.dp
+                        ),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     OutlinedButton(

@@ -42,6 +42,7 @@ import com.superkent.familydrugcabinet.ui.components.BlurredGlassCard
 import com.superkent.familydrugcabinet.ui.components.GlassScaffold
 import androidx.compose.ui.res.stringResource
 import com.superkent.familydrugcabinet.R
+import com.superkent.familydrugcabinet.ui.theme.LocalBottomBarPadding
 import java.util.concurrent.Executors
 
 /**
@@ -71,6 +72,7 @@ fun CabinetScanScreen(
     var detectedMedicines by remember { mutableStateOf<List<DetectedMedicine>>(emptyList()) }
     var isScanning by remember { mutableStateOf(true) }
     var scanComplete by remember { mutableStateOf(false) }
+    val bottomPadding = LocalBottomBarPadding.current
     
     // Camera permission
     var hasCameraPermission by remember {
@@ -212,7 +214,12 @@ fun CabinetScanScreen(
                         .weight(0.4f)
                         .fillMaxWidth()
                         .background(if (isDarkTheme) Color.Black.copy(alpha = 0.8f) else Color.White)
-                        .padding(16.dp)
+                    .padding(
+                        start = 16.dp,
+                        top = 16.dp,
+                        end = 16.dp,
+                        bottom = bottomPadding.adHeight + 16.dp
+                    )
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),

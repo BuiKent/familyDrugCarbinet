@@ -20,6 +20,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import com.superkent.familydrugcabinet.data.PremiumManager
+import com.superkent.familydrugcabinet.ui.theme.LocalBottomBarPadding
+import com.superkent.familydrugcabinet.ui.theme.BottomBarPadding
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -107,13 +115,34 @@ fun MainApp() {
     val showBanner = currentRoute != Screen.Onboarding.route && 
                      currentRoute != Screen.Premium.route
 
+    // Check premium status
+    val context = LocalContext.current
+    val premiumManager = remember { PremiumManager.getInstance(context) }
+    val isPremium by premiumManager.isPremium.collectAsState(initial = false)
+    
+    // Calculate bottom padding based on Ad and Bottom Nav visibility
+    val configuration = LocalConfiguration.current
+    val isTablet = configuration.screenWidthDp >= 600
+    
+    // Approximate heights (standard banner 50dp, adaptive/tablet up to 90dp)
+    val adHeight = if (showBanner && !isPremium) (if (isTablet) 90.dp else 60.dp) else 0.dp
+    val navHeight = if (showBottomMenu) 80.dp else 0.dp
+    
+    val bottomBarPadding = BottomBarPadding(
+        adHeight = adHeight,
+        navHeight = navHeight,
+        extraPadding = if (showBottomMenu) 8.dp else 0.dp
+    )
+
     // Use Box with overlay for floating effect
     Box(modifier = Modifier.fillMaxSize()) {
-        // Main content
-        NavGraph(
-            navController = navController,
-            modifier = Modifier.fillMaxSize()
-        )
+        // Main content - provide padding info to all screens
+        CompositionLocalProvider(LocalBottomBarPadding provides bottomBarPadding) {
+            NavGraph(
+                navController = navController,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
         
         // Bottom overlay (Banner + optionally BottomMenu) - FLOATING style
         if (showBanner) {

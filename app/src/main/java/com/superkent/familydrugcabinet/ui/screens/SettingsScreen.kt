@@ -61,6 +61,7 @@ import com.superkent.familydrugcabinet.ui.theme.ElectricOrange
 import com.superkent.familydrugcabinet.ui.theme.LightElectricCyan
 import com.superkent.familydrugcabinet.ui.theme.MidnightBlue
 import androidx.core.net.toUri
+import com.superkent.familydrugcabinet.ui.theme.LocalBottomBarPadding
 
 /**
  * Settings Screen - App settings with glass morphism UI
@@ -205,6 +206,8 @@ fun SettingsScreen(
     val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
     val termsOfServiceUrl = stringResource(R.string.terms_of_service_url)
     
+    val bottomPadding = LocalBottomBarPadding.current
+    
     GlassScaffold(
         topBar = {
             TopAppBar(
@@ -223,7 +226,7 @@ fun SettingsScreen(
                 start = 16.dp,
                 end = 16.dp,
                 top = innerPadding.calculateTopPadding() + 16.dp,
-                bottom = 130.dp  // Extra padding for Banner Ad (~60dp) + Bottom Bar (~80dp)
+                bottom = bottomPadding.total + 16.dp
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {

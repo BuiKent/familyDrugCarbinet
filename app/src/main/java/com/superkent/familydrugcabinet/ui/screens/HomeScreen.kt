@@ -32,6 +32,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.res.stringResource
 import com.superkent.familydrugcabinet.R
+import com.superkent.familydrugcabinet.ui.theme.LocalBottomBarPadding
 
 /**
  * Home Screen - Family Drug Cabinet with Glass UI
@@ -84,6 +85,8 @@ fun HomeScreen(
         )
     }
     
+    val bottomPadding = LocalBottomBarPadding.current
+    
     GlassScaffold(
         topBar = {
             CabinetTopAppBar(
@@ -97,7 +100,7 @@ fun HomeScreen(
             var expanded by remember { mutableStateOf(false) }
             
             Column(
-                modifier = Modifier.padding(bottom = 140.dp),
+                modifier = Modifier.padding(bottom = bottomPadding.total + 16.dp),
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -157,7 +160,7 @@ fun HomeScreen(
                     start = paddingValues.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
                     top = paddingValues.calculateTopPadding() + 8.dp,
                     end = paddingValues.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + 16.dp,
-                    bottom = 130.dp  // Extra padding for Banner Ad + Bottom Bar
+                    bottom = bottomPadding.total + 8.dp
                 )
         ) {
             // Loading state
