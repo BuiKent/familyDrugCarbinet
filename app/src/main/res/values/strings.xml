@@ -446,7 +446,7 @@
     <string name="about_feature_kit">Emergency kit</string>
     <string name="about_feature_kit_desc">Prepare travel medicines</string>
     <string name="about_developer">Developed by</string>
-    <string name="about_copyright">© 2024 SuperKent. All rights reserved.</string>
+    <string name="about_copyright">© 2025 SuperKent. All rights reserved.</string>
     <!-- MedicineDetailScreen -->
     <string name="interaction_with">Interacts with: %1$s</string>
     <string name="add_medicine">Add medicine</string>
