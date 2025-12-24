@@ -544,6 +544,34 @@ private fun OnboardingPageContent(page: Int) {
                 lineHeight = 20.sp,
                 color = cardSubTextColor
             )
+            
+            // Medical Disclaimer Box
+            Spacer(modifier = Modifier.height(8.dp))
+            androidx.compose.material3.Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = androidx.compose.material3.CardDefaults.cardColors(
+                    containerColor = Color(0xFFFFF3CD).copy(alpha = if (isDarkTheme) 0.3f else 0.9f)
+                ),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.onboarding_disclaimer_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF856404)
+                    )
+                    Text(
+                        text = stringResource(R.string.onboarding_disclaimer_text),
+                        style = MaterialTheme.typography.bodySmall,
+                        lineHeight = 16.sp,
+                        color = Color(0xFF856404)
+                    )
+                }
+            }
         }
     }
 }

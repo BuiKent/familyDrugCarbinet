@@ -35,6 +35,8 @@
     <string name="onboarding_notifications_default">Notifications are enabled by default on this Android version.</string>
     <string name="onboarding_ready_title">Ready to Start?</string>
     <string name="onboarding_ready_desc">Rate the app to support development, or start organizing your cabinet right away!</string>
+    <string name="onboarding_disclaimer_title">⚠️ Important Notice</string>
+    <string name="onboarding_disclaimer_text">This app is a medication management tool ONLY. It does NOT provide medical advice, diagnosis, or treatment. Always consult a healthcare professional before taking any medication.</string>
     
     <!-- Premium Screen -->
     <string name="premium_thank_you">Thank You!</string>

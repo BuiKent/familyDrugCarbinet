@@ -35,6 +35,8 @@
     <string name="onboarding_notifications_default">Thông báo được bật sẵn trên phiên bản Android này.</string>
     <string name="onboarding_ready_title">Sẵn sàng bắt đầu?</string>
     <string name="onboarding_ready_desc">Đánh giá ứng dụng để ủng hộ, hoặc bắt đầu sắp xếp tủ thuốc ngay bây giờ!</string>
+    <string name="onboarding_disclaimer_title">⚠️ Lưu ý quan trọng</string>
+    <string name="onboarding_disclaimer_text">Ứng dụng này CHỈ là công cụ quản lý thuốc. KHÔNG cung cấp tư vấn y tế, chẩn đoán hay điều trị. Luôn tham khảo ý kiến bác sĩ trước khi dùng bất kỳ loại thuốc nào.</string>
     
     <!-- Premium Screen -->
     <string name="premium_thank_you">Cảm ơn bạn!</string>
