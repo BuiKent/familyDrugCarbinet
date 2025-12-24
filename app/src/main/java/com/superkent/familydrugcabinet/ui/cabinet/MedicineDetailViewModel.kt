@@ -112,9 +112,8 @@ class MedicineDetailViewModel(
                 
                 val item = items.first()
                 val medicine = database.medicineDao().getMedicine(item.inventory.medicineId).firstOrNull()
-                val monograph = medicine?.monographId?.let { 
-                    database.drugMonographDao().getMonograph(it).firstOrNull()
-                }
+                // Drug monograph feature disabled for personal account compliance
+                val monograph: DrugMonographEntity? = null
                 val group = medicine?.groupId?.let {
                     database.medicineGroupDao().getGroup(it).firstOrNull()
                 }

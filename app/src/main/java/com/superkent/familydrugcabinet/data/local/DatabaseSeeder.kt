@@ -46,8 +46,8 @@ class DatabaseSeeder(
             // Seed medicine groups
             seedMedicineGroups()
             
-            // Seed drug monographs
-            seedDrugMonographs()
+            // Drug monograph seeding disabled for personal account compliance
+            // seedDrugMonographs()
             
             // Seed default cabinet
             seedDefaultCabinet()
