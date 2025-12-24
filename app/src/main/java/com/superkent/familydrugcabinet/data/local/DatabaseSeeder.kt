@@ -35,8 +35,8 @@ class DatabaseSeeder(
             val existingGroups = database.medicineGroupDao().getAllGroups().firstOrNull()
             if (!existingGroups.isNullOrEmpty()) {
                 Log.d(tag, "Database already seeded, skipping")
-                // Still check if drug interactions need seeding (added in update)
-                seedDrugInteractionsIfEmpty()
+                // Drug interaction seeding disabled for personal account compliance
+                // seedDrugInteractionsIfEmpty()
                 seedEssentialMedicineRulesIfEmpty()
                 return@withContext
             }
@@ -52,8 +52,8 @@ class DatabaseSeeder(
             // Seed default cabinet
             seedDefaultCabinet()
             
-            // Seed drug interactions
-            seedDrugInteractions()
+            // Drug interaction seeding disabled for personal account compliance
+            // seedDrugInteractions()
             
             // Seed essential medicine rules (Health Twin)
             seedEssentialMedicineRules()

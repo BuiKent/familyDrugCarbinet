@@ -195,53 +195,8 @@ class MedicineDetailViewModel(
                     )
                 }
 
-                // Check for drug interactions if active ingredient exists
-                monograph?.activeIngredient?.let { currentIngredient ->
-                    launch {
-                        try {
-                            val allItems = database.inventoryDao().getAllInventoryWithMedicine().first()
-                            val otherIngredients = allItems
-                                .filter { it.inventory.medicineId != item.inventory.medicineId }
-                                .mapNotNull { it.activeIngredient }
-                                .distinct()
-                            
-                            if (otherIngredients.isNotEmpty()) {
-                                // Use KMP UseCase for Interactions
-                                val allIngredientsToCheck = (otherIngredients + currentIngredient).distinct()
-                                
-                                val interactions = checkInteractionsUseCase.execute(allIngredientsToCheck)
-                                
-                                // Filter for interactions involving CURRENT medicine
-                                val relevantInteractions = interactions.filter { 
-                                    it.drugA.equals(currentIngredient, ignoreCase = true) || 
-                                    it.drugB.equals(currentIngredient, ignoreCase = true)
-                                }
-                                
-                                val entityInteractions = relevantInteractions.map { domain ->
-                                    val severityEntity = when(domain.severity) {
-                                        com.superkent.familydrugcabinet.domain.model.InteractionSeverity.HIGH -> com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity.HIGH
-                                        com.superkent.familydrugcabinet.domain.model.InteractionSeverity.MODERATE -> com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity.MODERATE
-                                        com.superkent.familydrugcabinet.domain.model.InteractionSeverity.LOW -> com.superkent.familydrugcabinet.data.local.entity.InteractionSeverity.LOW
-                                    }
-                                    
-                                    DrugInteractionEntity(
-                                        drugA = domain.drugA,
-                                        drugB = domain.drugB,
-                                        description = domain.description,
-                                        severity = severityEntity,
-                                        recommendation = domain.recommendation
-                                    )
-                                }
-                                
-                                if (entityInteractions.isNotEmpty()) {
-                                    _uiState.update { it.copy(drugInteractions = entityInteractions) }
-                                }
-                            }
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    }
-                }
+                // Drug interaction checking disabled for personal account compliance
+                // Previously checked interactions between medicines
             }
         }
     }
